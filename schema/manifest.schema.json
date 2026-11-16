@@ -60,6 +60,7 @@
         "icon": { "type": "string", "pattern": "^[a-z0-9-]{1,32}$" },
         "terminal": { "enum": [false, true, "close", "shell"] },
         "esc": { "enum": ["quit"] },
+        "quit": { "type": "string", "maxLength": 11, "description": "The key that ends a terminal app, for the window's hint bar: \"Ctrl+X\", \":q\"" },
         "files": { "type": "string", "pattern": "^%[DdT](/[^/]+)*$" },
         "types": { "$ref": "#/$defs/extensions" },
         "opens": { "$ref": "#/$defs/extensions" },

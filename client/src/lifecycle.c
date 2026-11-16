@@ -131,7 +131,7 @@ static int write_package_files(const char *dir, const char *mtext, const char *s
 		static const char *const map[][2] = {
 			{ "NAME", "name" }, { "INFO", "launch.info" }, { "CATEGORY", "launch.menu" },
 			{ "ICON", "launch.icon" }, { "EXEC", "launch.exec" }, { "ARGS", "launch.args" },
-			{ "FILES", "launch.files" }, { "ESC", "launch.esc" }, { "ASK", "launch.ask" },
+			{ "FILES", "launch.files" }, { "ESC", "launch.esc" }, { "QUIT", "launch.quit" }, { "ASK", "launch.ask" },
 			{ "ASK_DEFAULT", "launch.ask_default" }, { "ROTATION", "launch.rotation" },
 			{ "STATUSBAR", "launch.statusbar" },
 			{ "CHILDREN", "launch.children" }, { "SERVICE", "service.exec" },

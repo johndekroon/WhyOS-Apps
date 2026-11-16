@@ -112,6 +112,7 @@ the store. Keys map one to one:
 | `icon` | `ICON` | One of the menu's built-in icon names |
 | `terminal` | `TERMINAL` | `false`, `true`, `"close"`, `"shell"` |
 | `esc` | `ESC` | `"quit"` |
+| `quit` | `QUIT` | The key that ends a terminal app (`"Ctrl+X"`): the window's hint bar shows it instead of "Ctrl + C stop" |
 | `files`, `types` | `FILES`, `TYPES` | `files` MUST use a placeholder (`%D/roms`), never a fixed path |
 | `opens`, `opens_also` | `OPENS`, `OPENS_ALSO` | Lists of extensions |
 | `ask`, `ask_default` | `ASK`, `ASK_DEFAULT` | |
