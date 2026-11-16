@@ -23,7 +23,8 @@
  * After every frame drawn while a test drives it, /tmp/files.where says
  * what is on screen: "<title>\n<folder>\n<focused row>\n<right of the
  * title>\n<screen>\n" (the menu's /tmp/home.where, and the screen: list,
- * settings, log, pick, input, confirm, help).
+ * settings, log, pick, input, confirm, help); in a pop-up (pick) the
+ * focused row is its focused item.
  *
  * With -DFILES_UI_HOST it is a host program for the tests: keys from the
  * script in FILES_UI_SCRIPT, screens as PPM (tests/test_ui.py).
@@ -58,10 +59,13 @@ static void where_write(const char *path)
 	char buf[512], tmp[300];
 	const struct list *l = &F.l;
 	const struct row *r = l->focus >= 0 && l->focus < l->n ? &l->rows[l->focus] : 0;
+	const char *row = r ? r->label : "";
 	int fd, n;
 
+	if (F.sc == SC_PICK)
+		row = F.p.focus >= 0 && F.p.focus < F.p.n && F.p.label[F.p.focus] ? F.p.label[F.p.focus] : "";
 	n = snprintf(buf, sizeof(buf), "%s\n%s\n%s\n%s\n%s\n", l->title ? l->title : "", F.b.dir,
-		     r ? r->label : "", l->title_r, screen_names[F.sc]);
+		     row, l->title_r, screen_names[F.sc]);
 	snprintf(tmp, sizeof(tmp), "%s.new", path);
 	fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
 	if (fd < 0)

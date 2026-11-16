@@ -11,6 +11,7 @@
 #include "browse.h"
 
 const char *const apps_roots[3] = { "/mnt/sd/badge/apps", "/data/apps", "/usr/share/badge/apps" };
+const char *apps_runner = "/usr/share/badge/apps/run";
 
 /* a value after KEY=, without its quotes */
 static void conf_value(char *dst, int max, const char *v)
@@ -112,10 +113,10 @@ int apps_for(const struct apps *s, const char *ext, int all, int *out, int max)
 	return n;
 }
 
-int apps_for_text(const struct apps *s)
+int apps_at(const struct apps *s, const char *dir)
 {
 	for (int i = 0; i < s->n; i++)
-		if (ext_in(s->a[i].opens, "txt") && !ext_in(s->a[i].opens, "*"))
+		if (!strcmp(s->a[i].dir, dir))
 			return i;
 	return -1;
 }

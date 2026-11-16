@@ -296,18 +296,44 @@ static void pick_reset(struct files *f, const char *title)
 	f->p.title = f->p.title_buf;
 }
 
-/* the apps for the focused file, under Open with; 0 when none */
-static int pick_apps(struct files *f, int all)
+/* the apps for ext (with all OPENS_ALSO too) added to the pick, each
+ * once, in the apps' order (by name) */
+static void pick_add(struct files *f, const char *ext, int all)
 {
-	int n;
+	struct pick *p = &f->p;
+	int c[PICK_MAX], n = apps_for(&f->apps, ext, all, c, PICK_MAX);
+
+	for (int i = 0; i < n; i++) {
+		int j = p->n;
+
+		for (int k = 0; k < p->n; k++)
+			if (p->cand[k] == c[i])
+				j = -1;
+		if (j < 0 || p->n == PICK_MAX)
+			continue;
+		for (; j > 0 && p->cand[j - 1] > c[i]; j--)
+			p->cand[j] = p->cand[j - 1];
+		p->cand[j] = c[i];
+		p->n++;
+	}
+	for (int i = 0; i < p->n; i++)
+		p->label[i] = f->apps.a[p->cand[i]].name;
+}
+
+/* the apps for the file at path, for Enter, or with all those under Open
+ * with; 0 when none. Text no app opens by its extension (a script, a
+ * README) also gets the apps for .txt. */
+static int pick_apps(struct files *f, const char *path, int all)
+{
+	int c[PICK_MAX];
+	const char *ext = br_ext(f->b.e[f->b.sel].name);
 
 	pick_reset(f, "Open with");
-	n = apps_for(&f->apps, br_ext(f->b.e[f->b.sel].name), all, f->p.cand, PICK_MAX);
-	for (int i = 0; i < n; i++)
-		f->p.label[i] = f->apps.a[f->p.cand[i]].name;
-	f->p.n = n;
 	f->p.openwith = 1;
-	return n;
+	pick_add(f, ext, all);
+	if (!apps_for(&f->apps, ext, 0, c, PICK_MAX) && br_textlike(path))
+		pick_add(f, "txt", all);
+	return f->p.n;
 }
 
 /* Enter on an entry: into a folder, or open a file with its app */
@@ -328,18 +354,9 @@ static void enter(struct files *f)
 		br_say(b, "Not a regular file: ", e->name, 1);
 		return;
 	}
-	if (!pick_apps(f, 0)) {
-		int t;
-
-		/* no app for its extension: text goes to what opens .txt */
-		if (br_textlike(path) && (t = apps_for_text(&f->apps)) >= 0) {
-			open_with(f, t, path);
-			return;
-		}
-		if (!pick_apps(f, 1)) {
-			br_say(b, "No app opens this kind of file: ", e->name, 1);
-			return;
-		}
+	if (!pick_apps(f, path, 0) && !pick_apps(f, path, 1)) {
+		br_say(b, "No app opens this kind of file: ", e->name, 1);
+		return;
 	}
 	if (f->p.n == 1) {
 		open_with(f, f->p.cand[0], path);
@@ -354,15 +371,20 @@ static void enter(struct files *f)
 static void options(struct files *f)
 {
 	static const char *const names[] = {
-		"Open with\xe2\x80\xa6", "Rename", "Copy", "Cut", "Paste here", "New folder", "Delete",
+		"Open with\xe2\x80\xa6", "Run", "Rename", "Copy", "Cut", "Paste here", "New folder", "Delete",
 	};
 	struct browse *b = &f->b;
 	struct pick *p = &f->p;
 	int have = b->n > 0, n = 0;
+	char path[320];
 
 	pick_reset(f, have ? b->e[b->sel].name : f->l.title ? f->l.title : "");
-	if (have && b->e[b->sel].reg)
+	if (have && b->e[b->sel].reg) {
 		p->ops[n++] = OP_OPENWITH;
+		if (apps_at(&f->apps, apps_runner) >= 0 && br_sel_path(b, path, sizeof(path)) &&
+		    br_runnable(path))
+			p->ops[n++] = OP_RUN;
+	}
 	if (have) {
 		p->ops[n++] = OP_RENAME;
 		p->ops[n++] = OP_COPY;
@@ -425,11 +447,15 @@ static void pick_done(struct files *f)
 	}
 	switch (p->ops[p->focus]) {
 	case OP_OPENWITH:
-		if (!pick_apps(f, 1)) {
+		if (!br_sel_path(&f->b, path, sizeof(path)) || !pick_apps(f, path, 1)) {
 			br_say(&f->b, "No app opens this kind of file: ", f->b.e[f->b.sel].name, 1);
 			break;
 		}
 		f->sc = SC_PICK;
+		break;
+	case OP_RUN:
+		if (br_sel_path(&f->b, path, sizeof(path)))
+			open_with(f, apps_at(&f->apps, apps_runner), path);
 		break;
 	case OP_RENAME:
 		input_start(f, 1, "Rename", f->b.e[f->b.sel].name);

@@ -79,5 +79,6 @@ TEST(which_apps_open_a_file)
 	EQ(apps_for(&s, "txt", 1, c, APPS_MAX), 4);	/* and NetSurf, Hex viewer */
 	EQ(apps_for(&s, "bin", 0, c, APPS_MAX), 0);
 	EQ(apps_for(&s, "bin", 1, c, APPS_MAX), 1);	/* Hex viewer: "*" */
-	EQ(apps_for_text(&s), 2);			/* Text viewer, by name first */
+	EQ(apps_at(&s, s.a[3].dir), 3);
+	EQ(apps_at(&s, "/usr/share/badge/apps/run"), -1);
 }

@@ -71,6 +71,8 @@ int br_sel_path(const struct browse *b, char *out, size_t n);
 int br_items(struct browse *b, int i);
 /* does the file start like text (no NUL, mostly printable)? */
 int br_textlike(const char *path);
+/* can it be run: executable, and a program (BFLT) or a script ("#!")? */
+int br_runnable(const char *path);
 
 /* Copy or Cut the focused entry: it waits on the clipboard */
 void br_copy(struct browse *b, int cut);

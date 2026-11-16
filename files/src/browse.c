@@ -248,6 +248,21 @@ int br_textlike(const char *path)
 	return odd * 20 <= n;
 }
 
+int br_runnable(const char *path)
+{
+	char c[4];
+	int fd, n;
+
+	if (access(path, X_OK))
+		return 0;
+	fd = open(path, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
+	if (fd < 0)
+		return 0;
+	n = (int)read(fd, c, sizeof(c));
+	close(fd);
+	return (n >= 2 && c[0] == '#' && c[1] == '!') || (n == 4 && !memcmp(c, "bFLT", 4));
+}
+
 static void log_add(const char *log, const char *s, size_t n)
 {
 	struct stat st;

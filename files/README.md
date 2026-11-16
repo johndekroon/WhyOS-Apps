@@ -10,7 +10,7 @@ not listed under Apps (`menu = "none"`).
 The keys (WhyOS `docs/HOME.md`, "Files"):
 Drives and the folders; Enter opens a folder, or a file with the app
 whose `OPENS` has its extension (one app: at once; more: "Open with");
-the square key's options (Open with, Rename, Copy, Cut, Paste here, New
+the square key's options (Open with, Run, Rename, Copy, Cut, Paste here, New
 folder, Delete); Del deletes too (the same "Delete …?" with Cancel
 first); PgUp and PgDn (Fn + Up, Down) and the arrows across a page of 8;
 the triangle `/root`; the cross Drives; Esc up a folder, and closes Files
@@ -80,7 +80,8 @@ Disks stays.
 `s30`: Shift+A). After every frame drawn while a test drives it,
 `/tmp/files.where` says what is on screen: title, folder, focused row,
 the right of the title, and the screen (`list`, `settings`, `log`,
-`pick`, `input`, `confirm`, `help`).
+`pick`, `input`, `confirm`, `help`); in a pop-up the focused row is
+the pop-up's focused item.
 
 ## Decisions
 

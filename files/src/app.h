@@ -73,7 +73,7 @@ struct list {
 #define FILES_PAGE	8
 
 /* the square key's options and Open with */
-enum op { OP_OPENWITH, OP_RENAME, OP_COPY, OP_CUT, OP_PASTE, OP_MKDIR, OP_DELETE };
+enum op { OP_OPENWITH, OP_RUN, OP_RENAME, OP_COPY, OP_CUT, OP_PASTE, OP_MKDIR, OP_DELETE };
 #define PICK_MAX	APPS_MAX
 
 struct pick {

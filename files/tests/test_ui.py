@@ -123,9 +123,11 @@ def test_folder(env):
     # the columns' names, then notes.md with the focus: its row cyan, in the panel
     assert s.count(100, 150, 680, 182, is_c((0x9A, 0x9A, 0xB6), 30)) > 50
     assert s.count(48, 184, 672, 646, is_c(CYAN, 40)) > 300
-    # the key bar: Enter, the square and the triangle on the left; the circle,
-    # clover and diamond with their words, then Esc
-    assert s.count(24, 680, 80, 704, is_c(TEXT_HI, 40)) > 20         # "Enter"
+    # the key bar: the square and the triangle on the left (Enter's "open"
+    # is the first to go when the keys do not fit); the circle, clover and
+    # diamond with their words, then Esc
+    assert s.count(24, 680, 80, 704, is_c(TEXT_HI, 40)) == 0         # no "Enter"
+    assert s.count(60, 680, 125, 704, is_c(TEXT_MID, 40)) > 20       # "options"
     assert s.count(504, 670, 520, 682, is_c((0x38, 0xDC, 0x80), 40)) > 5    # the circle, green
     assert s.count(520, 668, 590, 716, is_c(TEXT_MID, 40)) > 40     # log, settings, help
     assert where(env)[:3] == ("home", str(home), "notes.md")

@@ -290,7 +290,7 @@ static void folder_hints(const struct files *f)
 	int n = 0;
 
 	if (e)
-		h[n++] = (struct hint){ "Enter", e->dir ? "open" : "open with\xe2\x80\xa6", 0 };
+		h[n++] = (struct hint){ "Enter", "open", 0 };
 	h[n++] = (struct hint){ "#1", "options", 0 };
 	h[n++] = (struct hint){ "#2", "home", 0 };
 	h[n++] = (struct hint){ "#3", "drives", 0 };
@@ -622,7 +622,7 @@ static void draw_help(const struct files *f)
 		if (!drives) {
 			k[n++] = (struct help_key){ "PgUp PgDn", "A page up or down; \xe2\x86\x90 \xe2\x86\x92 too" };
 			k[n++] = (struct help_key){ "Del", "Delete the file or folder" };
-			k[n++] = (struct help_key){ "#1", "Options: open with, rename, copy\xe2\x80\xa6" };
+			k[n++] = (struct help_key){ "#1", "Options: open with, run, rename, copy\xe2\x80\xa6" };
 		}
 		k[n++] = (struct help_key){ "#2", "Go to your home folder, /root" };
 		if (!drives)

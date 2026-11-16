@@ -150,6 +150,73 @@ TEST(more_than_one_app_asks_which)
 	STREQ(f->open_file, at("page.html"));
 }
 
+/* the folder again, after a test changed it */
+static void reread(struct files *f)
+{
+	f->b.stale = 1;
+	files_build(f);
+}
+
+/* the badge's own app for Run, beside the others */
+static void runner(struct files *f)
+{
+	static char dir[300];
+	char p[320];
+	const char *r[1] = { approot };
+
+	snprintf(dir, sizeof(dir), "%s/run", approot);
+	mkdir(dir, 0755);
+	snprintf(p, sizeof(p), "%s/app.conf", dir);
+	put(p, "NAME=\"Run\"\nEXEC=\"run\"\nCATEGORY=none\nTERMINAL=1\n", 0644);
+	snprintf(p, sizeof(p), "%s/run", dir);
+	put(p, "#!/bin/sh\n", 0755);
+	apps_runner = dir;
+	apps_read(&f->apps, r, 1);
+}
+
+TEST(a_script_opens_as_text_and_runs)
+{
+	struct files *f = setup();
+
+	put(at("play"), "#!/bin/sh\necho hi\n", 0755);
+	reread(f);
+	KEYS(f, K_DOWN, K_DOWN);		/* play: no app for its extension */
+	STREQ(focused(f), "play");
+	KEYS(f, K_ENTER);			/* text: what opens .txt, Write */
+	OK(f->quit);
+	OK(strstr(f->open_dir, "/write") != 0);
+	STREQ(f->open_file, at("play"));
+
+	f = setup();
+	runner(f);
+	put(at("play"), "#!/bin/sh\necho hi\n", 0755);
+	reread(f);
+	KEYS(f, K_DOWN, K_DOWN, K_F1);		/* the options: Open with..., Run */
+	EQ(f->p.n, 7);
+	STREQ(f->p.label[1], "Run");
+	KEYS(f, K_ENTER);			/* Open with: Write, as for .txt */
+	OK(f->p.openwith);
+	EQ(f->p.n, 1);
+	STREQ(f->p.label[0], "Write");
+	KEYS(f, K_ESC, K_F1, K_DOWN, K_ENTER);	/* Run: the runner gets it */
+	OK(f->quit);
+	STREQ(f->open_dir, apps_runner);
+	STREQ(f->open_file, at("play"));
+
+	f = setup();				/* not executable, or not a program: no Run */
+	runner(f);
+	put(at("play"), "#!/bin/sh\necho hi\n", 0644);
+	put(at("x.bin"), "\x01\x02\x00", 0755);
+	reread(f);
+	KEYS(f, K_DOWN, K_DOWN, K_F1);
+	STREQ(f->p.label[1], "Rename");
+	KEYS(f, K_ESC, K_DOWN, K_F1);
+	STREQ(f->p.label[1], "Rename");
+	put(at("x.bin"), "bFLT\x00\x00\x00\x04", 0755);
+	KEYS(f, K_ESC, K_F1);			/* a FLAT program */
+	STREQ(f->p.label[1], "Run");
+}
+
 TEST(no_app_for_it)
 {
 	struct files *f = setup();
