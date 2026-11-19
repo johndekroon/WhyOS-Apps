@@ -341,6 +341,7 @@ enabled = true
 | `network` | Connect to the internet and to devices on the network, and accept incoming connections |
 | `network-admin` | All of `network`, send and read whole packets (raw and packet sockets), and control Wi-Fi through `wpa_supplicant` |
 | `lora` | Use LoRa and MeshCore |
+| `zigbee` | Use the Zigbee network through zigbeed (WhyOS docs/ZIGBEE.md) |
 | `bluetooth` | Use Bluetooth |
 | `usb` | Use devices on the bottom USB port |
 | `hid` | Act as a keyboard and mouse on a connected computer |
