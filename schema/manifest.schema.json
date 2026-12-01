@@ -162,7 +162,7 @@
 
     "permissions": {
       "type": "array", "uniqueItems": true,
-      "items": { "enum": ["network", "network-admin", "lora", "zigbee", "bluetooth", "usb", "hid", "gpio", "files-all", "system", "daemon"] }
+      "items": { "enum": ["network", "network-admin", "lora", "zigbee", "sdr", "bluetooth", "usb", "hid", "gpio", "files-all", "system", "daemon"] }
     },
 
     "hooks": {

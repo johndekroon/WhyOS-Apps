@@ -342,6 +342,7 @@ enabled = true
 | `network-admin` | All of `network`, send and read whole packets (raw and packet sockets), and control Wi-Fi through `wpa_supplicant` |
 | `lora` | Use LoRa and MeshCore |
 | `zigbee` | Use the Zigbee network through zigbeed (WhyOS docs/ZIGBEE.md) |
+| `sdr` | Use the radio chip as a receiver through sdrd: Wi-Fi, Bluetooth, LoRa and Zigbee are off meanwhile (WhyOS docs/SDR.md) |
 | `bluetooth` | Use Bluetooth |
 | `usb` | Use devices on the bottom USB port |
 | `hid` | Act as a keyboard and mouse on a connected computer |
