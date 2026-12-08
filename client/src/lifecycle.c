@@ -107,6 +107,29 @@ static void conf_list(FILE *f, const struct json *m, const char *key, const char
 }
 
 /*
+ * launch.exec as "<app>:<program>" (package.md §2.3): a program of an app in
+ * requires.apps, such as MicroPython for a script, where that app is installed.
+ */
+static int exec_of_app(char *exec, size_t n)
+{
+	char *colon = strchr(exec, ':'), dir[256], prog[256];
+	struct reg r;
+
+	if (!colon)
+		return 0;
+	*colon = 0;
+	snprintf(prog, sizeof(prog), "%s", colon + 1);
+	if (reg_read(exec, &r)) {
+		warn("%s is not installed: it runs this app", exec);
+		return -1;
+	}
+	app_dir(dir, sizeof(dir), exec, r.location);
+	if ((size_t)snprintf(exec, n, "%s/%s", dir, prog) >= n)
+		return -1;
+	return 0;
+}
+
+/*
  * app.conf (package.md §2.3) and .package/ (device.md §3) into dir, from
  * the manifest's text.
  */
@@ -139,9 +162,16 @@ static int write_package_files(const char *dir, const char *mtext, const char *s
 			{ "ID", "id" }, { "TYPE", "type" }, { "SUBCATEGORY", "category" },
 		};
 
-		for (size_t i = 0; i < sizeof(map) / sizeof(map[0]); i++)
-			if (!json_str(&m, json_path(&m, 0, map[i][1]), v, sizeof(v)))
-				conf_put(f, map[i][0], v);
+		for (size_t i = 0; i < sizeof(map) / sizeof(map[0]); i++) {
+			if (json_str(&m, json_path(&m, 0, map[i][1]), v, sizeof(v)))
+				continue;
+			if (!strcmp(map[i][0], "EXEC") && exec_of_app(v, sizeof(v))) {
+				fclose(f);
+				json_free(&m);
+				return -1;
+			}
+			conf_put(f, map[i][0], v);
+		}
 	}
 	conf_list(f, &m, "TYPES", "launch.types");
 	conf_list(f, &m, "OPENS", "launch.opens");

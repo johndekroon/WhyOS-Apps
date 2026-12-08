@@ -106,7 +106,7 @@ the store. Keys map one to one:
 
 | Manifest | app.conf | Notes |
 |---|---|---|
-| `exec` (required) | `EXEC` | Relative to the app directory |
+| `exec` (required) | `EXEC` | Relative to the app directory, or `<app>:<program>`: a program of an app in `requires.apps`, where the client installed that app (a Python script runs as `exec = "micropython:micropython"` with `args = "-X heapsize=512K %d/main.py"`) |
 | `args` | `ARGS` | Placeholders below |
 | `info` | `INFO` | Defaults to `summary` cut to fit |
 | `icon` | `ICON` | One of the menu's built-in icon names |

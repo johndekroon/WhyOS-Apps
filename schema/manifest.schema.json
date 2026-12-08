@@ -54,7 +54,7 @@
       "additionalProperties": false,
       "required": ["exec"],
       "properties": {
-        "exec": { "$ref": "#/$defs/relpath" },
+        "exec": { "anyOf": [{ "$ref": "#/$defs/relpath" }, { "$ref": "#/$defs/app_program" }] },
         "args": { "type": "string", "maxLength": 159 },
         "info": { "type": "string", "maxLength": 32 },
         "icon": { "type": "string", "pattern": "^[a-z0-9-]{1,32}$" },
@@ -207,6 +207,11 @@
     "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,31}$" },
     "url": { "type": "string", "pattern": "^https://", "maxLength": 300 },
     "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "app_program": {
+      "description": "<app id>:<program>: a program of an app in requires.apps (package.md §2.3)",
+      "type": "string", "maxLength": 240,
+      "pattern": "^[a-z0-9][a-z0-9-]{1,31}:(?!/)(?!.*(^|/)\\.\\.(/|$))[^\"*:<>?\\\\|\\x00-\\x1f]+$"
+    },
     "relpath": {
       "type": "string", "maxLength": 240,
       "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\"*:<>?\\\\|\\x00-\\x1f]+$"

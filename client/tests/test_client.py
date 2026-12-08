@@ -739,3 +739,39 @@ def test_maintain_adopts_every_app_an_image_put_in_flash(env):
     assert json.load(open(env.reg("tiny")))["location"] == "flash"
     # an app on a card from another badge stays the user's choice (device.md §5.6)
     assert not os.path.exists(env.reg("hello"))
+
+
+SCRIPT = '''format = 1
+id = "script"
+name = "Script"
+version = "1.0.0"
+build = 1
+summary = "A script that another app's program runs"
+description = "Test."
+author = "tests"
+license = "MIT"
+source = "https://example.org/script"
+type = "app"
+category = "utilities"
+
+[launch]
+exec = "tiny:tiny"
+args = "%d/main.py"
+
+[requires]
+os_api = 1
+memory_kb = 1
+apps = ["tiny"]
+'''
+
+
+def test_exec_of_another_app(env):
+    # a Python app: launch.exec names MicroPython's program, in its app's place
+    write_app(env.repo, "script", SCRIPT, {"main.py": "print('hi')\n", "LICENSES/script.txt": "MIT\n"})
+    env.publish()
+    r = env.store("install", "script")
+    assert "installing that first" in r.stdout
+    conf = open(os.path.join(env.app("script"), "app.conf")).read()
+    assert 'EXEC="%s"' % os.path.join(env.flash, "tiny", "tiny") in conf, conf
+    assert 'ARGS="%d/main.py"' in conf
+    assert env.store("verify", "script").returncode == 0

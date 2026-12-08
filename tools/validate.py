@@ -71,7 +71,10 @@ def check_app(app_id, schema, categories):
     programs += [("command %s" % c["name"], c["exec"]) for c in m.get("commands", [])]
     programs += [("hook %s" % k, v) for k, v in m.get("hooks", {}).items()]
     for what, prog in programs:
-        if prog and prog not in files:
+        if prog and ":" in prog and what == "launch.exec":    # another app's program (package.md §2.3)
+            if prog.split(":")[0] not in m.get("requires", {}).get("apps", []):
+                p.append("%s: %s is not in requires.apps" % (what, prog.split(":")[0]))
+        elif prog and prog not in files:
             p.append("%s: %s is not in the package" % (what, prog))
 
     lic_files = [m.get("license_file", app_id + ".txt")]
