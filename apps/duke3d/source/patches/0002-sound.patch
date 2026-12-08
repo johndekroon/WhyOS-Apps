@@ -1,0 +1,398 @@
+--- a/Game/config.c
++++ b/Game/config.c
+@@ -226,14 +226,14 @@
+    OpponentSoundToggle = 1;
+    FXVolume = 64;
+    MusicVolume = 64;
+-   FXDevice = NumSoundCards;
+-   MusicDevice = NumSoundCards;
++   FXDevice = SoundScape;		/* the effects through audiolib/dsl.c */
++   MusicDevice = NumSoundCards;		/* no music */
+    ReverseStereo = 0;
+    
+-   NumVoices = 32;
++   NumVoices = 8;
+    NumChannels = 1;
+    NumBits = 16;
+-   MixRate = 11000;
++   MixRate = 22050;
+ 
+    // mouse
+    mouseSensitivity_X = 16;
+@@ -706,10 +706,9 @@
+     }
+    SCRIPT_GetNumber( scripthandle, "Sound Setup", "FXDevice",&FXDevice);
+ 
+-    #if !PLATFORM_DOS   // reimplementation of ASS expects a "SoundScape".
+-    if (FXDevice != NumSoundCards)
+-        FXDevice = SoundScape;
+-    #endif
++    // reimplementation of ASS expects a "SoundScape"; on the badge also when the
++    // settings were saved while it had no sound
++    FXDevice = SoundScape;
+ 
+    SCRIPT_GetNumber( scripthandle, "Sound Setup", "MusicDevice",&MusicDevice);
+ 
+@@ -735,13 +734,13 @@
+    SCRIPT_GetNumber( scripthandle, "Sound Setup", "AmbienceToggle",&AmbienceToggle);
+    SCRIPT_GetNumber( scripthandle, "Sound Setup", "OpponentSoundToggle",&OpponentSoundToggle);   
+    SCRIPT_GetNumber( scripthandle, "Sound Setup", "NumVoices",&NumVoices);
+-   NumVoices = 32;
++   NumVoices = 8;
+    SCRIPT_GetNumber( scripthandle, "Sound Setup", "NumChannels",&NumChannels);
+    NumChannels = 1;
+    SCRIPT_GetNumber( scripthandle, "Sound Setup", "NumBits",&NumBits);
+    NumBits = 16;
+    SCRIPT_GetNumber( scripthandle, "Sound Setup", "MixRate",&MixRate);
+-   MixRate = 11000;
++   MixRate = 22050;
+    SCRIPT_GetNumber( scripthandle, "Sound Setup", "MidiPort",&MidiPort);
+    SCRIPT_GetNumber( scripthandle, "Sound Setup", "BlasterAddress",&dummy);
+    BlasterConfig.Address = dummy;
+--- a/Game/sounds.c
++++ b/Game/sounds.c
+@@ -98,7 +98,8 @@
+       }
+    if ( status != FX_Ok )
+       {
+-      Error(EXIT_FAILURE, FX_ErrorString( FX_Error ));
++      FXDevice = NumSoundCards;	/* on without sound */
++      return;
+       }
+ 
+    status = FX_SetCallBack( TestCallBack );
+--- a/audiolib/dsl.c
++++ b/audiolib/dsl.c
+@@ -23,8 +23,6 @@
+ //static Mix_Chunk *blank;
+ static unsigned char *blank_buf;
+ 
+-static SDL_AudioCVT audio_cvt; // used for format conversion
+-
+ /*
+ possible todo ideas: cache sdl/sdl mixer error messages.
+ */
+@@ -68,56 +66,24 @@
+ 	DSL_ErrorCode = ErrorCode;
+ }
+ 
++/* The callback asks for any length: what is left of a mixed buffer goes first. */
+ IRAM_ATTR void audio_cb( void *udata, unsigned char *stream, int len )
+-//static void mixer_callback(int chan, void *stream, int len, void *udata)
+ {
+-	audio_cvt.buf = stream;
+-	audio_cvt.len = len;
+-		
+-	Uint8 *stptr;
+ 	Uint8 *fxptr;
+ 	int copysize;
+-	
+-	/* len should equal _BufferSize, else this is screwed up */
+ 
+-	stptr = (Uint8 *)stream;
+-	
+-	if (_remainder > 0) {
++	while (len > 0) {
++		if (_remainder == 0) {
++			_CallBackFunc();
++			_remainder = _BufferSize;
++		}
++		fxptr = (Uint8 *)(&_BufferStart[MV_MixPage * _BufferSize]);
+ 		copysize = min(len, _remainder);
+-		
+-		fxptr = (Uint8 *)(&_BufferStart[MV_MixPage * 
+-			_BufferSize]);
+-		
+-		memcpy(stptr, fxptr+(_BufferSize-_remainder), copysize);
+-		
+-		len -= copysize;
++		memcpy(stream, fxptr + (_BufferSize - _remainder), copysize);
+ 		_remainder -= copysize;
+-		
+-		stptr += copysize;
+-	}
+-
+-	while (len > 0) {
+-		// new buffer 
+-		
+-		_CallBackFunc();
+-		
+-		fxptr = (Uint8 *)(&_BufferStart[MV_MixPage * 
+-			_BufferSize]);
+-
+-		copysize = min(len, _BufferSize);
+-		
+-		memcpy(stptr, fxptr, copysize);
+-		
++		stream += copysize;
+ 		len -= copysize;
+-		
+-		stptr += copysize;
+ 	}
+-	
+-	_remainder = len;
+-
+-
+-	SDL_ConvertAudio(&audio_cvt);
+-	
+ }
+ 
+ int DSL_Init( void )
+@@ -198,19 +164,21 @@
+ 		
+ 	//Mix_PlayChannel(0, blank, -1);
+ 	
++	/* what the mixer makes: its rate and channels, 16 bits */
+ 	SDL_AudioSpec desired;
+-    SDL_AudioSpec obtained;
+ 
+-	desired.freq = 44000;
+-	desired.format = AUDIO_S16SYS; //: AUDIO_S8;
+-	desired.channels = 1;
+-	desired.samples = 2048;
++	memset(&desired, 0, sizeof(desired));
++	desired.freq = SampleRate;
++	desired.format = AUDIO_S16SYS;
++	desired.channels = channels;
++	desired.samples = blah;
+ 	desired.callback = audio_cb;
+ 
+-    SDL_OpenAudio(&desired, &obtained);
++	if (!(MixMode & SIXTEEN_BIT) || SDL_OpenAudio(&desired, NULL) < 0) {
++		DSL_SetErrorCode(DSL_MixerInitFailure);
++		return DSL_Error;
++	}
+ 
+-	SDL_BuildAudioCVT(&audio_cvt, desired.format, desired.channels, desired.freq, obtained.format, obtained.channels, obtained.freq);
+-	
+ 	SDL_PauseAudio(0); // unpause
+ 
+ 	mixer_initialized = 1;
+@@ -238,6 +206,7 @@
+ 	
+ 	if (mixer_initialized) {
+ 		//Mix_CloseAudio();
++		SDL_CloseAudio();
+ 	}
+ 	
+ 	mixer_initialized = 0;
+@@ -248,11 +217,14 @@
+ 	return _SampleRate;
+ }
+ 
++/* The mixer's lists change in the game's thread and the sound thread: these keep them apart. */
+ uint32_t DisableInterrupts( void )
+ {
++	SDL_LockAudio();
+ 	return 0;
+ }
+ 
+ void RestoreInterrupts( uint32_t flags )
+ {
++	SDL_UnlockAudio();
+ }
+--- a/audiolib/multivoc.c
++++ b/audiolib/multivoc.c
+@@ -120,7 +120,7 @@
+ static int   MV_BufferDescriptor;
+ static int   MV_BufferEmpty[ NumberOfBuffers ];
+ char *MV_MixBuffer[ NumberOfBuffers + 1 ];
+-double *MV_FooBuffer = NULL;
++int32_t *MV_FooBuffer = NULL;	/* the mix, 16-bit samples summed */
+ 
+ static VoiceNode *MV_Voices = NULL;
+ 
+@@ -459,7 +459,7 @@
+ 	}
+ 	
+ 	{
+-		ClearBuffer_DW( MV_FooBuffer, 0, sizeof(double) / 4 * MV_BufferSize / MV_SampleSize * MV_Channels);
++		ClearBuffer_DW( MV_FooBuffer, 0, MV_BufferSize / MV_SampleSize * MV_Channels);
+ 		MV_BufferEmpty[ MV_MixPage ] = TRUE;
+ 	}
+ 	
+@@ -500,10 +500,7 @@
+ 		}
+ 	}
+ 	
+-	if ( MV_ReverbLevel > 0)
+-	{
+-		if (MV_ReverbTable != -1) MV_FPReverb(MV_ReverbTable);
+-	}
++	/* No reverb: it works in floating point for every sample, which the badge does in software. */
+ 
+ 	{
+ 		char *dest;
+@@ -3110,7 +3107,7 @@
+    MV_SetVolume( MV_MaxTotalVolume );
+ 
+ 
+-   MV_FooMemory = sizeof(double) * MixBufferSize * numchannels + 1024;
++   MV_FooMemory = sizeof(int32_t) * MixBufferSize * numchannels + 1024;
+    status = USRHOOKS_GetMem( ( void ** )&ptr, MV_FooMemory);
+    if ( status != USRHOOKS_Ok )
+    {
+--- a/audiolib/mv_mix.c
++++ b/audiolib/mv_mix.c
+@@ -369,19 +369,16 @@
+    uint32_t rate, const char *start, uint32_t length )
+ {
+ 	const unsigned char *src;
+-	double *dest;
++	int32_t *dest;
+ 	unsigned int i;
+ 
+ 	src = (const unsigned char *)start;
+-	dest = (double *)MV_MixDestination;
++	dest = (int32_t *)MV_MixDestination;
+ 
+ 	for (i = 0; i < length; i++) {
+ 		int s = MV_cubic8to16(src, position, rate);
+-		double out;
+-		
+-		out = (double)s * (double)MV_LeftVolume / (double)MV_MaxVolume;
+-		out = out / ((double)0x8000);
+-		*dest += out;
++
++		*dest += s * MV_LeftVolume / MV_MaxVolume;
+ 
+ 		position += rate;
+ 		dest += MV_Channels;
+@@ -395,22 +392,17 @@
+    uint32_t rate, const char *start, uint32_t length )
+ {
+ 	const unsigned char *src;
+-	double *dest;
++	int32_t *dest;
+ 	unsigned int i;
+ 	
+ 	src = (const unsigned char *)start;
+-	dest = (double *)MV_MixDestination;
++	dest = (int32_t *)MV_MixDestination;
+ 
+ 	for (i = 0; i < length; i++) {
+ 		int s = MV_cubic8to16(src, position, rate);
+-		double left, right;
+-		
+-		left = (double)MV_LeftVolume * (double)s / (double)MV_MaxVolume;
+-		left = left / ((double)0x8000);
+-		right = (double)(MV_RightVolume * s) / MV_MaxVolume;
+-		right = right / ((double)0x8000);
+-		dest[0] += left;
+-		dest[1] += right;
++
++		dest[0] += s * MV_LeftVolume / MV_MaxVolume;
++		dest[1] += s * MV_RightVolume / MV_MaxVolume;
+ 
+ 		position += rate;
+ 		dest += MV_Channels;
+@@ -425,19 +417,16 @@
+    uint32_t rate, const char *start, uint32_t length )
+ {
+ 	const short *src;
+-	double *dest;
++	int32_t *dest;
+ 	unsigned int i;
+ 
+ 	src = (const short *)start;
+-	dest = (double *)MV_MixDestination;
++	dest = (int32_t *)MV_MixDestination;
+ 
+ 	for (i = 0; i < length; i++) {
+ 		int s = MV_cubic16(src, position, rate);
+-		double out;
+-		
+-		out = (double)s * (double)MV_LeftVolume / (double)MV_MaxVolume;
+-		out = out / ((double)0x8000);
+-		*dest += out;
++
++		*dest += s * MV_LeftVolume / MV_MaxVolume;
+ 
+ 		position += rate;
+ 		dest += MV_Channels;
+@@ -451,22 +440,17 @@
+    uint32_t rate, const char *start, uint32_t length )
+ {
+ 	const short *src;
+-	double *dest;
++	int32_t *dest;
+ 	unsigned int i;
+ 	
+ 	src = (const short *)start;
+-	dest = (double *)MV_MixDestination;
++	dest = (int32_t *)MV_MixDestination;
+ 
+ 	for (i = 0; i < length; i++) {
+ 		int s = MV_cubic16(src, position, rate);
+-		double left, right;
+-		
+-		left = (double)MV_LeftVolume * (double)s / (double)MV_MaxVolume;
+-		left = left / ((double)0x8000);
+-		right = (double)(MV_RightVolume * s) / MV_MaxVolume;
+-		right = right / ((double)0x8000);
+-		dest[0] += left;
+-		dest[1] += right;
++
++		dest[0] += s * MV_LeftVolume / MV_MaxVolume;
++		dest[1] += s * MV_RightVolume / MV_MaxVolume;
+ 
+ 		position += rate;
+ 		dest += MV_Channels;
+--- a/audiolib/mvreverb.c
++++ b/audiolib/mvreverb.c
+@@ -1,7 +1,7 @@
+ #include "multivoc.h"
+ #include "_multivc.h"
+ 
+-extern double *MV_FooBuffer;
++extern int32_t *MV_FooBuffer;
+ extern int MV_BufferSize;
+ extern int MV_SampleSize;
+ extern int MV_MaxVolume;
+@@ -220,8 +220,8 @@
+ 	{
+ 		for (i = 0; i < count; i++)
+ 		{
+-			double temp = MV_FooBuffer[i];
+-			MV_FooBuffer[i] += ((MixREVERBLeft(temp, temp, reverbBuffer) + MixREVERBRight()) * .5) * (double)volume / (double)MV_MaxVolume;
++			double temp = MV_FooBuffer[i] / (double)0x8000;
++			MV_FooBuffer[i] += (int32_t)(((MixREVERBLeft(temp, temp, reverbBuffer) + MixREVERBRight()) * .5) * (double)volume / (double)MV_MaxVolume * (double)0x8000);
+ 		}
+ 	}
+ 	else
+@@ -229,13 +229,13 @@
+ 		count >>= 1;
+ 		for (i = 0; i < count; i++)
+ 		{
+-			double left = MV_FooBuffer[i*2];
+-			double right = MV_FooBuffer[i*2+1];
++			double left = MV_FooBuffer[i*2] / (double)0x8000;
++			double right = MV_FooBuffer[i*2+1] / (double)0x8000;
+ 			double scale = (double)volume / (double)MV_MaxVolume;
+ 			left += MixREVERBLeft(left, right, reverbBuffer) * scale;
+ 			right += MixREVERBRight() * scale;
+-			MV_FooBuffer[i*2] = left;
+-			MV_FooBuffer[i*2+1] = right;
++			MV_FooBuffer[i*2] = (int32_t)(left * (double)0x8000);
++			MV_FooBuffer[i*2+1] = (int32_t)(right * (double)0x8000);
+ 		}
+ 	}
+ 
+@@ -265,7 +265,7 @@
+ 
+ 	for (i = 0; i < count; i++)
+ 	{
+-		int out = (int)((MV_FooBuffer[i] * (double)0x8000));
++		int out = MV_FooBuffer[i];
+ 		if (out < -32768) pdest[i] = -32768;
+ 		else if (out > 32767) pdest[i] = 32767;
+ 		else pdest[i] = out;
+@@ -278,7 +278,7 @@
+ 
+ 	for (i = 0; i < count; i++)
+ 	{
+-		int out = ((int)((MV_FooBuffer[i] * (double)0x80)));
++		int out = MV_FooBuffer[i] >> 8;
+ 		if (out < -128) dest[i] = 0;
+ 		else if (out > 127) dest[i] = 255;
+ 		else dest[i] = out + 0x80;

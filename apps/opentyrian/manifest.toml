@@ -1,0 +1,80 @@
+# OpenTyrian with the Tyrian 2.1 data (WhyOS sdapps/opentyrian), hand-installed
+# on the card until it came to the store.
+format = 1
+id = "opentyrian"
+name = "OpenTyrian"
+version = "1.0.0"
+build = 1
+summary = "Tyrian 2.1, the vertical scrolling shooter, on OpenTyrian"
+description = """
+Tyrian (1995), a vertical scrolling shooter, with the data of Tyrian 2.1
+on OpenTyrian, a port of the game to C. The picture is the game's 320x200,
+scaled to 720x550 in the middle of the screen. The music and the sound
+effects play on the output chosen in Settings > Sound.
+
+Keys: the arrows move the ship, square fires, triangle changes the fire
+mode, and cross and circle fire the left and right sidekicks. The
+diamond shows the game's help. Esc opens the game's menu, and Enter
+chooses in it.
+
+Settings and saved games are kept in the badge's flash, so they stay
+when the SD card is swapped. The logo key pauses the game.
+
+There is no network play."""
+author = "Eclipse Software and Epic MegaGames (Tyrian), OpenTyrian team, badge port"
+license = "GPL-2.0-or-later AND MIT AND BSD-3-Clause AND LicenseRef-Tyrian21-freeware AND LGPL-2.1-or-later"
+license_file = "opentyrian.txt"
+homepage = "https://github.com/opentyrian/opentyrian"
+source = "https://github.com/johndekroon/WhyOS-Apps/tree/main/apps/opentyrian/source"
+upstream_version = "2.1.20260913"
+changelog = "First version in the store."
+
+type = "game"
+category = "action"
+tags = ["tyrian", "shooter", "shmup", "retro", "epic-megagames"]
+install_location = "sd"
+
+[launch]
+exec = "opentyrian"
+args = "--data=%d/data"
+info = "vertical scrolling shooter"
+icon = "games"
+rotation = "locked"
+statusbar = "hidden"        # the game's picture uses the whole screen
+stack_kb = 128
+
+[requires]
+os_api = 1
+memory_kb = 8192          # the heap limit of the hand-installed app (SANDBOX=8192); the program is 0.5 MB, the data it loads is read from the card
+features = ["sd-card", "display", "keyboard", "audio"]
+
+[storage.config]
+max_kb = 64               # opentyrian/opentyrian.cfg and tyrian.sav (22 save slots)
+
+[[bundled]]
+name = "Tyrian 2.1 data"
+version = "2.1"
+license = "LicenseRef-Tyrian21-freeware"
+source = "https://www.camanis.net/tyrian/tyrian21.zip"
+license_file = "tyrian21-data.txt"
+
+[[bundled]]
+name = "bsound (the badge's game sound)"
+version = "WhyOS 8c504c5"
+license = "MIT"
+source = "https://github.com/johndekroon/WhyOS-Apps/tree/main/apps/opentyrian/source"
+license_file = "bsound.txt"
+
+[[bundled]]
+name = "tinyalsa"
+version = "2.0.0"
+license = "BSD-3-Clause"
+source = "https://github.com/tinyalsa/tinyalsa/archive/v2.0.0/tinyalsa-2.0.0.tar.gz"
+license_file = "tinyalsa.txt"
+
+[[bundled]]
+name = "uClibc-ng"
+version = "1.0.57"
+license = "LGPL-2.1-or-later"
+source = "https://downloads.uclibc-ng.org/releases/1.0.57/"
+license_file = "uClibc-ng.txt"

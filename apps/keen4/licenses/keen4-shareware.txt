@@ -1,0 +1,25 @@
+Commander Keen 4: Secret of the Oracle, shareware episode, v1.4 EGA
+====================================================================
+
+Copyright (c) 1991 id Software. Published as shareware by Apogee Software.
+
+This package carries the shareware data files of Commander Keen 4
+unchanged:
+
+  AUDIO.CK4, Egagraph.ck4, Gamemaps.ck4
+
+They come from 4keen14.zip, the shareware release of Keen 4 v1.4 EGA that
+Omnispeak's README names as the version to play it with:
+
+  https://davidgow.net/keen/4keen14.zip
+  SHA-256 f92e2d02d3779a2e717a50287ef3ed116c22fdf7bcc12ccf676a412e97195cfe
+
+The DOS program in that archive (Keen4e.exe) is left out. The archive
+contains only these files; it holds no licence text and no vendor notice.
+
+The data files remain the property of their copyright holder. They are not
+covered by the GNU General Public License of Omnispeak, the program that
+plays them; Omnispeak's own files that describe the data (ACTION.CK4,
+AUDINFOE.CK4, AUDIODCT.CK4, AUDIOHHD.CK4, EGADICT.CK4, EGAHEAD.CK4,
+EPISODE.CK4, GFXCHUNK.CK4, GFXINFOE.CK4, MAPHEAD.CK4, STRINGS.CK4,
+TILEINFO.CK4) come from its repository's data/keen4/ directory.

@@ -1,0 +1,6 @@
+ck_quit.c id_mm.c id_fs.c id_ca.c id_cfg.c id_in.c id_rf.c id_sd.c id_ti.c id_us_1.c id_us_2.c
+id_us_textscreen.c id_vh.c id_vl.c id_str.c
+ck_act.c ck_inter.c ck_keen.c ck_obj.c ck_map.c ck_phys.c ck_game.c ck_play.c ck_misc.c ck_main.c
+ck_text.c ck_cross.c icon.c
+ck4_map.c ck4_obj1.c ck4_obj2.c ck4_obj3.c ck4_misc.c
+opl/dbopl.c

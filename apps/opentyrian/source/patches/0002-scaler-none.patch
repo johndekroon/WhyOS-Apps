@@ -1,0 +1,13 @@
+The scaler None by default: the PPA scales, and the game's own scaling costs the CPU.
+
+--- a/src/config.c
++++ b/src/config.c
+@@ -249,7 +249,7 @@
+ {
+ 	// defaults
+ 	fullscreen_display = -1;
+-	set_scaler_by_name("Scale2x");
++	set_scaler_by_name("None");
+ 	memcpy(keySettings, defaultKeySettings, sizeof(keySettings));
+ 	
+ 	Config *config = &opentyrian_config;

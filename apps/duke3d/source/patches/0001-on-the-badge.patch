@@ -1,0 +1,483 @@
+diff --git a/Engine/display.c b/Engine/display.c
+index baf4ccb..2347264 100644
+--- a/Engine/display.c
++++ b/Engine/display.c
+@@ -547,7 +547,7 @@ static int root_sdl_event_filter(const SDL_Event *event)
+ 			return(sdl_mouse_button_filter((const SDL_MouseButtonEvent*)event));
+         case SDL_QUIT:
+             /* !!! rcg TEMP */
+-            Error(EXIT_SUCCESS, "Exit through SDL\n"); 
++            gameexit(" ");	/* the logo key: the settings as from the menu */
+ 		default:
+ 			//printf("This event is not handled: %d\n",event->type);
+ 			break;
+diff --git a/Engine/draw.c b/Engine/draw.c
+index 1628542..fce4ad0 100644
+--- a/Engine/draw.c
++++ b/Engine/draw.c
+@@ -10,7 +10,6 @@
+ #include "build.h"
+ #include "draw.h"
+ 
+-int32_t pixelsAllowed = 10000000000;
+ 
+ uint8_t  *transluc = NULL;
+ 
+@@ -74,7 +73,7 @@ IRAM_ATTR void hlineasm4(int32_t numPixels, int32_t shade, uint32_t i4, uint32_t
+ 	    source = shld(source,i4,bits);
+ 	    source = texture[source];
+         
+-		if (pixelsAllowed-- > 0)
++		if (1)
+ 			*dest = globalpalwritten[shade|source];
+         
+ 	    dest--;
+@@ -128,7 +127,7 @@ IRAM_ATTR void rhlineasm4(int32_t i1, uint8_t* texture, int32_t i3, uint32_t i4,
+ 	    ebp &= rmach_esi;
+ 	    i1 = ((i1&0xffffff00)|(((uint8_t *)i3)[rmach_edx]));
+ 
+-		if (pixelsAllowed-- > 0)
++		if (1)
+ 			 ((uint8_t *)rmach6b)[numPixels] = (i1&0xff);
+ 
+ 	    texture -= ebp;
+@@ -180,7 +179,7 @@ IRAM_ATTR void rmhlineasm4(int32_t i1, intptr_t shade, int32_t colorIndex, int32
+         
+         //Check if this colorIndex is the transparent color (255).
+ 	    if ((colorIndex&0xff) != 255) {
+-			if (pixelsAllowed-- > 0)
++			if (1)
+ 			{
+ 				i1 = ((i1&0xffffff00)|(((uint8_t  *)colorIndex)[rmmach_edx]));
+ 				((uint8_t  *)rmach6b)[numPixels] = (i1&0xff);
+@@ -220,7 +219,7 @@ IRAM_ATTR int32_t prevlineasm1(int32_t i1, uint8_t* palette, int32_t i3, int32_t
+         i4 = ((uint32_t)i4) >> mach3_al;
+ 	    i4 = (i4&0xffffff00) | source[i4];
+ 
+-		if (pixelsAllowed-- > 0)
++		if (1)
+ 			*dest = palette[i4];
+ 
+ 		
+@@ -247,7 +246,7 @@ IRAM_ATTR int32_t vlineasm1(int32_t vince, uint8_t* palookupoffse, int32_t numPi
+         
+ 	    temp = texture[temp];
+       
+-		if (pixelsAllowed-- > 0)
++		if (1)
+ 			*dest = palookupoffse[temp];
+ 	    
+ 		vplce += vince;
+@@ -280,7 +279,7 @@ IRAM_ATTR int32_t tvlineasm1(int32_t i1, uint8_t  * texture, int32_t numPixels,
+ 			if (transrev) 
+ 				colorIndex = ((colorIndex>>8)|(colorIndex<<8));
+             
+-			if (pixelsAllowed-- > 0)
++			if (1)
+ 				*dest = transluc[colorIndex];
+ 		}
+         
+@@ -334,7 +333,7 @@ IRAM_ATTR void tvlineasm2(uint32_t i1, uint32_t i2, uintptr_t i3, uintptr_t i4,
+ 				if (transrev) 
+ 					val = ((val>>8)|(val<<8));
+ 
+-				if (pixelsAllowed-- > 0)
++				if (1)
+ 					((uint8_t  *)i6)[tran2edi1] = transluc[val];
+ 			}
+ 		} else if (i4 == 255) { // skipdraw2
+@@ -345,7 +344,7 @@ IRAM_ATTR void tvlineasm2(uint32_t i1, uint32_t i2, uintptr_t i3, uintptr_t i4,
+ 			if (transrev) 
+                 val = ((val>>8)|(val<<8));
+ 
+-			if (pixelsAllowed-- > 0)
++			if (1)
+ 				((uint8_t  *)i6)[tran2edi] = transluc[val];
+ 		} else {
+ 			uint16_t l = ((uint8_t  *)i6)[tran2edi]<<8;
+@@ -356,11 +355,10 @@ IRAM_ATTR void tvlineasm2(uint32_t i1, uint32_t i2, uintptr_t i3, uintptr_t i4,
+ 				l = ((l>>8)|(l<<8));
+ 				r = ((r>>8)|(r<<8));
+ 			}
+-			if (pixelsAllowed-- > 0)
++			if (1)
+ 			{
+ 				((uint8_t  *)i6)[tran2edi] = transluc[l];
+ 				((uint8_t  *)i6)[tran2edi1] =transluc[r];
+-				pixelsAllowed--;
+ 			}
+ 		}
+ 		i6 += bytesperline;
+@@ -383,7 +381,7 @@ IRAM_ATTR int32_t mvlineasm1(int32_t vince, uint8_t* palookupoffse, int32_t i3,
+ 
+ 	    if (temp != 255) 
+ 		{
+-			if (pixelsAllowed-- > 0)
++			if (1)
+ 			*dest = palookupoffse[temp];
+ 		}
+ 
+@@ -422,7 +420,7 @@ IRAM_ATTR void vlineasm4(int32_t columnIndex, intptr_t framebuffer)
+         	    temp = ((uint32_t)vplce[i]) >> mach3_al;
+         	    temp = (((uint8_t *)(bufplce[i]))[temp]);
+                 
+-				if (pixelsAllowed-- > 0)
++				if (1)
+         			dest[index+i] = palookupoffse [i] [temp];
+                 
+ 	            vplce[i] += vince[i];
+@@ -449,8 +447,6 @@ IRAM_ATTR void mvlineasm4(int32_t column, intptr_t framebufferOffset)
+ 
+     do {
+ 
+-		if (pixelsAllowed <= 0)
+-			return;
+ 
+         for (i = 0; i < 4; i++)
+         {
+@@ -459,7 +455,7 @@ IRAM_ATTR void mvlineasm4(int32_t column, intptr_t framebufferOffset)
+ 	      temp = (((uint8_t *)(bufplce[i]))[temp]);
+ 	      if (temp != 255)
+ 		  {
+-			  if (pixelsAllowed-- > 0)
++			  if (1)
+ 				dest[index+i] = palookupoffse[i][temp];
+ 		  }
+ 	      vplce[i] += vince[i];
+@@ -531,7 +527,7 @@ setup:
+         
+         i1 = (i1&0xffffff00) | (((uint8_t  *)spal_eax)[i1]&0xff);
+         
+-        if (pixelsAllowed-- > 0)
++        if (1)
+             *dest = i1;
+         
+         dest += bytesperline;
+@@ -591,7 +587,7 @@ setup:
+         {
+             colorIndex = (colorIndex&0xffffff00) | (((uint8_t  *)spal_eax)[colorIndex]&0xff);
+             
+-            if (pixelsAllowed-- > 0)
++            if (1)
+                 *dest = colorIndex;
+         }
+    
+@@ -671,7 +667,7 @@ IRAM_ATTR void DrawSpriteVerticalLine(int32_t i2, int32_t numPixels, uint32_t i4
+ 
+ 				colorIndex = transluc[val];
+ 
+-				if (pixelsAllowed-- > 0)
++				if (1)
+ 					*dest = colorIndex;
+ 			}
+             
+@@ -743,7 +739,7 @@ void mhlineskipmodify( uint32_t i2, int32_t numPixels, int32_t i5, uint8_t* dest
+ 
+         //Skip transparent color.
+ 		if ((colorIndex&0xff) != 0xff){
+-            if (pixelsAllowed-- > 0)
++            if (1)
+ 				*dest = mmach_asm3[colorIndex];
+         }
+ 	    i2 += mmach_asm1;
+@@ -797,7 +793,7 @@ void thlineskipmodify(int32_t i1, uint32_t i2, uint32_t i3, int32_t i4, int32_t
+ 		    if (transrev) 
+ 				val = ((val>>8)|(val<<8));
+ 
+-			if (pixelsAllowed-- > 0)
++			if (1)
+ 			 *i6 = transluc[val];
+ 	    }
+ 
+@@ -903,7 +899,7 @@ void slopevlin(intptr_t i1, uint32_t i2, int32_t i3, int32_t i4, int32_t i5, int
+ 		    eax = ((eax&0xffffff00)|(*((uint8_t  *)(ebx+edx))));
+ 		    ebx = esi;
+ 
+-			if (pixelsAllowed-- > 0)
++			if (1)
+ 				*((uint8_t  *)i1) = (eax&0xff);
+ 
+ 		    edx = edi;
+diff --git a/Engine/draw.h b/Engine/draw.h
+index 0f2a656..daaad3f 100644
+--- a/Engine/draw.h
++++ b/Engine/draw.h
+@@ -81,7 +81,6 @@ void settrans(int32_t type);
+ //VISUALIZE RENDERER
+ 
+ #define MAX_PIXEL_RENDERERED ((1600*1200)+20000 )
+-extern int32_t pixelsAllowed;
+ 
+ #define RENDER_DRAW_WALL_BORDERS 1
+ #define RENDER_DRAW_WALL_INSIDE 1
+diff --git a/Engine/engine.c b/Engine/engine.c
+index 77a9941..8e95c09 100644
+--- a/Engine/engine.c
++++ b/Engine/engine.c
+@@ -2813,7 +2813,7 @@ void drawrooms(int32_t daposx, int32_t daposy, int32_t daposz,short daang, int32
+ 		pixelRenderable =  0 ;
+ 
+ 	//pixelsAllowed = pixelRenderable;
+-	pixelsAllowed = 100000000;
++
+ 	//printf("%d\n",pixelsAllowed);
+ 
+     beforedrawrooms = 0;
+diff --git a/Engine/platform.h b/Engine/platform.h
+index 30542dd..45a54ff 100644
+--- a/Engine/platform.h
++++ b/Engine/platform.h
+@@ -1,19 +1,7 @@
+ #ifndef _INCLUDE_PLATFORM_H_
+ #define _INCLUDE_PLATFORM_H_
+ 
+-#if (defined PLATFORM_WIN32)
+-    #include "win32_compat.h"
+-#elif (defined PLATFORM_UNIX)
+-    #include "unix_compat.h"
+-#elif (defined PLATFORM_DOS)
+-    #include "doscmpat.h"
+-#elif (defined __APPLE__)
+-    #include "macos_compat.h"
+-#else
+-//#error Define your platform!
+-// Gadget Workbench - include for ESP32 compatibility
+-    #include "esp32_compat.h"
+-#endif
++#include "esp32_compat.h"
+ 
+ #if (!defined __EXPORT__)
+     #define __EXPORT__
+diff --git a/Engine/tiles.c b/Engine/tiles.c
+index ba96c38..666605a 100644
+--- a/Engine/tiles.c
++++ b/Engine/tiles.c
+@@ -14,6 +14,10 @@
+ #include "esp_attr.h"
+ #include "esp_heap_caps.h"
+ 
++/* the most the tiles may take of the app's heap */
++#define TILE_CACHE (6 * 1024 * 1024)
++extern long tile_cache_size(long want);
++
+ char  artfilename[20];
+ 
+ tile_t *tiles;//[MAXTILES];
+@@ -270,7 +274,7 @@ int loadpics(char  *filename, char * gamedir)
+     /* try dpmi_DETERMINEMAXREALALLOC! */
+     heap_caps_print_heap_info(MALLOC_CAP_SPIRAM);
+ 
+-    cachesize = max(artsize,1048576);
++    cachesize = tile_cache_size(min(max(artsize,1048576), TILE_CACHE));
+     while ((pic = (uint8_t  *)kkmalloc(cachesize)) == NULL)
+     {
+         cachesize -= 65536L;
+diff --git a/Game/config.c b/Game/config.c
+index 344501c..7b234f2 100644
+--- a/Game/config.c
++++ b/Game/config.c
+@@ -117,9 +117,8 @@ void CONFIG_GetSetupFilename( void )
+ 		if(fp)
+ 			fclose(fp);
+         else{
+-			// It doesn't exist, so revert to the main one.
+-			printf("Config file: %s does not exist, using main config.\n", setupfilename);
+-			sprintf(setupfilename, "%s", SETUPFILENAME);
++			// It doesn't exist yet: it will be written there, the current directory is not ours.
++			printf("Config file: %s does not exist yet.\n", setupfilename);
+ 		}
+       SDL_UnlockDisplay();
+ 
+@@ -227,8 +226,8 @@ void CONFIG_SetDefaults( void )
+    OpponentSoundToggle = 1;
+    FXVolume = 64;
+    MusicVolume = 64;
+-   FXDevice = SoundScape;
+-   MusicDevice = -1;
++   FXDevice = NumSoundCards;
++   MusicDevice = NumSoundCards;
+    ReverseStereo = 0;
+    
+    NumVoices = 32;
+@@ -555,7 +554,7 @@ void readsavenames(void)
+     short i;
+     uint8_t  fn[] = "game_.sav";
+     FILE *fil;
+-	char  fullpathsavefilename[16];
++	char  fullpathsavefilename[512];
+ 
+ 
+     for (i=0;i<10;i++)
+diff --git a/Game/game.c b/Game/game.c
+index fb89544..1176dd0 100644
+--- a/Game/game.c
++++ b/Game/game.c
+@@ -2422,7 +2422,9 @@ void gameexit(char  *msg)
+     if(msg && *msg && *msg != ' ')
+         printf("gameexit: %s\n", msg);
+ 
+-    _exit(0);
++    CONFIG_WriteSetup();
++    SDL_Quit();
++    exit(0);
+ }
+ 
+ 
+@@ -8012,8 +8014,15 @@ int dukeGRP_Match(char* filename,int length)
+ #include <dirent.h>
+ void findGRPToUse(char * groupfilefullpath){
+ #ifdef PLATFORM_ESP32
+-    /* No opendir/readdir in papp — use fixed GRP path */
+-    sprintf(groupfilefullpath, "%s/duke3d.grp", getGameDir());
++    /* the player's own copy in the data folder, else one in the app's directory */
++    const char *data = getenv("APP_DATA"), *dir = getenv("APP_DIR");
++    FILE *f;
++
++    sprintf(groupfilefullpath, "%s/duke3d.grp", data ? data : ".");
++    if ((f = fopen(groupfilefullpath, "rb")))
++        fclose(f);
++    else if (dir)
++        sprintf(groupfilefullpath, "%s/duke3d.grp", dir);
+ }
+ #else
+     char directoryToScan[512];
+@@ -8690,7 +8699,7 @@ void opendemowrite(void)
+     int32_t dummylong = 0;
+     uint8_t  ver;
+     short i;
+-	char  fullpathdemofilename[16];
++	char  fullpathdemofilename[512];
+ 
+     if(ud.recstat == 2) kclose(recfilep);
+ 
+@@ -8872,14 +8881,8 @@ int32_t playback(void)
+ 
+     k = 0;
+ 
+-    printf("[DIAG] playback: entering menu loop (foundemo=%d reccnt=%d)\n", foundemo, (int)ud.reccnt); fflush(stdout);
+-    { static int _ml_cnt = 0; _ml_cnt = 0; (void)_ml_cnt; }
+     while (ud.reccnt > 0 || foundemo == 0)
+     {
+-        { static int _ml_cnt = 0;
+-          if ((_ml_cnt & 31) == 0) { printf("[DIAG] menu loop iter=%d gm=0x%x tc=%d\n", _ml_cnt, (unsigned)ps[myconnectindex].gm, (int)totalclock); fflush(stdout); }
+-          _ml_cnt++;
+-        }
+ 
+         if(foundemo) while ( totalclock >= (lockclock+TICSPERFRAME) )
+         {
+diff --git a/Game/menues.c b/Game/menues.c
+index 12a5d94..764a83c 100644
+--- a/Game/menues.c
++++ b/Game/menues.c
+@@ -24,6 +24,7 @@ Prepared for public release: 03/21/2003 - Charlie Wiederhold, 3D Realms
+ */
+ //-------------------------------------------------------------------------
+ 
++extern void keep_on_card(void);
+ #include "duke3d.h"
+ #include "mouse.h"
+ #include "animlib.h"
+@@ -152,15 +153,9 @@ void cmenu(short cm)
+ }
+ 
+ 
++/* nothing reads it back, and the current directory is not the app's */
+ void savetemp(char  *fn,uint8_t* daptr,int32_t dasiz)
+ {
+-    int fp;
+-
+-    fp = open(fn,O_WRONLY|O_CREAT|O_TRUNC|O_BINARY,S_IRUSR|S_IWUSR|S_IRGRP|S_IWGRP);
+-
+-    write(fp,(uint8_t  *)daptr,dasiz);
+-
+-    close(fp);
+ }
+ 
+ void getangplayers(short snum)
+@@ -784,6 +779,7 @@ int saveplayer(int8_t spot)
+          fflush(fil);
+          printf("[SAVE] fflush done, closing file\n");
+          fclose(fil);
++         keep_on_card();
+          printf("[SAVE] fclose done\n");
+ 
+      if(ud.multimode < 2)
+@@ -3321,12 +3317,6 @@ else
+ 
+             if(current_menu >= 360 && current_menu <= 369 )
+             {
+-                /* ESP32-P4: auto-fill empty save slot with default name */
+-                if(ud.savegame[current_menu-360][0] == 0)
+-                {
+-                    sprintf(ud.savegame[current_menu-360], "SAVE %d", current_menu-360);
+-                    inputloc = strlen(ud.savegame[current_menu-360]);
+-                }
+                 sprintf(text,"PLAYERS: %-2d                      ",ud.multimode);
+                 gametext(160,158,text,0,2+8+16);
+                 sprintf(text,"EPISODE: %-2d / LEVEL: %-2d / SKILL: %-2d",1+ud.volume_number,1+ud.level_number,ud.player_skill);
+@@ -3348,12 +3338,10 @@ else
+ 
+                 if( x == 1 )
+                 {
++                    /* no name typed: a default, at Enter, or the name can't be wiped to type another */
+                     if( ud.savegame[current_menu-360][0] == 0 )
+-                    {
+-                        KB_FlushKeyboardQueue();
+-                        cmenu(351);
+-                    }
+-                    else
++                        sprintf(ud.savegame[current_menu-360], "SAVE %d", current_menu-360);
++
+                     {
+                         if(ud.multimode > 1)
+                             saveplayer(-1-(current_menu-360));
+diff --git a/compat/SDL.h b/compat/SDL.h
+index 646a26f..ff7ca30 100644
+--- a/compat/SDL.h
++++ b/compat/SDL.h
+@@ -21,18 +21,19 @@ typedef int SDLMod;
+ #define SDLK_FIRST 0
+ #define SDLK_LAST 1024
+ 
+-#define SDLK_KP4 SDLK_LEFT
+-#define SDLK_KP6 SDLK_RIGHT
+-#define SDLK_KP8 SDLK_UP
+-#define SDLK_KP2 SDLK_DOWN
+-#define SDLK_KP5 SDLK_BACKSLASH
+-#define SDLK_KP0 SDLK_RETURN
+-#define SDLK_KP9 SDLK_PAGEUP
+-#define SDLK_KP3 SDLK_PAGEDOWN
+-
+-#define SDLK_KP7 0
+-#define SDLK_KP1 0
+-#define SDLK_PRINT 0
++/* keys of their own: as the keys they stand for here, the keypad's lines of the
++   engine's table overwrite those, and Enter became keypad 0 */
++#define SDLK_KP0 1001
++#define SDLK_KP1 1002
++#define SDLK_KP2 1003
++#define SDLK_KP3 1004
++#define SDLK_KP4 1005
++#define SDLK_KP5 1006
++#define SDLK_KP6 1007
++#define SDLK_KP7 1008
++#define SDLK_KP8 1009
++#define SDLK_KP9 1010
++#define SDLK_PRINT 1011
+ 
+ #define AUDIO_S16SYS 16
+ #define AUDIO_S8 8
+diff --git a/compat/SDL_input.h b/compat/SDL_input.h
+index 256b60c..841fb92 100644
+--- a/compat/SDL_input.h
++++ b/compat/SDL_input.h
+@@ -11,7 +11,8 @@
+ 
+ typedef Sint32 SDL_Keycode;
+ 
+-#define SDLK_SCANCODE_MASK 0
++/* above the characters, or F2 is ; and the keypad's point c in the engine's table */
++#define SDLK_SCANCODE_MASK 512
+ #define SDL_SCANCODE_TO_KEYCODE(X) (X | SDLK_SCANCODE_MASK)
+ 
+ enum {

@@ -1,0 +1,14 @@
+--- a/src/id_sd.c
++++ b/src/id_sd.c
+@@ -74,8 +74,11 @@
+ // NOT initialized to 0 since this can lead to division by zero on startup.
+ static int16_t sd_scaledPITTimerDivisor = 1;
+ 
++void SD_Badge_Clock(void);
++
+ uint32_t SD_GetTimeCount()
+ {
++	SD_Badge_Clock();
+ 	return sd_timeCount;
+ }
+ 

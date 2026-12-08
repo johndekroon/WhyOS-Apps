@@ -1,0 +1,34 @@
+--- a/src/id_fs.c
++++ b/src/id_fs.c
+@@ -65,9 +65,21 @@
+ 	return oldOff;
+ }
+ 
++#ifdef WHYOS
++#include <unistd.h>
++/* The card keeps what is written in memory for a while: a reset would lose a saved game. */
++static FS_File fs_written;
++#endif
++
+ void FS_CloseFile(FS_File file)
+ {
+ 	fclose(file);
++#ifdef WHYOS
++	if (file == fs_written) {
++		fs_written = 0;
++		sync();
++	}
++#endif
+ }
+ 
+ #if defined(__linux__) && !defined(__STRICT_ANSI__) && !defined(WHYOS)
+@@ -293,6 +305,9 @@
+ 	if (!FS_IsFileValid(file))
+ 		file = FSL_CreateFileInDir(fs_userPath, fileName);
+ 
++#ifdef WHYOS
++	fs_written = file;
++#endif
+ 	return file;
+ }
+ 

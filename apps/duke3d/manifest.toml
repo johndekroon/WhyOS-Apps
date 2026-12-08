@@ -1,0 +1,97 @@
+# Duke Nukem 3D: Chocolate Duke3D as ported to the ESP32-P4 in RetroESP32-P4, with our
+# SDL (WhyOS sdapps/duke3d), with the game's data (duke3d.grp of the Plutonium Pak 1.4).
+format = 1
+id = "duke3d"
+name = "Duke Nukem 3D"
+version = "1.0.0"
+build = 1
+summary = "Duke Nukem 3D with the Plutonium Pak, on Chocolate Duke3D"
+description = """
+Duke Nukem 3D (3D Realms, 1996) on Chocolate Duke3D, a port of the game's
+released source code, as RetroESP32-P4 ported it to the ESP32-P4. The
+picture is the game's 320x200, scaled to 720x550 in the middle of the
+screen. The sound effects and Duke's voice play on the output chosen in
+Settings > Sound.
+
+The game's data, duke3d.grp of the Plutonium Pak 1.4 (four episodes),
+comes with the package (44 MB). A duke3d.grp of your own in
+badge/appdata/duke3d/ on the SD card goes before it: the game recognises
+those of the shareware 1.3D, the full 1.3D, the Plutonium Pak 1.4 and
+the Atomic Edition 1.5.
+
+Keys: the arrows walk and turn, square fires, triangle opens doors, cross
+jumps, circle crouches, the cloud shows the map and the diamond uses the
+item in hand; the number keys choose a weapon. Esc opens the game's
+menu.
+
+Settings and saved games go to the same folder on the SD card. The logo
+key pauses the game on the SD card; without a card it saves the settings
+and ends.
+
+One player only. There is no music, and the reverb of some rooms is left
+out. The game needs most of the badge's memory: close other apps first,
+and a program started beside it, such as an SSH login, can end it."""
+author = "3D Realms, Ken Silverman (Build), Chocolate Duke3D, RetroESP32-P4, badge port"
+license = "GPL-2.0-or-later AND LicenseRef-BUILDLIC AND LicenseRef-Duke3D-data AND MIT AND BSD-3-Clause AND LGPL-2.1-or-later"
+license_file = "chocolate-duke3d.txt"
+homepage = "https://github.com/giltal/RetroESP32-P4"
+source = "https://github.com/johndekroon/WhyOS-Apps/tree/main/apps/duke3d/source"
+upstream_version = "RetroESP32-P4 git 339f17f"
+changelog = "First version in the store."
+content_warning = "Violence, blood and sexual content, as in the original game."
+
+type = "game"
+category = "action"
+tags = ["duke-nukem", "fps", "shooter", "retro", "build-engine"]
+install_location = "sd"
+
+[launch]
+exec = "duke3d"
+info = "first-person shooter"
+icon = "games"
+rotation = "locked"
+statusbar = "hidden"        # the game's picture uses the whole screen
+stack_kb = 256
+
+[requires]
+os_api = 1
+memory_kb = 10240         # the heap limit of the hand-installed app (SANDBOX=10240): the 0.8 MB program, a tile cache of up to 6 MB that stops 3.5 MB short of a full pool, and what the game asks for after it
+features = ["sd-card", "display", "keyboard", "audio"]
+
+[storage.data]
+max_mb = 45               # settings, saved games and a duke3d.grp of the player's own (11 to 44 MB)
+
+[[bundled]]
+name = "Build engine (Engine/)"
+version = "RetroESP32-P4 339f17f"
+license = "LicenseRef-BUILDLIC"
+source = "https://github.com/giltal/RetroESP32-P4/tree/339f17ff74eea4fe250d749fdcf0b5e544519c2a/components/duke3d/Engine"
+license_file = "BUILDLIC.txt"
+
+[[bundled]]
+name = "Duke Nukem 3D data (duke3d.grp, Plutonium Pak 1.4)"
+version = "1.4"
+license = "LicenseRef-Duke3D-data"
+source = "https://github.com/giltal/RetroESP32-P4/tree/339f17ff74eea4fe250d749fdcf0b5e544519c2a/SDcard/roms/duke3d"
+license_file = "duke3d-data.txt"
+
+[[bundled]]
+name = "bsound (the badge's game sound)"
+version = "WhyOS 8c504c5"
+license = "MIT"
+source = "https://github.com/johndekroon/WhyOS-Apps/tree/main/apps/duke3d/source"
+license_file = "bsound.txt"
+
+[[bundled]]
+name = "tinyalsa"
+version = "2.0.0"
+license = "BSD-3-Clause"
+source = "https://github.com/tinyalsa/tinyalsa/archive/v2.0.0/tinyalsa-2.0.0.tar.gz"
+license_file = "tinyalsa.txt"
+
+[[bundled]]
+name = "uClibc-ng"
+version = "1.0.57"
+license = "LGPL-2.1-or-later"
+source = "https://downloads.uclibc-ng.org/releases/1.0.57/"
+license_file = "uClibc-ng.txt"

@@ -1,0 +1,9 @@
+Duke Nukem 3D data: duke3d.grp of the Plutonium Pak 1.4 (44,348,015 bytes,
+SHA-256 89a60aa26333bd659a9aa1aff77666e061da64317349a6a742c1d92754836f2c),
+as RetroESP32-P4 carries it at commit 339f17ff74eea4fe250d749fdcf0b5e544519c2a
+(SDcard/roms/duke3d/duke3d.grp).
+
+The data is the game's own, copyright 3D Realms Entertainment and its
+successors. It is not covered by the GNU General Public License of the
+engine's source code or by the Build engine licence, and comes with no
+licence of its own.

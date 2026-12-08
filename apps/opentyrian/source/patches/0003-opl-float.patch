@@ -1,0 +1,117 @@
+The OPL emulation without double: the badge does floating point in software, and per sample
+and operator it computed in double, which took most of core 1 while a level played (the sound
+thread fell behind, the sound broke up). The envelope is single precision now, and the output
+an integer multiply by a gain set when the envelope step or the volume changes.
+test/test_oplcmp.sh compares it with the original on the build host.
+
+--- a/src/opl.c
++++ b/src/opl.c
+@@ -30,7 +30,7 @@
+ #include <stdlib.h> // rand()
+ #include <string.h> // memset()
+ 
+-#define fltype double
++#define fltype float	/* the badge has no FPU in its ABI: single precision in software is about twice as fast as double */
+ 
+  /*
+  define attribution that inlines/forces inlining of a function (optional)
+@@ -116,6 +116,7 @@
+  */
+ typedef struct operator_struct {
+ 	Bit32s cval, lastcval;			// current output/last output (used for feedback)
++	Bit32s gain;				// step_amp*vol*2^43, set with them: the output in integers
+ 	Bit32u tcount, wfpos, tinc;		// time (position in waveform) and time increment
+ 	fltype amp, step_amp;			// and amplification (envelope)
+ 	fltype vol;						// volume
+@@ -145,6 +146,10 @@
+ #endif
+ } op_type;
+ 
++// vol <= 2^-14 and step_amp < 2 (the attack's first step): gain < 2^30, and fine enough at the
++// smallest vol (2^-29) for an operator that modulates another
++#define OP_GAIN(op)	((op)->gain = (Bit32s)((op)->step_amp*(op)->vol*(fltype)8796093022208.0))
++
+ // per-chip variables
+ static op_type op[MAXOPERATORS];
+ 
+@@ -356,7 +361,8 @@
+ 		// step_amp: 0.0 to 1.0
+ 		// vol  : 1/2^14 to 1/2^29 (/0x4000; /1../0x8000)
+ 
+-		op_pt->cval = (Bit32s)(op_pt->step_amp*op_pt->vol*op_pt->cur_wform[i&op_pt->cur_wmask]*trem/16.0);
++		int64_t p = (int64_t)(op_pt->cur_wform[i&op_pt->cur_wmask]*trem)*op_pt->gain;	/* |wform*trem| < 2^30 */
++		op_pt->cval = (Bit32s)(p >= 0 ? p >> 47 : -(-p >> 47));	/* step_amp*vol*wform*trem/16, cut toward 0 as the cast did */
+ 	}
+ }
+ 
+@@ -379,7 +385,7 @@
+ // operator in release mode, if output level reaches zero the operator is turned off
+ void operator_release(op_type* op_pt) {
+ 	// ??? boundary?
+-	if (op_pt->amp > 0.00000001) {
++	if (op_pt->amp > (fltype)0.00000001) {
+ 		// release phase
+ 		op_pt->amp *= op_pt->releasemul;
+ 	}
+@@ -388,14 +394,14 @@
+ 	for (Bit32u ct=0; ct<num_steps_add; ct++) {
+ 		op_pt->cur_env_step++;						// sample counter
+ 		if ((op_pt->cur_env_step & op_pt->env_step_r)==0) {
+-			if (op_pt->amp <= 0.00000001) {
++			if (op_pt->amp <= (fltype)0.00000001) {
+ 				// release phase finished, turn off this operator
+ 				op_pt->amp = 0.0;
+ 				if (op_pt->op_state == OF_TYPE_REL) {
+ 					op_pt->op_state = OF_TYPE_OFF;
+ 				}
+ 			}
+-			op_pt->step_amp = op_pt->amp;
++			op_pt->step_amp = op_pt->amp; OP_GAIN(op_pt);
+ 		}
+ 	}
+ 	op_pt->generator_pos -= num_steps_add*FIXEDPT;
+@@ -424,7 +430,7 @@
+ 					op_pt->op_state = OF_TYPE_SUS_NOKEEP;
+ 				}
+ 			}
+-			op_pt->step_amp = op_pt->amp;
++			op_pt->step_amp = op_pt->amp; OP_GAIN(op_pt);
+ 		}
+ 	}
+ 	op_pt->generator_pos -= num_steps_add*FIXEDPT;
+@@ -439,16 +445,16 @@
+ 	for (Bit32u ct=0; ct<num_steps_add; ct++) {
+ 		op_pt->cur_env_step++;	// next sample
+ 		if ((op_pt->cur_env_step & op_pt->env_step_a)==0) {		// check if next step already reached
+-			if (op_pt->amp > 1.0) {
++			if (op_pt->amp > (fltype)1.0) {
+ 				// attack phase finished, next: decay
+ 				op_pt->op_state = OF_TYPE_DEC;
+ 				op_pt->amp = 1.0;
+-				op_pt->step_amp = 1.0;
++				op_pt->step_amp = 1.0; OP_GAIN(op_pt);
+ 			}
+ 			op_pt->step_skip_pos_a <<= 1;
+ 			if (op_pt->step_skip_pos_a==0) op_pt->step_skip_pos_a = 1;
+ 			if (op_pt->step_skip_pos_a & op_pt->env_step_skip_a) {	// check if required to skip next step
+-				op_pt->step_amp = op_pt->amp;
++				op_pt->step_amp = op_pt->amp; OP_GAIN(op_pt);
+ 			}
+ 		}
+ 	}
+@@ -597,6 +603,7 @@
+ 	fltype vol_in = (fltype)((fltype)(adlibreg[ARC_KSL_OUTLEV+regbase]&63) +
+ 							kslmul[adlibreg[ARC_KSL_OUTLEV+regbase]>>6]*kslev[oct][frn>>6]);
+ 	op_pt->vol = (fltype)(pow(FL2,(fltype)(vol_in * -0.125 - 14)));
++	OP_GAIN(op_pt);
+ 
+ 	// operator frequency changed, care about features that depend on it
+ 	change_attackrate(regbase,op_pt);
+@@ -646,6 +653,7 @@
+ 		op[i].amp = 0.0;
+ 		op[i].step_amp = 0.0;
+ 		op[i].vol = 0.0;
++		op[i].gain = 0;
+ 		op[i].tcount = 0;
+ 		op[i].tinc = 0;
+ 		op[i].toff = 0;

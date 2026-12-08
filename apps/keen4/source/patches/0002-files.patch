@@ -1,0 +1,11 @@
+--- a/src/id_fs.c
++++ b/src/id_fs.c
+@@ -70,7 +70,7 @@
+ 	fclose(file);
+ }
+ 
+-#if defined(__linux__) && !defined(__STRICT_ANSI__)
++#if defined(__linux__) && !defined(__STRICT_ANSI__) && !defined(WHYOS)
+ #include <dirent.h>
+ #include <fcntl.h>
+ #include <sys/stat.h>

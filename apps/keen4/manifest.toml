@@ -1,0 +1,83 @@
+# Commander Keen 4: Omnispeak with the shareware data (WhyOS sdapps/keen4),
+# hand-installed on the card until it came to the store.
+format = 1
+id = "keen4"
+name = "Commander Keen 4"
+version = "1.0.0"
+build = 1
+summary = "Commander Keen 4, Secret of the Oracle: the shareware episode"
+description = """
+The shareware episode of Commander Keen 4, Secret of the Oracle (id
+Software, 1991), on Omnispeak, a reimplementation of the game's engine.
+The picture is the game's 320x200, scaled to 720x550 in the middle of the
+screen. The AdLib music and the sound effects, or the PC speaker, play on
+the output chosen in Settings > Sound, as the game's own sound settings
+have it.
+
+Keys: the arrows walk, look up and down, and climb. Square jumps,
+triangle is the pogo stick, cross fires, circle shows the status screen,
+the cloud turns the score box on or off, and the diamond shows the help.
+Esc opens the game's menu: load, save, settings and quit.
+
+Saved games and settings go to the app's folder on the SD card. The logo
+key pauses the game on the SD card; without a card it saves the settings
+and ends.
+
+This is the shareware episode only, without the DOS program."""
+author = "id Software (Commander Keen), David Gow and others (Omnispeak), badge port"
+license = "GPL-2.0-or-later AND MIT AND BSD-3-Clause AND LicenseRef-Keen4-shareware AND LGPL-2.1-or-later"
+license_file = "omnispeak.txt"
+homepage = "https://davidgow.net/keen/omnispeak.html"
+source = "https://github.com/johndekroon/WhyOS-Apps/tree/main/apps/keen4/source"
+upstream_version = "Omnispeak git 46cefb3"
+changelog = "First version in the store."
+
+type = "game"
+category = "action"
+tags = ["keen", "platformer", "retro", "id-software", "apogee"]
+install_location = "sd"
+
+[launch]
+exec = "keen4"
+args = "/GAMEPATH %d /USERPATH %D"
+info = "Secret of the Oracle, shareware"
+icon = "games"
+rotation = "locked"
+statusbar = "hidden"        # the game's picture uses the whole screen
+stack_kb = 64
+
+[requires]
+os_api = 1
+memory_kb = 8192          # the heap limit of the hand-installed app (SANDBOX=8192); on the badge 6.1 MB of the pool stayed free while it ran
+features = ["sd-card", "display", "keyboard", "audio"]
+
+[storage.data]
+max_mb = 1                # saved games and settings
+
+[[bundled]]
+name = "Commander Keen 4 shareware data (v1.4 EGA)"
+version = "1.4"
+license = "LicenseRef-Keen4-shareware"
+source = "https://davidgow.net/keen/4keen14.zip"
+license_file = "keen4-shareware.txt"
+
+[[bundled]]
+name = "bsound (the badge's game sound)"
+version = "WhyOS 8c504c5"
+license = "MIT"
+source = "https://github.com/johndekroon/WhyOS-Apps/tree/main/apps/keen4/source"
+license_file = "bsound.txt"
+
+[[bundled]]
+name = "tinyalsa"
+version = "2.0.0"
+license = "BSD-3-Clause"
+source = "https://github.com/tinyalsa/tinyalsa/archive/v2.0.0/tinyalsa-2.0.0.tar.gz"
+license_file = "tinyalsa.txt"
+
+[[bundled]]
+name = "uClibc-ng"
+version = "1.0.57"
+license = "LGPL-2.1-or-later"
+source = "https://downloads.uclibc-ng.org/releases/1.0.57/"
+license_file = "uClibc-ng.txt"

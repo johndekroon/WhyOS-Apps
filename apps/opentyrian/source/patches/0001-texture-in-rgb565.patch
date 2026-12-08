@@ -1,0 +1,15 @@
+The texture in RGB565, as the panel. The scalers that only have 32 bits then fail, and the menu keeps the one it had.
+
+diff --git a/src/video.c b/src/video.c
+
+--- a/src/video.c
++++ b/src/video.c
+@@ -143,7 +143,7 @@ static void init_texture(void)
+ {
+ 	assert(main_window_renderer != NULL);
+ 
+-	int bpp = 32; // TODOSDL2
++	int bpp = 16;
+ 	Uint32 format = bpp == 32 ? SDL_PIXELFORMAT_RGB888 : SDL_PIXELFORMAT_RGB565;
+ 	int scaler_w = scalers[scaler].width;
+ 	int scaler_h = scalers[scaler].height;

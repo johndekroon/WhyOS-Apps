@@ -1,0 +1,7 @@
+Engine/cache.c Engine/display.c Engine/draw.c Engine/dummy_multi.c Engine/engine.c
+Engine/filesystem.c Engine/fixedPoint_math.c Engine/tiles.c
+Game/actors.c Game/animlib.c Game/config.c Game/console.c Game/control.c Game/cvar_defs.c
+Game/cvars.c Game/dummy_audiolib.c Game/game.c Game/gamedef.c Game/global.c Game/keyboard.c
+Game/menues.c Game/player.c Game/premap.c Game/rts.c Game/scriplib.c Game/sector.c Game/sounds.c
+audiolib/dsl.c audiolib/fx_man.c audiolib/ll_man.c audiolib/multivoc.c audiolib/mv_mix.c
+audiolib/mvreverb.c audiolib/nodpmi.c audiolib/nomusic.c audiolib/pitch.c audiolib/user.c
