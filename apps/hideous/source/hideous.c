@@ -31,22 +31,30 @@
  * as "?".
  * The settings are in APP_CONFIG/settings.
  *
- * The mouse (the list's first row, always there) is usbd's boot mouse,
- * /dev/hidg1: held arrows move the pointer, slowly at first (a tap is one
- * pixel) and faster the longer they are held; Enter is the left button,
- * held for dragging; the cross a right click; Fn+Up/Down the wheel.
- * Keep awake (the triangle) moves the pointer a pixel and back every
- * AWAKE_MS while the app runs, on any screen, so the computer does not go
- * to sleep or show its user away. An image without the mouse has no
- * hidg1: the screen says so.
+ * Keyboard and mouse (the list's first row, always there): the badge's
+ * keys go to the computer as they are pressed and let go, on usbd's boot
+ * keyboard (/dev/hidg0) and boot mouse (/dev/hidg1), in one of two modes
+ * the triangle switches (hid_key). In mouse mode held arrows move the
+ * pointer, slowly at first (a tap is one pixel) and faster the longer
+ * they are held; Ctrl is the left button (held for dragging), Alt the
+ * right one, Fn+Ctrl the middle one, Fn+Up/Down the wheel, and Esc goes
+ * back to the list; the other keys type. In keyboard mode every key
+ * types, Esc and the arrows too. In both the square is the Windows key
+ * (Cmd on a Mac), the cross Esc, Fn+Backspace Delete, Fn+arrows Page
+ * Up/Down, Home and End, Fn with a symbol key F1-F6 and Fn with 1 to =
+ * F1-F12. Keep awake (the square's options on that row) moves the pointer
+ * a pixel and back every AWAKE_MS while the app runs, on any screen, so
+ * the computer does not go to sleep or show its user away. An image
+ * without the mouse has no hidg1: the screen says so.
  *
  * Keys (docs/APPS.md): Enter types, the square opens the
  * snippet's options, the triangle adds one, the cross edits it; the
  * circle shows what was typed this session, the cloud the settings, the
  * diamond the help. Esc closes, or goes back one layer. In the editor's
  * text the square inserts a key or shortcut (Insert key), the triangle a
- * pause, and Shift, Ctrl or Alt with a key puts that key in (key_token). The mouse screen reads
- * presses and releases (mouse_key), the rest only presses (key).
+ * pause, and Shift, Ctrl or Alt with a key puts that key in (key_token).
+ * Keyboard and mouse reads presses and releases (hid_key), the rest only
+ * presses (key).
  *
  * The panel is drawn into a whole picture (1 MB, malloc'd at the start),
  * so that pop-ups can blur what is under them; without room for it, one
@@ -95,6 +103,7 @@
 #define KEY_LEFTCTRL	29
 #define KEY_LEFTALT	56
 #define KEY_RIGHTALT	100
+#define KEY_LEFTMETA	125		/* the logo key: the system's */
 #define KEY_FN		0x1d0
 
 /* ---- the snippets ------------------------------------------------------- */
@@ -110,12 +119,12 @@ struct snip { char name[NM_MAX + 1], text[TEXT_MAX + 1]; };
 static struct snip S[SN_MAX];
 static int n_snip;
 
-enum { SC_LIST, SC_EDIT, SC_LOG, SC_SETTINGS, SC_MOUSE };
-enum { POP_NONE, POP_HELP, POP_MENU, POP_DELETE, POP_LAYOUT, POP_SPEED, POP_TYPING, POP_MSPEED, POP_MOUSE,
+enum { SC_LIST, SC_EDIT, SC_LOG, SC_SETTINGS, SC_HID };
+enum { POP_NONE, POP_HELP, POP_MENU, POP_DELETE, POP_LAYOUT, POP_SPEED, POP_TYPING, POP_MSPEED, POP_HIDMENU,
        POP_KEY };
 enum { LAY_US, LAY_INTL, LAY_MAC, N_LAY };
 enum { NOTE_OK, NOTE_WARN, NOTE_BAD };
-enum { M_TYPE, M_EDIT, M_UP, M_DOWN, M_DELETE, M_MIDDLE, M_DOUBLE, M_AWAKE };
+enum { M_TYPE, M_EDIT, M_UP, M_DOWN, M_DELETE, M_MOUSE, M_KEYBOARD, M_AWAKE };
 
 static const char *const lay_names[N_LAY] = { "US", "US International", "US on a Mac" };
 static const char *const lay_subs[N_LAY] = { "no accents", "dead keys", "Option for accents" };
@@ -165,6 +174,18 @@ static struct {
 	int awake, nudges, dirty;	/* keep awake; dirty: a nudge to show */
 	long next_nudge;
 } M = { .fd = -1 };
+
+/* Keyboard and mouse: what the keys hold down on the computer */
+#define HK_BUTTON	0x100		/* | MS_...: a mouse button */
+#define HK_MOVE		0x200		/* an arrow moving the pointer */
+
+static struct {
+	int kb;				/* keyboard mode; else mouse mode */
+	int logo;			/* the logo key is down: the system's keys */
+	unsigned char mods, keys[6];	/* the keyboard's report: usages in press order */
+	unsigned short as[0x200];	/* per key code down: its usage (0xe0.. a
+					 * modifier), HK_BUTTON | button or HK_MOVE */
+} KB;
 
 /* ---- small text helpers ------------------------------------------------- */
 
@@ -522,6 +543,13 @@ static void paths(void)
 	mkdirs(dir);
 	cat(cat(data_path, dir), "/snippets.txt");
 	cat(cat(set_path, dir), "/settings");
+}
+
+/* Out to a reader that may be gone (the test's pipe, stdout): nothing to do if it is */
+static void send_out(int fd, const void *b, size_t n)
+{
+	if (write(fd, b, n) < 0)
+		return;
 }
 
 static int read_file(const char *path, char *buf, int size)
@@ -955,10 +983,10 @@ static void draw_row(int i, int y, int on)
 	list_row(y, &r_text, name, line, WB_COLOR_TEXT_MID, 0, on);
 }
 
-/* The list's first row: the mouse screen. Keep awake on is pink (active). */
-static void draw_mouse_row(int y, int on)
+/* The list's first row: keyboard and mouse. Keep awake on is pink (active). */
+static void draw_hid_row(int y, int on)
 {
-	list_row(y, &r_usb, "Mouse", M.awake ? "Keep awake is on" : "Move the pointer with the arrows",
+	list_row(y, &r_usb, "Keyboard and mouse", M.awake ? "Keep awake is on" : "The badge's keys on the computer",
 		 M.awake ? WB_COLOR_PINK : WB_COLOR_TEXT_MID, 1, on);
 }
 
@@ -969,6 +997,7 @@ static void list_hints(void)
 
 	if (C.focus == 0) {
 		h[n++] = (struct hint){ "Enter", "open", 0 };
+		h[n++] = (struct hint){ "#1", "options", 0 };
 	} else {
 		h[n++] = (struct hint){ "Enter", "type", 0 };
 		h[n++] = (struct hint){ "#1", "options", 0 };
@@ -993,7 +1022,7 @@ static void draw_list(void)
 		int tx = X0 + 24, tw = XW - 48, lines = text_wrap(&f_ui20, 0, 0, tw, 28, about, 0, 4, 0);
 		int ty = top + ROW_H + ROW_GAP;
 
-		draw_mouse_row(top, C.focus == 0);
+		draw_hid_row(top, C.focus == 0);
 		wb_card(X0, ty, XW, 24 + 30 + 14 + lines * 28 + 22 + 18 + 14 + 3 * 30 + 16, WB_RADIUS_MD, 0, 0);
 		ty += 24;
 		text(&f_ui22, tx, ty, "No snippets yet.", WB_COLOR_TEXT_HI, 0);
@@ -1027,7 +1056,7 @@ static void draw_list(void)
 		if (i)
 			draw_row(i - 1, ry, i == C.focus);
 		else
-			draw_mouse_row(ry, C.focus == 0);
+			draw_hid_row(ry, C.focus == 0);
 	}
 	clip_end();
 	scrollbar(W - X0 + 18, top, BOTTOM - top, y - ROW_GAP, BOTTOM - top, scroll);
@@ -1246,54 +1275,123 @@ static void draw_edit(void)
 	app_bar(hints, 4);
 }
 
-/* ---- the mouse screen --------------------------------------------------- */
+/* ---- keyboard and mouse ------------------------------------------------- */
 
-static void draw_mouse(void)
+#define ARROWS		"\xe2\x86\x90\xe2\x86\x91\xe2\x86\x93\xe2\x86\x92"
+
+/* Keys pressed together, as key caps side by side: "Fn #4" is Fn and the
+ * circle. keycaps_w() is their width, keycaps() draws them. */
+static int keycaps_w(const char *keys)
 {
-	static const struct help_key legend[] = {
-		{ "\xe2\x86\x90\xe2\x86\x91\xe2\x86\x93\xe2\x86\x92", "Move: a tap is one pixel, hold for faster" },
-		{ "Enter", "Left button: hold it to drag" },
-		{ "#3", "Right click" },
+	char k[24];
+	int w = 0, n;
+
+	for (const char *s = keys; *s; s += n + (s[n] == ' ')) {
+		for (n = 0; s[n] && s[n] != ' '; n++)
+			;
+		memcpy(k, s, (size_t)(n < 23 ? n : 23));
+		k[n < 23 ? n : 23] = 0;
+		w += (w ? 6 : 0) + keycap_w(k) + 18;
+	}
+	return w;
+}
+
+static void keycaps(int x, int cy, const char *keys)
+{
+	char k[24];
+	int n;
+
+	for (const char *s = keys; *s; s += n + (s[n] == ' ')) {
+		for (n = 0; s[n] && s[n] != ' '; n++)
+			;
+		memcpy(k, s, (size_t)(n < 23 ? n : 23));
+		k[n < 23 ? n : 23] = 0;
+		x = keycap(x, cy, k) + 6;
+	}
+}
+
+/* The Windows key's name: Cmd with the Mac's layout. */
+static const char *win_name(void)
+{
+	return C.layout == LAY_MAC ? "Cmd" : "Windows key";
+}
+
+#define LEGEND_ROW	36
+
+static void draw_hid(void)
+{
+	static struct help_key mouse_l[] = {
+		{ ARROWS, "Move: a tap is one pixel, hold to speed up" },
+		{ "Ctrl", "Left button: hold it to drag" },
+		{ "Alt", "Right button" },
+		{ "Fn Ctrl", "Middle button" },
 		{ "Fn \xe2\x86\x91\xe2\x86\x93", "Scroll" },
-		{ "#1", "Middle click, double click" },
-		{ "#2", "Keep awake on or off" },
+		{ "#1", 0 },
+		{ "#3", "Esc on the computer" },
+		{ "#2", "Keyboard mode" },
+		{ "Esc", "Back to the list" },
 	};
-	static const struct hint hints[] = {
-		{ "Enter", "click", 0 }, { "#1", "options", 0 }, { "#2", "awake", 0 }, { "#3", "right", 0 },
+	static struct help_key kb_l[] = {
+		{ "#1", 0 },
+		{ "Fn Backspace", "Delete" },
+		{ "Fn " ARROWS, "Home, Page Up, Page Down, End" },
+		{ "Fn SYMS", "F1 to F6" },
+		{ "Fn 1\xe2\x80\xa6=", "F1 to F12" },
+		{ "Ctrl Alt Fn Backspace", "Ctrl+Alt+Delete" },
+		{ "Alt Fn #4", "Alt+F4" },
+		{ "#2", "Mouse mode: Esc there goes back" },
+	};
+	static const struct hint mouse_h[] = {
+		{ "Ctrl", "click", 0 }, { "#1", "win", 0 }, { "#2", "keyboard", 0 }, { "#3", "esc", 0 },
 		{ "Esc", "back", 1 },
 	};
-	int y = list_top(), kw = 0, n = sizeof(legend) / sizeof(legend[0]), ph = 24 + n * 40 + 8;
+	static const struct hint kb_h[] = { { "#1", "win", 0 }, { "#3", "esc", 0 }, { "#2", "mouse", 1 } };
+	static const char *const intro[2] = {
+		"The arrows, Ctrl and Alt are the mouse; the other keys type.",
+		"Every key types on the computer, Esc and the arrows too. Hold Ctrl, Alt, Shift or the square for a shortcut.",
+	};
+	struct help_key *l = KB.kb ? kb_l : mouse_l;
+	int n = KB.kb ? (int)(sizeof(kb_l) / sizeof(kb_l[0])) : (int)(sizeof(mouse_l) / sizeof(mouse_l[0]));
+	int y = list_top(), kw = 0, tx = X0 + 24, tw = XW - 48, lines, ph;
 	char buf[128], t[96];
 
-	header("HIDEOUS \xe2\x80\xba", "Mouse");
+	for (int i = 0; i < n; i++)
+		if (!strcmp(l[i].keys, "#1"))
+			l[i].what = win_name();
+	lines = text_wrap(&f_ui18, 0, 0, tw, 26, intro[KB.kb], 0, 3, 0);
+	ph = 16 + lines * 26 + 8 + n * LEGEND_ROW + 12;
+	header("HIDEOUS \xe2\x80\xba", KB.kb ? "Keyboard mode" : "Mouse mode");
 	computer_chip();
 	notice();
 	wb_card(X0, y, XW, ph, WB_RADIUS_MD, 0, 0);
+	text_wrap(&f_ui18, tx, y + 16, tw, 26, intro[KB.kb], WB_COLOR_TEXT_MID, 3, 1);
 	for (int i = 0; i < n; i++)
-		if (keycap_w(legend[i].keys) + 18 > kw)
-			kw = keycap_w(legend[i].keys) + 18;
+		if (keycaps_w(l[i].keys) > kw)
+			kw = keycaps_w(l[i].keys);
 	for (int i = 0; i < n; i++) {
-		int cy = y + 16 + i * 40 + 20;
+		int cy = y + 16 + lines * 26 + 8 + i * LEGEND_ROW + LEGEND_ROW / 2;
 
-		keycap(X0 + 20, cy, legend[i].keys);
-		text(&f_ui18, X0 + 20 + kw + 16, text_top(&f_ui18, cy), legend[i].what, WB_COLOR_TEXT_HI, 0);
+		keycaps(tx, cy, l[i].keys);
+		text(&f_ui18, tx + kw + 16, text_top(&f_ui18, cy),
+		     wb_fit(&f_ui18, l[i].what, tw - kw - 16, buf, sizeof(buf)), WB_COLOR_TEXT_HI, 0);
 	}
-	if (M.buttons & MS_LEFT) {	/* held: pink, the design's active */
-		const char *s = "LEFT BUTTON DOWN";
-		int w = text_w(&f_mono14, s, 0) + 24, x = X0 + XW - 20 - w;
+	if (!KB.kb && M.buttons) {	/* held: pink, the design's active */
+		const char *s = M.buttons & MS_LEFT ? "LEFT BUTTON DOWN" :
+				M.buttons & MS_RIGHT ? "RIGHT BUTTON DOWN" : "MIDDLE BUTTON DOWN";
+		int w = text_w(&f_mono14, s, 0) + 24, x = X0 + XW - 20 - w, cy = y + 16 + lines * 26 + 8 + LEGEND_ROW / 2;
 
-		box(x, y + 16, w, 28, 4, WB_COLOR_PINK, 36, WB_COLOR_PINK, 1, 0);
-		text(&f_mono14, x + 12, text_top(&f_mono14, y + 30), s, WB_COLOR_PINK, 0);
+		box(x, cy - 14, w, 28, 4, WB_COLOR_PINK, 36, WB_COLOR_PINK, 1, 0);
+		text(&f_mono14, x + 12, text_top(&f_mono14, cy), s, WB_COLOR_PINK, 0);
 	}
-	y += ph + 16;
-	wb_row(X0, y, XW, ROW_H, &r_moon, "Keep awake", 0, 0, WB_ROW_SWITCH, M.awake, 0);
-	t[0] = 0;
-	if (M.awake)
-		cat(cat_count(cat(t, "A pixel and back every 30 s while the app is open: "), M.nudges, "time"), " so far.");
+	if (M.awake) {
+		t[0] = 0;
+		cat(cat_count(cat(t, "Keep awake: a pixel and back every 30 s, "), M.nudges, "time"), " so far");
+		text(&f_ui18, X0 + 6, y + ph + 16, wb_fit(&f_ui18, t, XW - 6, buf, sizeof(buf)), WB_COLOR_PINK, 0);
+	}
+	if (KB.kb)
+		app_bar(kb_h, 3);
 	else
-		cat(t, "So the computer does not sleep or show you away.");
-	text(&f_ui18, X0 + 6, y + ROW_H + 12, wb_fit(&f_ui18, t, XW - 6, buf, sizeof(buf)), WB_COLOR_TEXT_MID, 0);
-	app_bar(hints, 5);
+		app_bar(mouse_h, 5);
 }
 
 /* ---- log, settings, help, pop-ups --------------------------------------- */
@@ -1348,8 +1446,8 @@ static void draw_settings(void)
 static void draw_help(void)
 {
 	static const struct help_key list_keys[] = {
-		{ "Enter", "Type the snippet; on Mouse: open it" },
-		{ "#1", "Options: type, edit, move, delete" },
+		{ "Enter", "Type the snippet; or open Keyboard and mouse" },
+		{ "#1", "Options: type, edit, move, delete; keep awake" },
 		{ "#2", "A new snippet" },
 		{ "#3", "Edit this snippet" },
 		{ "Esc", "Close (also while typing: stop)" },
@@ -1372,16 +1470,26 @@ static void draw_help(void)
 		{ "#6", "This help" },
 	};
 	static const struct help_key mouse_keys[] = {
-		{ "\xe2\x86\x90\xe2\x86\x91\xe2\x86\x93\xe2\x86\x92", "Move the pointer (hold for faster)" },
-		{ "Enter", "Left button (hold to drag)" },
-		{ "#3", "Right click" },
+		{ ARROWS, "Move the pointer (hold for faster)" },
+		{ "Ctrl", "Left button (hold to drag)" },
+		{ "Alt", "Right button; Fn+Ctrl the middle one" },
 		{ "Fn \xe2\x86\x91\xe2\x86\x93", "Scroll" },
-		{ "#1", "Middle click, double click, keep awake" },
-		{ "#2", "Keep awake on or off" },
+		{ "#1", "Windows key (Cmd on a Mac)" },
+		{ "#3", "Esc on the computer" },
+		{ "#2", "Keyboard mode" },
 		{ "Esc", "Back to the list (keep awake goes on)" },
-		{ "#4", "Log" },
 		{ "#5", "Settings: the mouse speed" },
-		{ "#6", "This help" },
+		{ "Logo", "Back to the menu" },
+	};
+	static const struct help_key kb_keys[] = {
+		{ "#1", "Windows key (Cmd on a Mac)" },
+		{ "#3", "Esc, as the Esc key" },
+		{ "Fn Backspace", "Delete" },
+		{ "Fn " ARROWS, "Home, Page Up, Page Down, End" },
+		{ "Fn+symbol", "F1 to F6" },
+		{ "Fn 1\xe2\x80\xa6=", "F1 to F12" },
+		{ "#2", "Mouse mode, where Esc goes back" },
+		{ "#5", "Settings: the computer's layout" },
 		{ "Logo", "Back to the menu" },
 	};
 	static const struct help_key other_keys[] = {
@@ -1393,8 +1501,12 @@ static void draw_help(void)
 		{ "Logo", "Back to the menu" },
 	};
 
-	if (C.sc == SC_MOUSE)
-		help_popup("Mouse", "The badge is the computer's mouse too.", mouse_keys, 11);
+	if (C.sc == SC_HID && KB.kb)
+		help_popup("Keyboard mode", "Every key types on the computer. Hold Ctrl, Alt, Shift or the square "
+			   "with another key for a shortcut.", kb_keys, 9);
+	else if (C.sc == SC_HID)
+		help_popup("Mouse mode", "The badge is the computer's mouse; the keys but the arrows, Ctrl and Alt "
+			   "type on it.", mouse_keys, 10);
 	else if (C.sc == SC_EDIT)
 		help_popup("Edit snippet", "The text is what the badge types.", edit_keys, 11);
 	else if (C.sc == SC_LIST)
@@ -1453,7 +1565,7 @@ static void draw_pop(void)
 					   { "Esc", "cancel", 1 } };
 	static const struct hint stop[] = { { "Esc", "stop", 1 } };
 	static const char *const mlabel[] = { "Type on the computer", "Edit", "Move up", "Move down", "Delete",
-					      "Middle click", "Double click", "Keep awake" };
+					      "Open in mouse mode", "Open in keyboard mode", "Keep awake" };
 	static const char *const keep_del[2] = { "Keep it", "Delete" };
 	static const struct wb_icon *const keep_del_ic[2] = { &r_check, &r_trash };
 	struct menu_item it[6];
@@ -1468,7 +1580,7 @@ static void draw_pop(void)
 		draw_keypop();
 		break;
 	case POP_MENU:
-	case POP_MOUSE:
+	case POP_HIDMENU:
 		if (C.pop == POP_MENU)
 			label_of(SEL, name, sizeof(name));
 		for (int i = 0; i < C.n_menu; i++) {
@@ -1478,7 +1590,7 @@ static void draw_pop(void)
 			if (C.menu[i] == M_AWAKE)
 				memcpy(it[i].value, M.awake ? "On" : "Off", 4);
 		}
-		menu_popup("HIDEOUS", C.pop == POP_MENU ? name : "Mouse", 0, it, 0, C.n_menu, C.pf, -2, 0, 0,
+		menu_popup("HIDEOUS", C.pop == POP_MENU ? name : "Keyboard and mouse", 0, it, 0, C.n_menu, C.pf, -2, 0, 0,
 			   menu_h, 2);
 		break;
 	case POP_DELETE: {	/* a question: the dialog, the destructive choice red */
@@ -1545,8 +1657,8 @@ static void paint(void *unused)
 	case SC_SETTINGS:
 		draw_settings();
 		break;
-	case SC_MOUSE:
-		draw_mouse();
+	case SC_HID:
+		draw_hid();
 		break;
 	}
 	/* a pop-up is frosted when the frame is whole, else (drawn a band
@@ -1689,32 +1801,44 @@ static int computer_read(void)
 #endif
 }
 
-/* One report; -1 when the computer stopped taking them. */
-static int hid_rep(unsigned char mods, unsigned char key)
+/* One report out, waiting up to wait ms for room; -1 when it did not go. */
+static int hid_out(const unsigned char rep[8], int wait)
 {
-	unsigned char rep[8] = { mods, 0, key, 0, 0, 0, 0, 0 };
 #ifdef SN_HOST
 	static const char hx[] = "0123456789abcdef";
 	char line[17];
 
+	(void)wait;
 	for (int i = 0; i < 8; i++) {
 		line[2 * i] = hx[rep[i] >> 4];
 		line[2 * i + 1] = hx[rep[i] & 15];
 	}
 	line[16] = '\n';
 	if (hid_fd >= 0)
-		write(hid_fd, line, 17);
+		send_out(hid_fd, line, 17);
 	return 0;
 #else
 	struct pollfd w = { .fd = hid_fd, .events = POLLOUT };
 
-	/* the computer polls every few ms; one that stops for a second is gone */
-	if (poll(&w, 1, 1000) <= 0 || write(hid_fd, rep, 8) != 8)
+	if (hid_fd < 0 || poll(&w, 1, wait) <= 0 || write(hid_fd, rep, 8) != 8)
 		return -1;
-	if (C.slow)
-		usleep(SLOW_US);
 	return 0;
 #endif
+}
+
+/* One report while typing; -1 when the computer stopped taking them. */
+static int hid_rep(unsigned char mods, unsigned char key)
+{
+	unsigned char rep[8] = { mods, 0, key, 0, 0, 0, 0, 0 };
+
+	/* the computer polls every few ms; one that stops for a second is gone */
+	if (hid_out(rep, 1000))
+		return -1;
+#ifndef SN_HOST
+	if (C.slow)
+		usleep(SLOW_US);
+#endif
+	return 0;
 }
 
 static unsigned char held_key;	/* what the last report holds down (Fast) */
@@ -1797,7 +1921,7 @@ static int ms_rep(int dx, int dy, int wheel)
 		}
 		line[8] = '\n';
 		if (hid_fd >= 0)
-			write(hid_fd, line, 9);
+			send_out(hid_fd, line, 9);
 		return 0;
 	}
 #else
@@ -1809,16 +1933,6 @@ static int ms_rep(int dx, int dy, int wheel)
 		return 0;
 	}
 #endif
-}
-
-static void click(int button, int times)
-{
-	for (int i = 0; i < times; i++) {
-		M.buttons |= button;
-		ms_rep(0, 0, 0);
-		M.buttons &= ~button;
-		ms_rep(0, 0, 0);
-	}
 }
 
 /* Pixels per tick after ms of holding: 1 for a fifth of a second (a tap
@@ -1894,40 +2008,14 @@ static void mouse_release(void)
 }
 
 /*
- * A key on the mouse screen, pressed (1) or let go (0): -1 when it is not
- * one of the mouse's own (key() takes those), else what to draw (key()).
+ * An arrow in mouse mode, pressed (1) or let go (0): the pointer, or with
+ * Fn Up and Down the wheel.
  */
-static int mouse_key(int code, int value)
+static void mouse_arrow(int code, int value)
 {
-	int bit = 0;
+	int bit = code == KEY_UP ? (K.fn ? H_WUP : H_UP) : code == KEY_DOWN ? (K.fn ? H_WDOWN : H_DOWN) :
+		  code == KEY_LEFT ? H_LEFT : H_RIGHT;
 
-	switch (code) {
-	case KEY_UP:
-		bit = K.fn ? H_WUP : H_UP;
-		break;
-	case KEY_DOWN:
-		bit = K.fn ? H_WDOWN : H_DOWN;
-		break;
-	case KEY_LEFT:
-		bit = H_LEFT;
-		break;
-	case KEY_RIGHT:
-		bit = H_RIGHT;
-		break;
-	case KEY_ENTER:
-		if (value == 2)
-			return 0;
-		if (value)
-			M.buttons |= MS_LEFT;
-		else
-			M.buttons &= ~MS_LEFT;
-		ms_rep(0, 0, 0);
-		return 3;
-	default:
-		return -1;
-	}
-	if (value == 2)
-		return 0;
 	if (value) {
 		if (!(M.held & H_MOVE) && (bit & H_MOVE))
 			M.since = now_ms();
@@ -1937,20 +2025,192 @@ static int mouse_key(int code, int value)
 		M.held &= ~(code == KEY_UP ? H_UP | H_WUP : code == KEY_DOWN ? H_DOWN | H_WDOWN : bit);
 	}
 	mouse_tick();
+}
+
+/* ---- keyboard and mouse ------------------------------------------------- */
+
+/* The keyboard's report as KB holds it, to the computer (a live key: a
+ * short wait, the computer polls every millisecond). */
+static void kb_send(void)
+{
+	unsigned char rep[8] = { KB.mods, 0 };
+
+	memcpy(rep + 2, KB.keys, 6);
+	if (C.computer)
+		hid_out(rep, 100);
+}
+
+/* Usage u down (1) or up (0) in KB; a seventh key drops the oldest. */
+static void kb_set(int u, int down)
+{
+	int i;
+
+	if (u >= 0xe0) {
+		if (down)
+			KB.mods |= (unsigned char)(1 << (u - 0xe0));
+		else
+			KB.mods &= (unsigned char)~(1 << (u - 0xe0));
+		return;
+	}
+	for (i = 0; i < 6 && KB.keys[i] && KB.keys[i] != u; i++)
+		;
+	if (down) {
+		if (i == 6) {
+			memmove(KB.keys, KB.keys + 1, 5);
+			i = 5;
+		}
+		KB.keys[i] = (unsigned char)u;
+	} else if (i < 6 && KB.keys[i]) {
+		memmove(KB.keys + i, KB.keys + i + 1, (size_t)(5 - i));
+		KB.keys[5] = 0;
+	}
+}
+
+/*
+ * The usage a key sends, as it goes down: the square the Windows key
+ * (left GUI), the cross Esc; with Fn Backspace Delete, the symbol keys
+ * F1-F6, 1 to = F1-F12 and the arrows usbkbd.h's layer. 0: none.
+ */
+static int hid_usage(int code)
+{
+	int m = kb_mod(code), u = 0xe0;
+
+	if (K.fn && code == KEY_BACKSPACE)
+		return 0x4c;
+	if (K.fn && code >= KEY_SYM_MENU && code <= KEY_SYM_HELP)
+		return 0x3a + code - KEY_SYM_MENU;
+	if (K.fn && code >= 2 && code <= 13)		/* KEY_1 .. KEY_EQUAL */
+		return 0x3a + code - 2;
+	if (code == KEY_SYM_MENU)
+		return 0xe3;
+	if (code == KEY_SYM_SECOND)
+		return 0x29;
+	if (code >= KEY_SYM_MENU && code <= KEY_SYM_HELP)
+		return 0;
+	if (m) {
+		while (!(m & 1))
+			m >>= 1, u++;
+		return u;
+	}
+	return kb_usage(code, K.fn);
+}
+
+/* Let go of everything on the computer: keys, buttons, the pointer. */
+static void hid_release(void)
+{
+	int any = KB.mods || KB.keys[0];
+
+	KB.mods = 0;
+	memset(KB.keys, 0, sizeof(KB.keys));
+	memset(KB.as, 0, sizeof(KB.as));
+	if (any)
+		kb_send();
+	mouse_release();
+}
+
+static void hid_mode(int kb)
+{
+	hid_release();
+	KB.kb = kb;
+	C.notice[0] = 0;
+	if (!C.computer) {
+		strcpy(C.notice, "No computer: connect one to the bottom USB-C port (J8)");
+		C.note = NOTE_BAD;
+	} else if (hid_fd < 0) {
+		strcpy(C.notice, "The badge's USB keyboard is not there (/dev/hidg0)");
+		C.note = NOTE_BAD;
+	} else if (!kb && ms_open()) {
+		strcpy(C.notice, "This WhyOS has no USB mouse yet: update the badge");
+		C.note = NOTE_BAD;
+	}
+}
+
+/*
+ * A key on the keyboard and mouse screen, down (1), up (0) or repeated
+ * (2, the computer repeats by itself): -1 when key() takes it (the
+ * circle, cloud and diamond, and Esc in mouse mode), else what to draw
+ * (key()). What a key does is fixed as it goes down (KB.as), so it lets
+ * go of the same thing whatever changed meanwhile.
+ */
+static int hid_key(int code, int value)
+{
+	int u;
+
+	if (code == KEY_LEFTMETA) {	/* the system's: the app pauses, or a shortcut of its own */
+		KB.logo = value != 0;
+		if (value == 1)
+			hid_release();
+		return 0;
+	}
+	if (code < 0 || code >= (int)(sizeof(KB.as) / sizeof(KB.as[0])) || code == KEY_FN || value == 2)
+		return 0;
+	if (!value) {
+		u = KB.as[code];
+		KB.as[code] = 0;
+		if (u == HK_MOVE) {
+			mouse_arrow(code, 0);
+		} else if (u & HK_BUTTON) {
+			M.buttons &= ~(u & 7);
+			ms_rep(0, 0, 0);
+			return 3;
+		} else if (u) {
+			kb_set(u, 0);
+			kb_send();
+		}
+		return 0;
+	}
+	if (KB.logo || KB.as[code])
+		return 0;
+	if (!K.fn && code == KEY_SYM_MAIN) {
+		hid_mode(!KB.kb);
+		return 3;
+	}
+	if ((!K.fn && code >= KEY_SYM_LOG && code <= KEY_SYM_HELP) || (!KB.kb && code == KEY_ESC))
+		return -1;
+	if (!KB.kb && (code == KEY_UP || code == KEY_DOWN || code == KEY_LEFT || code == KEY_RIGHT)) {
+		KB.as[code] = HK_MOVE;
+		mouse_arrow(code, 1);
+		return 0;
+	}
+	if (!KB.kb && (code == KEY_LEFTCTRL || code == KEY_LEFTALT)) {
+		int b = code == KEY_LEFTALT ? MS_RIGHT : K.fn ? MS_MIDDLE : MS_LEFT;
+
+		KB.as[code] = (unsigned short)(HK_BUTTON | b);
+		M.buttons |= b;
+		ms_rep(0, 0, 0);
+		return 3;
+	}
+	if (!(u = hid_usage(code)))
+		return 0;
+	KB.as[code] = (unsigned short)u;
+	kb_set(u, 1);
+	kb_send();
 	return 0;
 }
 
-static void open_mouse(void)
+/* Into keyboard and mouse, in the mode last used: the keyboard opened. */
+static void open_hid(int kb)
 {
-	C.sc = SC_MOUSE;
+	C.sc = SC_HID;
+	C.computer = computer_read();
+#ifndef SN_HOST
+	if (hid_fd < 0)
+		hid_fd = open("/dev/hidg0", O_WRONLY | O_NONBLOCK | O_CLOEXEC);
+#endif
+	hid_mode(kb);
+}
+
+/* Out of it: everything let go, the keyboard closed. */
+static void close_hid(void)
+{
+	hid_release();
+#ifndef SN_HOST
+	if (hid_fd >= 0)
+		close(hid_fd);
+	hid_fd = -1;
+#endif
+	C.sc = SC_LIST;
 	C.notice[0] = 0;
-	if (ms_open()) {
-		strcpy(C.notice, "This WhyOS has no USB mouse yet: update the badge");
-		C.note = NOTE_BAD;
-	} else if (!C.computer) {
-		strcpy(C.notice, "No computer: connect one to the bottom USB-C port (J8)");
-		C.note = NOTE_BAD;
-	}
 }
 
 /* While typing: Esc stops it, and the progress shows. 1 to stop. */
@@ -2027,7 +2287,7 @@ static void type_snip(int i)
 			held_key = 0;
 #ifdef SN_HOST
 			if (hid_fd >= 0)
-				write(hid_fd, "wait\n", 5);
+				send_out(hid_fd, "wait\n", 5);
 #endif
 			for (int w = 0; w < (int)(cp & 0xff) * 2 && !stopped; w++) {
 #ifndef SN_HOST
@@ -2362,7 +2622,7 @@ static int keypop_key(int code)
 /* The pop-ups' keys. */
 static int pop_key(int code)
 {
-	int n = C.pop == POP_MENU || C.pop == POP_MOUSE ? C.n_menu :
+	int n = C.pop == POP_MENU || C.pop == POP_HIDMENU ? C.n_menu :
 		C.pop == POP_LAYOUT ? N_LAY : C.pop == POP_MSPEED ? 3 : 2, pick = C.pf;
 
 	if (C.pop == POP_KEY)
@@ -2382,7 +2642,7 @@ static int pop_key(int code)
 		return 3;
 	switch (C.pop) {
 	case POP_MENU:
-	case POP_MOUSE:
+	case POP_HIDMENU:
 		C.pop = POP_NONE;
 		switch (C.menu[pick]) {
 		case M_TYPE:
@@ -2398,11 +2658,9 @@ static int pop_key(int code)
 		case M_DOWN:
 			move_snip(SEL, 1);
 			break;
-		case M_MIDDLE:
-			click(MS_MIDDLE, 1);
-			break;
-		case M_DOUBLE:
-			click(MS_LEFT, 2);
+		case M_MOUSE:
+		case M_KEYBOARD:
+			open_hid(C.menu[pick] == M_KEYBOARD);
 			break;
 		case M_AWAKE:
 			awake_toggle();
@@ -2448,14 +2706,16 @@ static int key(int code)
 	}
 	switch (code) {
 	case KEY_SYM_HELP:
+		if (C.sc == SC_HID)	/* nothing stays held under the help */
+			hid_release();
 		C.pop = POP_HELP;
 		return 3;
 	case KEY_SYM_LOG:
 	case KEY_SYM_SETTINGS:
-		if (C.sc == SC_LIST || C.sc == SC_EDIT || C.sc == SC_MOUSE)
+		if (C.sc == SC_LIST || C.sc == SC_EDIT || C.sc == SC_HID)
 			C.back = C.sc;
-		if (C.sc == SC_MOUSE)
-			mouse_release();
+		if (C.sc == SC_HID)
+			hid_release();
 		C.sc = code == KEY_SYM_LOG ? SC_LOG : SC_SETTINGS;
 		return 3;
 	}
@@ -2478,30 +2738,10 @@ static int key(int code)
 			C.pf = C.set_focus == 2 ? C.mspeed : C.set_focus ? C.slow : C.layout;
 		}
 		return 3;
-	case SC_MOUSE:
-		switch (code) {
-		case KEY_ESC:
-			mouse_release();
-			C.sc = SC_LIST;
-			C.notice[0] = 0;
-			break;
-		case KEY_SYM_SECOND:
-			click(MS_RIGHT, 1);
+	case SC_HID:		/* what hid_key() leaves: Esc in mouse mode */
+		if (code != KEY_ESC)
 			return 0;
-		case KEY_SYM_MAIN:
-			awake_toggle();
-			break;
-		case KEY_SYM_MENU:
-			C.n_menu = 0;
-			C.menu[C.n_menu++] = M_MIDDLE;
-			C.menu[C.n_menu++] = M_DOUBLE;
-			C.menu[C.n_menu++] = M_AWAKE;
-			C.pop = POP_MOUSE;
-			C.pf = 0;
-			break;
-		default:
-			return 0;
-		}
+		close_hid();
 		return 3;
 	}
 	/* the list */
@@ -2521,11 +2761,19 @@ static int key(int code)
 		if (C.focus)
 			type_snip(SEL);
 		else
-			open_mouse();
+			open_hid(KB.kb);
 		return 3;
 	case KEY_SYM_MENU:
-		if (C.focus)
+		if (C.focus) {
 			open_menu();
+		} else {
+			C.n_menu = 0;
+			C.menu[C.n_menu++] = M_MOUSE;
+			C.menu[C.n_menu++] = M_KEYBOARD;
+			C.menu[C.n_menu++] = M_AWAKE;
+			C.pop = POP_HIDMENU;
+			C.pf = 0;
+		}
 		return 3;
 	case KEY_SYM_MAIN:
 		open_edit(-1);
@@ -2539,6 +2787,35 @@ static int key(int code)
 	}
 	C.notice[0] = 0;
 	return 3;
+}
+
+/*
+ * A key event from the keypad (value 1 down, 0 up, 2 repeated): the
+ * modifiers noted, then keyboard and mouse or key(). What to draw, as
+ * key(); 1 to close.
+ */
+static int on_event(int code, int value)
+{
+	int down = value != 0, r;
+
+	if (code == KEY_LEFTSHIFT || code == KEY_RIGHTSHIFT)
+		K.shift = down;
+	else if (code == KEY_FN)
+		K.fn = down;
+	else if (code == KEY_LEFTCTRL)
+		K.ctrl = down;
+	else if (code == KEY_LEFTALT)
+		K.alt = down;
+	else if (code == KEY_RIGHTALT)
+		K.altgr = down;
+	if (C.sc == SC_HID && !C.pop && (r = hid_key(code, value)) >= 0)
+		return r;
+	if (code == KEY_LEFTSHIFT || code == KEY_RIGHTSHIFT || code == KEY_FN || code == KEY_LEFTCTRL ||
+	    code == KEY_LEFTALT || code == KEY_RIGHTALT)
+		return 0;
+	if (value == 1 || (value == 2 && C.sc == SC_EDIT && !C.pop))
+		return key(code);
+	return 0;
 }
 
 /* ---- the host test ------------------------------------------------------ */
@@ -2577,12 +2854,14 @@ static void host_shot(void)
  * hideous-host KEYS [OUT.ppm], with APP_CONFIG, SN_COMPUTER=1 (a computer
  * on J8) and SN_HID (where the reports go, as hex). KEYS is typed; \n
  * Enter, \N Shift+Enter, \e Esc, \E Shift+Esc, \t Tab, \b Backspace,
- * \u \d \l \r the arrows, \f Fn, \s Shift, \c Ctrl and \a Alt held for
- * the next key, \H the next key held for a second,
- * \w 30 s of waiting, \1..\6 the symbol keys. On the mouse screen a key is
- * pressed, held a tick (or the second) and let go. Prints the screen, the
- * notice, the editor's fields, the mouse's state and the snippets. The
- * mouse's reports go to $SN_HID too, as 8 hex digits a line; without a
+ * \u \d \l \r the arrows, \C Ctrl and \A Alt on their own, \L the logo
+ * key, \f Fn, \s Shift, \c Ctrl, \a Alt and \g the square held for the
+ * next key, \H the next key held
+ * for a second, \w 30 s of waiting, \1..\6 the symbol keys. Each key goes
+ * down and up as events (on_event), the modifiers around it; on keyboard
+ * and mouse it is held a tick (or the second) in between. Prints the
+ * screen, the notice, the editor's fields, the mouse's state and the
+ * snippets. The mouse's reports go to $SN_HID too, as 8 hex digits a line; without a
  * mouse in the image: SN_NOMOUSE. SN_BANDS draws a band at a time, as
  * the badge does without room for the whole picture. SN_FRAMES=PREFIX
  * draws a frame after every key, as the badge does, and writes each to
@@ -2604,7 +2883,7 @@ int main(int argc, char **argv)
 	if (hid)
 		hid_fd = open(hid, O_WRONLY | O_CREAT | O_APPEND, 0644);
 	for (; *k; k++) {
-		int code = -1, fn = 0, shift = 0, hold = TICK_MS;
+		int code = -1, mods[8], nm = 0, shift = 0, hold = TICK_MS, quit = 0;
 
 		if (*k == '\\' && k[1] == 'w') {
 			k++;
@@ -2616,42 +2895,47 @@ int main(int argc, char **argv)
 			hold = 1000;
 			k += 2;
 		}
-		for (; *k == '\\' && k[1] && strchr("fsca", k[1]); k += 2) {
-			fn |= k[1] == 'f';
-			shift |= k[1] == 's';
-			K.ctrl |= k[1] == 'c';
-			K.alt |= k[1] == 'a';
-		}
+		for (; *k == '\\' && k[1] && strchr("fscag", k[1]); k += 2)
+			if (nm < 7)
+				mods[nm++] = k[1] == 'f' ? KEY_FN : k[1] == 's' ? KEY_LEFTSHIFT :
+					     k[1] == 'c' ? KEY_LEFTCTRL : k[1] == 'a' ? KEY_LEFTALT : KEY_SYM_MENU;
 		if (*k == '\\' && k[1] && k[1] != '\\') {	/* \\ is a backslash */
 			k++;
-			K.shift = *k == 'N' || *k == 'E';
+			shift = *k == 'N' || *k == 'E';
 			code = *k == 'n' || *k == 'N' ? KEY_ENTER : *k == 'e' || *k == 'E' ? KEY_ESC :
 			       *k == 't' ? KEY_TAB :
 			       *k == 'b' ? KEY_BACKSPACE : *k == 'u' ? KEY_UP : *k == 'd' ? KEY_DOWN :
 			       *k == 'l' ? KEY_LEFT : *k == 'r' ? KEY_RIGHT :
+			       *k == 'C' ? KEY_LEFTCTRL : *k == 'A' ? KEY_LEFTALT : *k == 'L' ? KEY_LEFTMETA :
 			       *k >= '1' && *k <= '6' ? KEY_SYM_MENU + (*k - '1') : -1;
 		} else {
 			k += *k == '\\' && k[1] == '\\';
 			for (int c = 0; c < 64 && code < 0; c++) {
 				if (key_char(c, 0) == *k)
-					code = c, K.shift = 0;
+					code = c;
 				else if (key_char(c, 1) == *k)
-					code = c, K.shift = 1;
+					code = c, shift = 1;
 			}
 			if (*k == ' ')
-				code = 57, K.shift = 0;
+				code = 57;
 		}
-		K.fn = fn;
-		K.shift |= shift;
-		if (code >= 0 && C.sc == SC_MOUSE && !C.pop && mouse_key(code, 1) >= 0) {
-			for (long end = host_now + hold; host_now < end; host_now += TICK_MS)
-				mouse_tick();
-			mouse_key(code, 0);
-		} else if (code >= 0 && key(code) == 1) {
-			write(1, "closed\n", 7);
+		if (shift)
+			mods[nm++] = KEY_LEFTSHIFT;
+		for (int i = 0; i < nm; i++)
+			quit |= on_event(mods[i], 1) == 1;
+		if (code >= 0 && !quit) {
+			quit |= on_event(code, 1) == 1;
+			if (!quit && C.sc == SC_HID)
+				for (long end = host_now + hold; host_now < end; host_now += TICK_MS)
+					mouse_tick();
+			quit |= !quit && on_event(code, 0) == 1;
+		}
+		for (int i = nm - 1; i >= 0; i--)
+			on_event(mods[i], 0);
+		if (quit) {
+			send_out(1, "closed\n", 7);
 			break;
 		}
-		K.shift = K.fn = K.ctrl = K.alt = 0;
 		if (frames) {
 			present();
 			host_shot();
@@ -2663,10 +2947,10 @@ int main(int argc, char **argv)
 	out[0] = 0;
 	cat(out, "screen ");
 	cat(out, C.sc == SC_EDIT ? "edit" : C.sc == SC_LOG ? "log" : C.sc == SC_SETTINGS ? "settings" :
-	    C.sc == SC_MOUSE ? "mouse" : "list");
+	    C.sc == SC_HID ? (KB.kb ? "keyboard" : "mouse") : "list");
 	cat(out, C.pop == POP_HELP ? " help" : C.pop == POP_MENU ? " menu" : C.pop == POP_DELETE ? " delete" :
 	    C.pop == POP_LAYOUT ? " layout" : C.pop == POP_SPEED ? " speed" : C.pop == POP_MSPEED ? " mspeed" :
-	    C.pop == POP_MOUSE ? " mousemenu" : C.pop == POP_KEY ? " keys" : "");
+	    C.pop == POP_HIDMENU ? " hidmenu" : C.pop == POP_KEY ? " keys" : "");
 	cat(cat(out, "\nnotice "), C.notice);
 	cat(cat(out, "\nerror "), C.err ? C.err : "");
 	cat(cat_int(cat(out, "\nfocus "), C.focus), "\nname ");
@@ -2684,7 +2968,7 @@ int main(int argc, char **argv)
 		*o++ = '\n';
 		*o = 0;
 	}
-	write(1, out, strlen(out));
+	send_out(1, out, strlen(out));
 	return 0;
 }
 
@@ -2749,13 +3033,19 @@ int main(void)
 		mouse_tick();
 		if (cont_sig) {
 			cont_sig = 0;
+			/* keys let go while paused never came (the logo
+			 * key's either): none held */
+			memset(&K, 0, sizeof(K));
+			KB.logo = 0;
+			if (C.sc == SC_HID)
+				hid_release();
 			wb_rec_invalidate();
 			present();
 		}
 		/* each draws only what changed (present) */
 		if (wb_scene_turned())
 			present();
-		if (M.dirty && (C.sc == SC_MOUSE || C.sc == SC_LIST) && !C.pop) {
+		if (M.dirty && (C.sc == SC_HID || C.sc == SC_LIST) && !C.pop) {
 			M.dirty = 0;
 			present();
 		}
@@ -2764,37 +3054,24 @@ int main(void)
 
 			checked = now_ms();
 			C.computer = computer_read();
-			if (pc != C.computer && (C.sc == SC_LIST || C.sc == SC_MOUSE) && !C.pop)
+			if (pc != C.computer && C.sc == SC_HID)
+				hid_mode(KB.kb);	/* the notice, and nothing held */
+			if (pc != C.computer && (C.sc == SC_LIST || C.sc == SC_HID) && !C.pop)
 				present();
 		}
 		if (k <= 0)
 			continue;
 		got = (int)read(ev_fd, evs, sizeof(evs)) / (int)sizeof(evs[0]);
 		for (int q = 0; q < got && !quit; q++) {
-			const struct ev e = evs[q];
-			int down = e.value != 0, r;
+			int r;
 
-			if (e.type != 1)
+			if (evs[q].type != 1)
 				continue;
-			if (e.code == KEY_LEFTSHIFT || e.code == KEY_RIGHTSHIFT)
-				K.shift = down;
-			else if (e.code == KEY_FN)
-				K.fn = down;
-			else if (e.code == KEY_LEFTCTRL)
-				K.ctrl = down;
-			else if (e.code == KEY_LEFTALT)
-				K.alt = down;
-			else if (e.code == KEY_RIGHTALT)
-				K.altgr = down;
-			else if (C.sc == SC_MOUSE && !C.pop && (r = mouse_key(e.code, e.value)) >= 0)
-				draw = r > draw ? r : draw;
-			else if (e.value == 1 || (e.value == 2 && C.sc == SC_EDIT && !C.pop)) {
-				r = key(e.code);
-				if (r == 1)
-					quit = 1;
-				else if (r > draw)
-					draw = r;
-			}
+			r = on_event(evs[q].code, evs[q].value);
+			if (r == 1)
+				quit = 1;
+			else if (r > draw)
+				draw = r;
 		}
 		if (quit)
 			break;
@@ -2803,7 +3080,7 @@ int main(void)
 		if (draw >= 2)
 			present();
 	}
-	mouse_release();
+	hid_release();
 	return 0;
 }
 #endif

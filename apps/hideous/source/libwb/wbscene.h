@@ -531,7 +531,6 @@ static inline uint16_t tint_565(const unsigned *b, unsigned d)
 	return (uint16_t)((r > 31 ? 31 : r) << 11 | (g > 63 ? 63 : g) << 5 | (bl > 31 ? 31 : bl));
 }
 
-typedef uint32_t __attribute__((may_alias)) u32_alias;
 
 /* m pixels from column x of row d with the pattern q (q[x & 3]), two to a
  * store (rows start on a word: 1440 bytes). */
@@ -645,19 +644,46 @@ static void scene_pretint(int k)
 	}
 }
 
+/*
+ * The void and the moon's disc are most of the picture, and within a row of
+ * cells each of them is the same four rows of pixels over and over (the
+ * dither repeats every 4 rows): those rows whole, made once per row of
+ * cells, so their runs are copies (8 rows of W, 11 KB; without them, as
+ * tint_run() draws them).
+ */
+static uint16_t (*scene_rows)[4][W];
+static int scene_rows_v = -1;
+
+static void scene_rows_make(int v)
+{
+	for (int kc = 0; kc < 2; kc++)
+		for (int ph = 0; ph < 4; ph++)
+			tint_run(scene_rows[kc][ph], 0, v * TINT_CELL + ph, W, tint_run_c[kc]);
+	scene_rows_v = v;
+}
+
 static void scene_decode(int k)
 {
 	if (!tint_ready)
 		tint_init();
+	if (!scene_rows)
+		scene_rows = malloc(sizeof(*scene_rows) * 2);
 	for (int y = fb_y0 < 0 ? 0 : fb_y0; y < fb_y1 && y < H; y++) {
 		const uint16_t *p = scene_rle[k] + scene_at[k][y];
 		uint16_t *d = fb + y * W;
 
+		if (scene_rows && scene_rows_v != y / TINT_CELL)
+			scene_rows_make(y / TINT_CELL);
 		for (int x = 0; x < W;) {
 			int n = *p & 0x7fff;
 
 			if (*p++ & 0x8000) {
-				tint_run(d, x, y, n, *p);
+				int kc = *p == tint_run_c[0] ? 0 : *p == tint_run_c[1] ? 1 : -1;
+
+				if (scene_rows && kc >= 0)
+					memcpy(d + x, &scene_rows[kc][y & 3][x], (size_t)n * 2);
+				else
+					tint_run(d, x, y, n, *p);
 				p++;
 			} else {
 				memcpy(d + x, p, (size_t)n * 2);	/* tinted when kept */

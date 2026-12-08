@@ -64,12 +64,13 @@ static int wb_glass_card(int x, int y, int w, int h, int r, int on, const struct
 #define WB_CARD		wb_glass_card
 
 #include "wbdraw.h"
+#include "wbaccel.h"
 #include "wbscene.h"
 #include "wbglass.h"
 #include "wbui.h"
 
-/* The glow tables (also made at their first use). */
+/* Nothing to set up any more: the glow tables are made by gen.py. Kept for
+ * the programs that call it. */
 static void wb_init(void)
 {
-	glow_init();
 }

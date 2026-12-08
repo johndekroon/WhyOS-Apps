@@ -8,9 +8,12 @@ pre-rendered as alpha:
   * wb_assets.h, 8 bits: Space Grotesk (UI) and JetBrains Mono (data, keys),
     the design system's typefaces, at the sizes and weights the screens
     use, and the icons: the SVG paths of the design's screens, 24x24 viewBox,
-    rendered at their on-screen size and stroke width. Both fonts are SIL OFL
+    rendered at their on-screen size and stroke width and fitted to whole
+    pixels (fit_icon), some also at a second size (SIZED). Both fonts are SIL OFL
     (fonts/). It also tabulates the focus glow's fall-off, since the badge
     has no FPU.
+  * wb_lock_fonts.wbf, 4 bits: the lock screen's large fonts as a file
+    sysui reads while the lock is up (wbfontfile.h has the format).
   * wb_doc_fonts.h, 4 bits: the same typefaces with Latin-1, for text people
     type (wbdoc.h).
   * emoji_font.h, 8 bits: the emoji the chat app shows (meshchat, wbdraw.h's
@@ -28,6 +31,7 @@ building the badge image does not need either.
 import io
 import math
 import os
+import struct
 import sys
 
 import cairosvg
@@ -49,30 +53,39 @@ def c_bytes(data, indent="\t"):
     return "\n".join(out)
 
 
-def gen_font(name, path, size, weight, extra=None):
+def font_glyphs(path, size, weight, extra=None, four=False):
+    """(glyphs, bits, ascent, descent); glyphs as (off, w, h, x, y, adv16, cp)."""
     font = ImageFont.truetype(font_file(path), size, layout_engine=ImageFont.Layout.BASIC)
     font.set_variation_by_axes([weight])
     ascent, descent = font.getmetrics()
-    chars = ([chr(c) for c in range(assets.FIRST, assets.LAST + 1)] +
-             list(assets.TERM_EXTRA if extra else assets.EXTRA))
+    chars = [chr(c) for c in range(assets.FIRST, assets.LAST + 1)]
+    if extra != "CLOCK":
+        chars += list(assets.TERM_EXTRA if extra else assets.EXTRA)
     glyphs, bits = [], bytearray()
     for ch in chars:
         # bbox is relative to the text origin, whose y is the ascender line
         ox, oy, x1, y1 = font.getbbox(ch)
         w, h = max(0, x1 - ox), max(0, y1 - oy)
         data = b""
+        if extra == "CLOCK" and ch not in assets.CLOCK_CHARS:
+            w = h = 0
         if w and h:
             img = Image.new("L", (w, h))
             ImageDraw.Draw(img).text((-ox, -oy), ch, font=font, fill=255)
-            data = img.tobytes()
+            data = pack4(img) if four else img.tobytes()
         glyphs.append((len(bits), w, h, ox, oy, round(font.getlength(ch) * 16), ord(ch)))
         bits += data
+    return glyphs, bits, ascent, descent
+
+
+def gen_font(name, path, size, weight, extra=None):
+    glyphs, bits, ascent, descent = font_glyphs(path, size, weight, extra)
     lines = ["static const uint8_t %s_bits[] = {\n%s\n};" % (name, c_bytes(bits))]
     lines.append("static const struct wb_glyph %s_glyphs[] = {" % name)
     for off, w, h, ox, oy, adv, cp in glyphs:
         lines.append("\t{ %d, %d, %d, %d, %d, %d, 0x%04x }," % (off, w, h, ox, oy, adv, cp))
     lines.append("};")
-    lines.append("static const struct wb_font %s = { %s_glyphs, %s_bits, %d, %d, %d, %d };"
+    lines.append("static const struct wb_font %s = { %s_glyphs, %s_bits, %d, %d, %d, %d, 0 };"
                  % (name, name, name, len(glyphs), ascent, descent, size))
     return "\n".join(lines)
 
@@ -118,26 +131,104 @@ def gen_doc_font(name, path, size, weight):
     return "\n".join(lines)
 
 
-def gen_icon(name, size, sw, inner):
-    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 24 24" '
-           'fill="none" stroke="#fff" stroke-width="%s" stroke-linecap="round" '
-           'stroke-linejoin="round">%s</svg>' % (size, size, sw, inner))
-    png = cairosvg.svg2png(bytestring=svg.encode(), output_width=size, output_height=size)
-    alpha = Image.open(io.BytesIO(png)).convert("RGBA").getchannel("A")
+def render_icon(size, sw, inner, scale, dx, dy, pad=0):
+    """The icon's alpha: 24x24 units at scale px each, shifted by dx, dy px."""
+    full = size + 2 * pad
+    u = full / scale
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="%r %r %r %r" '
+           'fill="none" stroke="#fff" stroke-width="%r" stroke-linecap="round" '
+           'stroke-linejoin="round">%s</svg>'
+           % (full, full, -(dx + pad) / scale, -(dy + pad) / scale, u, u, sw, inner))
+    png = cairosvg.svg2png(bytestring=svg.encode(), output_width=full, output_height=full)
+    return Image.open(io.BytesIO(png)).convert("RGBA").getchannel("A")
+
+
+def fit_icon(size, sw, inner):
+    """
+    The icon at size px, on whole pixels where it can be. The panel has no
+    high-density pixels: a line of the 24 unit grid drawn at size / 24 px a
+    unit lands between two pixel rows and comes out soft. So from 20 px up
+    the stroke is a whole number of pixels, the scale a whole one where one
+    is near (22 and 26 px: 1, 44 and 52: 2, 72: 3), and the icon is shifted
+    by the fraction of a pixel that leaves the fewest pixels half covered,
+    as long as it stays whole in its box. Smaller icons are drawn as given.
+    """
+    if size < 20:
+        return render_icon(size, sw, inner, size / 24, 0, 0)
+    n = round(size / 24)
+    scales = [n, size / 24] if n >= 1 and abs(n * 24 / size - 1) <= 0.1 else [size / 24]
+    w = max(1, round(sw * size / 24))
+    steps = [k / 8 for k in range(-4, 4)]
+    for scale in scales:
+        c = (size - 24 * scale) / 2
+        best = None
+        for dx in steps:
+            for dy in steps:
+                a = render_icon(size, w / scale, inner, scale, c + dx, c + dy)
+                key = (sum(v * (255 - v) for v in a.tobytes()), abs(dx) + abs(dy))
+                if best and key >= best[0]:
+                    continue
+                whole = render_icon(size, w / scale, inner, scale, c + dx, c + dy, pad=size)
+                if sum(a.tobytes()) == sum(whole.tobytes()):
+                    best = (key, a)
+        if best:
+            return best[1]
+    return render_icon(size, sw, inner, size / 24, 0, 0)
+
+
+def icon_c(name, size, alpha):
     return ("static const uint8_t %s_a[] = {\n%s\n};\n"
             "static const struct wb_icon %s = { %d, %d, %s_a };"
             % (name, c_bytes(alpha.tobytes()), name, size, size, name))
 
 
-# Focus glow (CSS box-shadow 0 0 B px rgba(cyan, opa)): outside the shape the
-# blurred edge is opa * erfc(d / (sigma * sqrt 2)) / 2 with sigma = B / 2.
-# Indexed by the distance from the edge in quarter pixels.
-def gen_glow(name, blur, opa):
-    sigma = blur / 2
+def gen_icon(name, size, sw, inner):
+    return icon_c(name, size, fit_icon(size, sw, inner))
+
+
+def gen_sized():
+    """
+    The icons assets.SIZED wants at another size, as NAME_SIZE, and
+    wb_icon_sized() to find them: drawn for that size, not scaled.
+    """
+    out, table = [], []
+    icons = {i[0]: i for i in assets.ICONS}
+    for size, names in assets.SIZED:
+        for n in names:
+            _, _, sw, inner = icons[n]
+            out.append(icon_c("%s_%d" % (n, size), size, fit_icon(size, sw, inner)))
+            out.append("")
+            table.append("\t\t{ &%s, &%s_%d, %d }," % (n, n, size, size))
+    out += [
+        "/* ic drawn at size px, or NULL: then icon_scaled() (wbui.h) */",
+        "static inline const struct wb_icon *wb_icon_sized(const struct wb_icon *ic, int size)",
+        "{",
+        "\tstatic const struct { const struct wb_icon *ic, *at; int size; } t[] = {",
+    ] + table + [
+        "\t};",
+        "",
+        "\tfor (unsigned i = 0; i < sizeof(t) / sizeof(t[0]); i++)",
+        "\t\tif (t[i].ic == ic && t[i].size == size)",
+        "\t\t\treturn t[i].at;",
+        "\treturn 0;",
+        "}",
+    ]
+    return "\n".join(out)
+
+
+# Glow (CSS box-shadow 0 0 B px rgba(cyan, opa)): outside the shape the
+# blurred edge is opa * erfc(d / (sigma * sqrt 2)) / 2 with sigma = B / 2; an
+# inset one is the same inward from the border. Layers add up as CSS stacks
+# them, 1 - (1 - a1)(1 - a2). Indexed by the distance from the edge in quarter
+# pixels, up to reach px.
+def gen_glow(name, layers, reach):
     vals = []
-    for q in range(blur * 2 * 4):
+    for q in range(reach * 4):
         d = q / 4
-        vals.append(round(255 * opa * 0.5 * math.erfc(d / (sigma * math.sqrt(2)))))
+        clear = 1.0
+        for blur, opa in layers:
+            clear *= 1 - opa * 0.5 * math.erfc(d / (blur / 2 * math.sqrt(2)))
+        vals.append(round(255 * (1 - clear)))
     return ("static const uint8_t %s[%d] = {\n%s\n};" % (name, len(vals), c_bytes(bytes(vals))))
 
 
@@ -195,8 +286,9 @@ def gen_assets():
         "#include <stdint.h>",
         "",
         "struct wb_glyph { uint32_t off; uint8_t w, h; int8_t x, y; uint16_t adv16; uint16_t cp; };",
+        "/* bits4: 4 bits of alpha, rows of (w + 1) / 2 bytes (wbfontfile.h's fonts) */",
         "struct wb_font { const struct wb_glyph *g; const uint8_t *bits; uint16_t n;",
-        "\t\t uint8_t ascent, descent, size; };",
+        "\t\t uint8_t ascent, descent, size, bits4; };",
         "struct wb_icon { uint8_t w, h; const uint8_t *a; };",
         "",
     ]
@@ -206,6 +298,8 @@ def gen_assets():
     for i in assets.ICONS:
         out.append(gen_icon(*i))
         out.append("")
+    out.append(gen_sized())
+    out.append("")
     for g in assets.GLOWS:
         out.append(gen_glow(*g))
         out.append("")
@@ -231,6 +325,20 @@ def gen_doc():
     return "\n".join(out)
 
 
+def gen_lock_fonts():
+    """wbfontfile.h's format, little-endian: "WBF1", the count; for each font
+    n (u16), ascent, descent, size, bits4 (u8), 0 (u16), the bits' length
+    (u32), n glyphs of 12 bytes as struct wb_glyph, the bits padded to 4."""
+    out = bytearray(b"WBF1") + struct.pack("<I", len(assets.LOCK_FONTS))
+    for name, path, size, weight, *extra in assets.LOCK_FONTS:
+        glyphs, bits, ascent, descent = font_glyphs(path, size, weight, *extra, four=True)
+        out += struct.pack("<HBBBBHI", len(glyphs), ascent, descent, size, 1, 0, len(bits))
+        for g in glyphs:
+            out += struct.pack("<IBBbbHH", *g)
+        out += bits + bytes(-len(bits) % 4)
+    return bytes(out)
+
+
 HEADERS = [("wb_assets.h", gen_assets), ("wb_doc_fonts.h", gen_doc), ("emoji_font.h", gen_emoji)]
 
 
@@ -239,6 +347,15 @@ def main():
     if sys.argv[1:] and not check:
         sys.exit(__doc__)
     stale = []
+    path = os.path.join(HERE, "..", "wb_lock_fonts.wbf")
+    data = gen_lock_fonts()
+    if check:
+        with open(path, "rb") as f:
+            if f.read() != data:
+                stale.append("wb_lock_fonts.wbf")
+    else:
+        with open(path, "wb") as f:
+            f.write(data)
     for name, gen in HEADERS:
         path = os.path.join(HERE, "..", name)
         text = gen()

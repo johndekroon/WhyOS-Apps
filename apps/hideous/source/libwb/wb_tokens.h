@@ -43,11 +43,13 @@
 #define WB_SCENE_MOON_OPA    56   /* 0-255, ~22 % */
 #define WB_SCENE_LINE_OPA    179  /* 0-255, ~70 % */
 
-/* Focus: 2 px cyan border, fill = cyan at 8 %, glow = cyan at 40 % */
+/* Focus: 2 px cyan border; fill = cyan at 19 % in a list and a pop-up, on a
+ * tile or row over the scene a sheen of cyan at 28 % to 10 % halfway to 0
+ * at 170 degrees over the void (libwb focus_sheen); the glow ("neon tube"):
+ * outside 4 px at 70 % and 28 px at 28 %, inside a core of 1 px in
+ * #D6FCFF at 55 % and 16 px at 28 % falling inward (libwb GLOW_FOCUS) */
 #define WB_FOCUS_BORDER_W    2
-#define WB_FOCUS_FILL_OPA    20   /* 0-255, ~8 % */
-#define WB_FOCUS_GLOW_OPA    102  /* 0-255, ~40 % */
-#define WB_FOCUS_GLOW_W      18
+#define WB_FOCUS_FILL_OPA    48   /* 0-255, ~19 % */
 
 /* Type sizes (px) */
 #define WB_FONT_DISPLAY      56
@@ -68,9 +70,9 @@
 #define WB_SPACE_7           64
 
 /* Radius */
-#define WB_RADIUS_SM         8
-#define WB_RADIUS_MD         14
-#define WB_RADIUS_LG         20
+#define WB_RADIUS_SM         4    /* every corner is 4 px */
+#define WB_RADIUS_MD         4
+#define WB_RADIUS_LG         4
 
 /* Layout */
 #define WB_STATUS_BAR_H      48

@@ -48,9 +48,9 @@ static void step_button(int x, int cy, const char *g)
 }
 
 /*
- * An icon scaled to size px (bilinear over its alpha): the app panel's
- * 52 px icons from the rows' 26 px, the home tiles' 60 px from 44 px. No
- * new pictures: the rootfs has little room left.
+ * An icon scaled to size px (bilinear over its alpha), for a size
+ * wb_assets.h has no mask of (wb_icon_sized()). Softer than one drawn for
+ * the size.
  */
 static void icon_scaled(const struct wb_icon *ic, int x, int y, int size, uint32_t c)
 {
@@ -64,6 +64,50 @@ static void icon_scaled(const struct wb_icon *ic, int x, int y, int size, uint32
 
 		wb_rec_rows(y, y + size, k, sizeof(k));
 		return;
+	}
+	/* the scaled alpha is the same every frame: kept for the last icons (a
+	 * grid of apps draws a dozen at a time), worked out below otherwise */
+	{
+		static struct { const struct wb_icon *ic; int size; uint8_t *a; } kept[24];
+		static int next;
+		uint8_t *a = NULL;
+
+		for (int k = 0; k < 24; k++)
+			if (kept[k].ic == ic && kept[k].size == size)
+				a = kept[k].a;
+		if (!a && (a = malloc((size_t)size * size))) {
+			free(kept[next].a);
+			kept[next].ic = ic;
+			kept[next].size = size;
+			kept[next].a = a;
+			next = (next + 1) % 24;
+			for (int i = 0; i < size; i++)
+				sxs[i] = (short)((2 * i + 1) * ic->w * 128 / size - 128);
+			for (int j = 0; j < size; j++) {
+				int sy = (2 * j + 1) * ic->h * 128 / size - 128, y0 = sy >> 8, fy = sy & 255;
+
+				if (sy < 0)
+					y0 = fy = 0;
+				for (int i = 0; i < size; i++) {
+					int sx = sxs[i], x0 = sx >> 8, fx = sx & 255, x1, y1;
+
+					if (sx < 0)
+						x0 = fx = 0;
+					x1 = x0 + 1 < ic->w ? x0 + 1 : x0;
+					y1 = y0 + 1 < ic->h ? y0 + 1 : y0;
+					a[j * size + i] = (uint8_t)(((ic->a[y0 * ic->w + x0] * (256 - fx) +
+								      ic->a[y0 * ic->w + x1] * fx) * (256 - fy) +
+								     (ic->a[y1 * ic->w + x0] * (256 - fx) +
+								      ic->a[y1 * ic->w + x1] * fx) * fy) >> 16);
+				}
+			}
+		}
+		if (a) {
+			for (int j = j0; j < j1; j++)
+				for (int i = 0; i < size; i++)
+					put(x + i, y + j, c, a[j * size + i]);
+			return;
+		}
 	}
 	for (int i = 0; i < size; i++)
 		sxs[i] = (short)((2 * i + 1) * ic->w * 128 / size - 128);
@@ -166,7 +210,10 @@ static int dialog(const char *eb, const char *title, int body_h,
 	for (int i = 0; i < n; i++, by += 68 + 12) {
 		int on = i == focus;
 
-		wb_card(DLG_X + 32, by, DLG_W - 64, 68, WB_RADIUS_MD, on, &GLOW_FOCUS);
+		if (on)		/* in a pop-up the flat tint, not the sheen */
+			box_focus(DLG_X + 32, by, DLG_W - 64, 68, WB_RADIUS_MD, &GLOW_FOCUS);
+		else
+			wb_card(DLG_X + 32, by, DLG_W - 64, 68, WB_RADIUS_MD, 0, &GLOW_FOCUS);
 		/* the destructive choice in red (6.5: Dialog) */
 		icon(ics[i], DLG_X + 32 + 20, by + (68 - 26) / 2,
 		     i == danger ? WB_COLOR_ERROR : on ? WB_COLOR_CYAN : WB_COLOR_TEXT_MID, 255);
@@ -188,11 +235,14 @@ static int dialog(const char *eb, const char *title, int body_h,
 #define PK_GAP		4
 #define PK_VIS		6
 
+/* A few quiet lines under the options of the next menu_popup() (0: none) */
+static const char *menu_popup_note;
+
 static void menu_popup(const char *eb_s, const char *title, const char *count,
 		       const struct menu_item *items, const int *map, int n, int focus, int cur,
 		       const char *filter, const char *filter_hint, const struct hint *hs, int nh)
 {
-	int ys[96], yy = 0, vis, list_h, h, y, x0, w, top, scroll, cut;
+	int ys[96], yy = 0, vis, list_h, h, y, x0, w, top, scroll, cut, note_n;
 	int ticks = cur >= -1;	/* -2: a menu, no choice */
 	char buf[96], eb[48];
 
@@ -208,7 +258,8 @@ static void menu_popup(const char *eb_s, const char *title, const char *count,
 	}
 	vis = filter || n > PK_VIS ? PK_VIS : n ? n : 1;
 	list_h = filter || n > PK_VIS ? vis * (PK_ROW + PK_GAP) - PK_GAP : n ? yy - PK_GAP : PK_ROW;
-	h = 22 + 55 + 14 + (filter ? 44 + 14 : 0) + list_h + 14 + 1 + 10 + 23 + 16;
+	note_n = menu_popup_note ? text_wrap(&f_ui16, 0, 0, POP_W - 44, 22, menu_popup_note, 0, 3, 0) : 0;
+	h = 22 + 55 + 14 + (filter ? 44 + 14 : 0) + list_h + (note_n ? 14 + note_n * 22 : 0) + 14 + 1 + 10 + 23 + 16;
 	y = (H - h) / 2;
 	x0 = POP_X + 22;
 	w = POP_W - 44;
@@ -295,6 +346,10 @@ static void menu_popup(const char *eb_s, const char *title, const char *count,
 	clip_end();
 	if (n && yy - PK_GAP > list_h)
 		scrollbar(x0 + w + 9, top, list_h, yy - PK_GAP, list_h, scroll);
+	if (note_n) {
+		text_wrap(&f_ui16, x0, top + list_h + 14, w, 22, menu_popup_note, WB_COLOR_TEXT_MID, 3, 1);
+		top += 14 + note_n * 22;
+	}
 	/* the keys, under a line, in the panel */
 	panel_hints(x0, w, top + list_h + 14, hs, nh);
 }
@@ -387,7 +442,7 @@ static int wb_frame(void (*paint)(void *), void *arg, uint16_t *buf, int band_h,
 	paint(arg);
 	wb_rec_end();
 	wb_rec_whole = 0;
-	all = wb_rec_all || wb_rec_panels > 1 || (wb_rec_panels && (!gb || wb_gb_want != want_before));
+	all = wb_rec_all || wb_rec_panels > 1 || (wb_rec_panels && ((!gb && !gp_ok) || wb_gb_want != want_before));
 	wb_rot_hold = 1;
 	wb_rec_drawing = 1;
 	fb = buf;

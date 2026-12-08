@@ -84,6 +84,12 @@ class App:
     def mouse(self):
         return mouse(self.hid) if os.path.exists(self.hid) else []
 
+    def reports(self):
+        """The keyboard's reports as modifiers and first key, in hex."""
+        if not os.path.exists(self.hid):
+            return []
+        return [l[:2] + l[4:6] for l in open(self.hid).read().split() if len(l) == 16]
+
     def file(self, name, text=None):
         p = os.path.join(self.dir, name)
         if text is not None:
@@ -313,10 +319,10 @@ def main():
     s = c.run("\\d\\n\\4", shot="log")
     check("log", (s["screen"], s["notice"]), ("log", "Typed 1 character"))
 
-    # the mouse: the list's first row
+    # keyboard and mouse: the list's first row, in mouse mode first
     d = App(exe, shots)
     s = d.run("\\n", shot="mouse")
-    check("mouse screen", (s["screen"], s["notice"]), ("mouse", ""))
+    check("mouse mode", (s["screen"], s["notice"], d.reports()), ("mouse", "", []))
     d.run("\\n\\r")
     check("a tap is one pixel", d.mouse(), [(0, 1, 0, 0)])
     d.run("\\n\\H\\l")
@@ -324,36 +330,87 @@ def main():
     check("held: left only", {r[0] for r in m} | {r[2] for r in m}, {0})
     check("held: speeds up", (m[0][1], min(r[1] for r in m)), (-1, -12))
     check("held: a second's distance", sum(r[1] for r in m) < -250, True)
-    d.run("\\n\\n")
-    check("Enter: left button", d.mouse(), [(1, 0, 0, 0), (0, 0, 0, 0)])
-    d.run("\\n\\3")
-    check("cross: right click", d.mouse(), [(2, 0, 0, 0), (0, 0, 0, 0)])
+    d.run("\\n\\C")
+    check("Ctrl: left button", (d.mouse(), d.reports()), ([(1, 0, 0, 0), (0, 0, 0, 0)], []))
+    d.run("\\n\\A")
+    check("Alt: right button", d.mouse(), [(2, 0, 0, 0), (0, 0, 0, 0)])
+    d.run("\\n\\f\\C")
+    check("Fn+Ctrl: middle button", d.mouse(), [(4, 0, 0, 0), (0, 0, 0, 0)])
+    d.run("\\n\\C\\C")
+    check("Ctrl twice: a double click", d.mouse(), [(1, 0, 0, 0), (0, 0, 0, 0)] * 2)
+    s = d.run("\\n\\H\\c\\r", shot="drag")
+    m = d.mouse()
+    check("Ctrl held: a drag", (m[0], {r[0] for r in m[1:-1]}, m[-1], sum(r[1] for r in m) > 250),
+          ((1, 0, 0, 0), {1}, (0, 0, 0, 0), True))
     d.run("\\n\\f\\u\\f\\d")
     check("Fn+Up/Down: the wheel", d.mouse(), [(0, 0, 0, 1), (0, 0, 0, -1)])
-    d.run("\\n\\1\\n")
-    check("middle click", d.mouse(), [(4, 0, 0, 0), (0, 0, 0, 0)])
-    d.run("\\n\\1\\d\\n")
-    check("double click", d.mouse(), [(1, 0, 0, 0), (0, 0, 0, 0)] * 2)
-    s = d.run("\\n\\2")
+    d.run("\\na\\nB\\t")
+    check("mouse mode: the other keys type", (d.presses(), d.mouse()),
+          ([(0, 0x04), (0, 0x28), (0x02, 0x05), (0, 0x2b)], []))
+    d.run("\\nx")
+    check("a key down and up", d.reports(), ["001b", "0000"])
+    d.run("\\n\\1\\3\\f\\b")
+    check("square: Win, cross: Esc, Fn+Backspace: Delete", d.reports(),
+          ["0800", "0000", "0029", "0000", "004c", "0000"])
+    d.run("\\n\\gr")
+    check("square held: Win+R", d.presses(), [(0x08, 0x15)])
+    d.run("\\n\\f\\1\\f\\6\\f1\\f0\\f-\\f=")
+    check("Fn: symbol keys F1-F6, 1 to = F1-F12", d.presses(),
+          [(0, 0x3a), (0, 0x3f), (0, 0x3a), (0, 0x43), (0, 0x44), (0, 0x45)])
+    s = d.run("\\n\\e")
+    check("Esc back to the list", (s["screen"], d.reports()), ("list", []))
+    d.run("\\n\\c\\L")
+    check("logo key: everything let go", d.mouse(), [(1, 0, 0, 0), (0, 0, 0, 0)])
+
+    # keyboard mode: the triangle; every key types, the mouse is gone
+    s = d.run("\\n\\2", shot="keyboard")
+    check("keyboard mode", (s["screen"], d.reports(), d.mouse()), ("keyboard", [], []))
+    s = d.run("\\n\\2\\r\\u\\e\\n")
+    check("arrows, Esc and Enter type", (s["screen"], d.presses(), d.mouse()),
+          ("keyboard", [(0, 0x4f), (0, 0x52), (0, 0x29), (0, 0x28)], []))
+    d.run("\\n\\2\\c\\a\\f\\b")
+    check("Ctrl+Alt+Delete", d.reports(), ["0100", "0500", "054c", "0500", "0100", "0000"])
+    d.run("\\n\\2\\a\\f\\4")
+    check("Alt+F4", d.presses(), [(0x04, 0x3d)])
+    d.run("\\n\\2\\cc\\s\\ct\\a\\t")
+    check("Ctrl+C, Ctrl+Shift+T, Alt+Tab", d.presses(), [(0x01, 0x06), (0x03, 0x17), (0x04, 0x2b)])
+    d.run("\\n\\2\\f\\u\\f\\d\\f\\l\\f\\r")
+    check("Fn+arrows: Page Up, Page Down, Home, End", d.presses(), [(0, 0x4b), (0, 0x4e), (0, 0x4a), (0, 0x4d)])
+    d.run("\\n\\c\\2")
+    check("a switch lets go of what is held", (d.mouse(), d.reports()), ([(1, 0, 0, 0), (0, 0, 0, 0)], []))
+    s = d.run("\\n\\2\\2\\e")
+    check("back to mouse mode, Esc to the list", s["screen"], "list")
+    s = d.run("\\n\\2\\4\\e")
+    check("the log and back: still keyboard mode", s["screen"], "keyboard")
+    s = d.run("\\n\\2\\6", shot="keyboard-help")
+    check("keyboard help", s["screen"], "keyboard help")
+    s = d.run("\\n\\6")
+    check("mouse help", s["screen"], "mouse help")
+
+    # the square on the row: open in a mode, keep awake
+    s = d.run("\\1", shot="hidmenu")
+    check("the row's options", s["screen"], "list hidmenu")
+    s = d.run("\\1\\d\\n")
+    check("open in keyboard mode", s["screen"], "keyboard")
+    s = d.run("\\1\\d\\d\\n")
     check("keep awake: a nudge at once", (s["awake"], s["nudges"], d.mouse()),
           ("1", "1", [(0, 1, 0, 0), (0, -1, 0, 0)]))
-    s = d.run("\\n\\2\\e\\w\\w", shot="awake")
-    check("keep awake goes on in the list", (s["screen"], s["nudges"]), ("list", "3"))
-    s = d.run("\\n\\2\\2\\w")
+    s = d.run("\\1\\d\\d\\n\\n\\w\\w", shot="awake")
+    check("keep awake goes on", (s["screen"], s["nudges"]), ("mouse", "3"))
+    s = d.run("\\1\\d\\d\\n\\1\\d\\d\\n\\w")
     check("keep awake off", (s["awake"], s["nudges"]), ("0", "1"))
-    s = d.run("\\n\\r", computer=False)
-    check("no computer", (s["notice"], d.mouse()),
-          ("No computer: connect one to the bottom USB-C port (J8)", []))
+
+    s = d.run("\\n\\ra", computer=False)
+    check("no computer", (s["notice"], d.mouse(), d.reports()),
+          ("No computer: connect one to the bottom USB-C port (J8)", [], []))
     s = d.run("\\n\\r", nomouse=True)
     check("no mouse in the image", (s["notice"], d.mouse()),
           ("This WhyOS has no USB mouse yet: update the badge", []))
-    s = d.run("\\n\\e")
-    check("Esc back to the list", s["screen"], "list")
+    s = d.run("\\n\\2a", nomouse=True)
+    check("no mouse: the keyboard works", (s["notice"], d.presses()), ("", [(0, 0x04)]))
     s = d.run("\\n\\5\\d\\d\\n\\d\\n\\e\\H\\r")
     check("mouse speed Fast", (d.file("settings")[-8:], s["screen"], max(r[1] for r in d.mouse())),
           ("mouse=2\n", "mouse", 24))
-    s = d.run("\\n\\6")
-    check("mouse help", s["screen"], "mouse help")
 
     partial(exe)
 

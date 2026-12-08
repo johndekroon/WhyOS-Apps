@@ -2,8 +2,8 @@
 format = 1
 id = "hideous"
 name = "HIDeous"
-version = "1.1.3"
-build = 6
+version = "1.2.0"
+build = 7
 summary = "HIDeous lets you control your computer using pre-recorded input from your badge."
 description = """
 The badge as a USB keyboard and mouse for a computer. Save texts you
@@ -34,12 +34,22 @@ characters come out wrong. Accented letters and the euro sign work with
 the last two, but you can only add them by editing snippets.txt over
 SSH.
 
-Mouse: open the first row of the list. The arrows move the pointer
-(tap for one pixel, hold to go faster), Enter is the left button (hold
-it to drag), the cross is a right click and Fn+Up/Down scrolls. Keep
-awake (the triangle) nudges the pointer every 30 seconds while the app
-is open, so the computer does not lock or show you as away. The mouse
-needs WhyOS from 2026-10-20 or later.
+Keyboard and mouse: open the first row of the list. Every key goes to
+the computer as you press and release it, so shortcuts work as on any
+keyboard. The triangle switches between two modes:
+- Mouse mode: the arrows move the pointer (tap for one pixel, hold to
+  go faster), Ctrl is the left button (hold it to drag), Alt the right
+  one, Fn+Ctrl the middle one, Fn+Up/Down scrolls and Esc goes back to
+  the list. The other keys type.
+- Keyboard mode: every key types, Esc and the arrows too. Ctrl+Alt+
+  Delete is Ctrl, Alt, Fn and Backspace; Alt+F4 is Alt, Fn and the
+  circle.
+In both, the square is the Windows key (Cmd on a Mac), the cross is
+Esc, Fn+Backspace is Delete, Fn with a symbol key is F1-F6 and Fn with
+1 to = is F1-F12. Keep awake (the square on that row) nudges the
+pointer every 30 seconds while the app is open, so the computer does
+not lock or show you as away. The mouse needs WhyOS from 2026-10-20 or
+later.
 
 The texts are stored as plain text on the badge, so do not save
 passwords in them."""
@@ -48,7 +58,7 @@ license = "MIT AND OFL-1.1 AND LGPL-2.1-or-later"
 license_file = "hideous.txt"
 homepage = "https://github.com/johndekroon/WhyOS-Apps"
 source = "https://github.com/johndekroon/WhyOS-Apps/tree/main/apps/hideous/source"
-changelog = "The key bar looks as in the other apps: the screen's keys on the left, the circle, clover and diamond small with their words, Esc on the right."
+changelog = "Keyboard and mouse: the badge is now a full keyboard for the computer as well as its mouse, with a mouse mode and a keyboard mode (the triangle switches). The square is the Windows key, the cross Esc, and Fn gives Delete and F1-F12, so Ctrl+Alt+Delete and Alt+F4 work. In mouse mode Ctrl and Alt are the buttons."
 
 type = "app"
 category = "utilities"
@@ -59,7 +69,7 @@ permissions = ["hid"]
 
 [launch]
 exec = "hideous"
-info = "type saved texts, move the mouse"
+info = "type texts; keyboard and mouse"
 icon = "keyboard"
 
 [requires]

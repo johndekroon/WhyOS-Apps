@@ -21,6 +21,7 @@ FONTS = [
     ("f_ui22", UI, 22, 400),      # list rows, dialog buttons
     ("f_ui28b", UI, 28, 700),     # dialog title
     ("f_ui36b", UI, 36, 700),     # list screen title
+    ("f_mono11", MONO, 11, 400),  # the words beside the circle, clover and diamond
     ("f_mono13", MONO, 13, 400),  # key caps, group labels
     ("f_mono14", MONO, 14, 400),  # eyebrow
     ("f_mono16b", MONO, 16, 600), # status bar clock
@@ -29,7 +30,17 @@ FONTS = [
     # few symbols CLI programs print besides ASCII
     ("f_term15", MONO, 15, 400, "TERM"),
 ]
+# The lock screen's large fonts (sysui): not in the program, which is in RAM
+# the whole time, but in a file it reads while the lock is up
+# (wb_lock_fonts.wbf, wbfontfile.h), with 4 bits of alpha, in this order.
+LOCK_FONTS = [
+    # the clock: every ASCII slot (glyph() indexes them), pixels only for CLOCK_CHARS
+    ("f_clock112", UI, 112, 700, "CLOCK"),
+    ("f_ui64b", UI, 64, 700),     # the name, while the clock is not set,
+    ("f_ui44b", UI, 44, 700),     # and a long one
+]
 FIRST, LAST = 0x20, 0x7E
+CLOCK_CHARS = "0123456789:-"
 EXTRA = "\u2190\u2191\u2192\u2193\u2026\u2022\u232b\u00b0\u00b7\u2013\u00b2\u00b5\u203a"   # arrows, ellipsis, bullet, erase key, degree, middle dot, en dash, ², µ, ›
 TERM_EXTRA = EXTRA + ("\u00a9\u00ae\u00b1\u00d7"
                       "\u2500\u2502\u250c\u2510\u2514\u2518\u251c\u2524\u252c\u2534\u253c"
@@ -108,16 +119,22 @@ ICONS = [
     ("r_sig2", 26, 2, '<path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="#fff"/>'),
     ("r_sig3", 26, 2, '<path d="M2 9a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="#fff"/>'),
     # sound (the sound UI's design): the speaker, muted (or out of reach), no
-    # output, AirPlay; 22 px for the status bar, 26 for rows
+    # output, AirPlay, the Bluetooth broadcast; 22 px for the status bar, 26 for rows
     ("i_spk22", 22, 2, '<path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),
     ("i_spkmute22", 22, 2, '<path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/>'),
     ("i_spknone22", 22, 2, '<path d="M4 9h4l5-4v14l-5-4H4zM3 3l18 18"/>'),
     ("i_airplay22", 22, 2, '<path d="M6 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2M12 15l5 6H7z"/>'),
+    ("i_bluetooth22", 22, 2, '<path d="M7 7l10 10-5 4V3l5 4L7 17"/>'),
+    # Bluetooth headphones (the Bluetooth audio design): status bar and volume notice
+    ("i_headphones22", 22, 2, '<path d="M4 16v-4a8 8 0 0 1 16 0v4"/><path d="M4 15.5A1.5 1.5 0 0 1 5.5 14H7a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H5.5A1.5 1.5 0 0 1 4 19.5zM20 15.5a1.5 1.5 0 0 0-1.5-1.5H17a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h1.5a1.5 1.5 0 0 0 1.5-1.5z"/>'),
     ("r_spk", 26, 2, '<path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),
     ("r_spkmute", 26, 2, '<path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/>'),
     ("r_spknone", 26, 2, '<path d="M4 9h4l5-4v14l-5-4H4zM3 3l18 18"/>'),
+    ("r_plus", 26, 2, '<path d="M12 5v14M5 12h14"/>'),
+    ("r_headphones", 26, 2, '<path d="M4 16v-4a8 8 0 0 1 16 0v4"/><path d="M4 15.5A1.5 1.5 0 0 1 5.5 14H7a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H5.5A1.5 1.5 0 0 1 4 19.5zM20 15.5a1.5 1.5 0 0 0-1.5-1.5H17a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h1.5a1.5 1.5 0 0 0 1.5-1.5z"/>'),
     ("r_airplay", 26, 2, '<path d="M6 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2M12 15l5 6H7z"/>'),
     ("r_sliders", 26, 2, '<path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4"/>'),
+    ("r_clock18", 18, 2, '<path d="M12 7v5l3 2M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/>'),
     ("r_lock", 18, 2, '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
     ("r_ethernet", 26, 2, '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 16v4h10v-4M8 8v3M11 8v3M14 8v3M17 8v3"/>'),
     ("r_refresh", 26, 2, '<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/>'),
@@ -151,6 +168,12 @@ ICONS = [
     ("r_qr", 26, 2, '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/>'),
     ("r_barcode", 26, 2, '<path d="M4 5v14M7 5v14M10 5v14M12 5v14M16 5v14M18 5v14M20 5v14"/>'),
     ("r_matrix", 26, 2, '<path d="M4 4v16h16M8 7h2v2H8zM12 11h2v2h-2zM16 7h2v2h-2zM8 15h2v2H8zM16 15h2v2h-2z"/>'),
+    # SDRunk (sdapps/spurious): a tilted bottle on the air, its contents level
+    ("r_bottle", 26, 2, '<path d="M5.35 3.38L9.21 2.34"/>'
+                        '<path d="M5.83 3.25L7 7.59L5.01 11.75L7.47 20.93A1.5 1.5 0 0 0 9.3 21.99L15.1 20.43'
+                        'A1.5 1.5 0 0 0 16.16 18.6L13.7 9.42L9.9 6.82L8.73 2.47"/>'
+                        '<path d="M5.96 15.3c1.55-1.2 3.11-1.2 4.66 0s3.11 1.2 4.66 0"/>'
+                        '<path d="M15.23 4.91A3.2 3.2 0 0 1 17.49 7.17M15.95 2.2A6 6 0 0 1 20.2 6.45"/>'),
     # OHMinous (sdapps/ohminous): its tiles (34 px), the two sources, the buses, Power's rows
     ("t_pins", 34, 1.6, '<path d="M3 10h18v4H3zM6 10V5M10 10V5M14 10V5M18 10V5"/>'),
     ("t_logic", 34, 1.6, '<path d="M2 16h4V8h4v8h4V8h4v8h4"/>'),
@@ -171,6 +194,10 @@ ICONS = [
     ("p_pullup", 24, 2, '<path d="M12 3v4M8 7h8v4H8zM10 11v3l-2 2 2 2-2 2M14 11v10"/>'),
     ("s_warn", 16, 2.2, '<path d="M12 4l9 16H3zM12 10v4M12 17h.01"/>'),
     ("s_up", 14, 2.2, '<path d="M12 19V5M6 11l6-6 6 6"/>'),
+    # the process panel (sysui, Logo+Esc): an app, a service, a core process
+    ("p_app", 22, 2, '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>'),
+    ("p_service", 22, 2, '<path d="M12 12h.01M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>'),
+    ("p_core", 22, 2, '<path d="M6 6h12v12H6zM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>'),
     # Write (WhyOS-Apps write/): the sizes of its screens
     ("wi_plus", 22, 1.9, '<path d="M12 5v14M5 12h14"/>'),
     ("wi_folder", 22, 1.9, '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
@@ -185,8 +212,25 @@ ICONS = [
     ("wi_drive", 22, 1.9, '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h.01M11 14h6"/>'),
 ]
 
-# Focus glow: (C name, blur px, opacity), see gen_glow()
-GLOWS = [("glow_tile", 22, 0.45), ("glow_row", 18, 0.40)]
+# Icons drawn at a second size, as NAME_SIZE (wb_icon_sized()), so they are
+# not scaled up: (size px, names).
+SIZED = [
+    # the home tiles: 60 px in the design
+    (60, ["i_apps", "i_games", "i_files", "i_terminal", "i_settings", "i_power"]),
+    # the Apps and Games grids: 52 px, the rows an app's ICON can give (home.c icon_named)
+    (52, ["r_store", "r_info", "r_count", "r_globe", "r_gameboy", "r_games", "r_ip",
+          "r_sensors", "r_bluetooth", "r_usb", "r_chip", "r_wifi", "r_led", "r_drive",
+          "r_sdcard", "r_ethernet", "r_palette", "r_power", "r_bolt", "r_keyboard",
+          "r_sun", "r_lora", "r_text", "r_barcode", "r_bottle"]),
+]
+
+# Glows: (C name, [(blur px, opacity), ...], reach px), see gen_glow(). The
+# focus (the design's "neon tube"): the profiles across an edge (opacity 1)
+# of its layers, outside a narrow bright one of 4 px and a wide faint one of
+# 28 px, inside one of 16 px falling inward; wbglass.h's GLOW_FOCUS gives
+# them their opacity and combines them across x and y.
+GLOWS = [("glow_tile", [(22, 0.45)], 44), ("glow_row", [(18, 0.40)], 36),
+         ("glow_f4", [(4, 1.0)], 8), ("glow_f28", [(28, 1.0)], 36), ("glow_f16", [(16, 1.0)], 24)]
 
 # The emoji the chat app shows (emoji_font.h, WB_EMOJI in wbdraw.h)
 EMOJI_SIZE = 20

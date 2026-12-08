@@ -31,6 +31,13 @@ static int fb_y0, fb_y1 = H;
  * redrawing part of its frame), so a frosted pop-up may read around it */
 static int fb_whole;
 
+/* a word of two pixels, over pixels (fill, the scene) */
+typedef uint32_t __attribute__((may_alias)) u32_alias;
+
+/* the PPA's helpers (wbaccel.h): 1 when the engine drew it */
+static int wb_accel_fill(int x, int y, int w, int h, uint32_t c);
+static int wb_accel_tint(int x, int y, int w, int h, uint32_t c, unsigned a);
+
 /*
  * Recording a frame (wb_rec): a program drawing in bands first runs its
  * drawing once with wb_rec set, which draws nothing but hashes every call
@@ -133,6 +140,17 @@ static inline unsigned div255(unsigned x)
 	return (x + 1 + (x >> 8)) >> 8;
 }
 
+/*
+ * A blend's result to RGB565, to the nearest level: cut off instead, a
+ * dark blend loses up to a level in each channel, relatively more of red
+ * and blue than of green, and a faint glow turns darker and greener than
+ * the design's. A colour that is a level already stays it.
+ */
+static inline uint16_t pack565r(unsigned r, unsigned g, unsigned b)
+{
+	return (uint16_t)(div255(r * 31 + 127) << 11 | div255(g * 63 + 127) << 5 | div255(b * 31 + 127));
+}
+
 /* Blend colour c (0xRRGGBB) over pixel (x, y) with alpha a (0..255). */
 static void put(int x, int y, uint32_t c, unsigned a)
 {
@@ -157,9 +175,9 @@ static void put(int x, int y, uint32_t c, unsigned a)
 	dg = (((d >> 5) & 63) << 2) | ((d >> 9) & 3);
 	db = ((d & 31) << 3) | ((d >> 2) & 7);
 	na = 255 - a;
-	*p = pack565(div255(((c >> 16) & 255) * a + dr * na),
-		     div255(((c >> 8) & 255) * a + dg * na),
-		     div255((c & 255) * a + db * na));
+	*p = pack565r(div255(((c >> 16) & 255) * a + dr * na),
+		      div255(((c >> 8) & 255) * a + dg * na),
+		      div255((c & 255) * a + db * na));
 }
 
 static void fill(int x, int y, int w, int h, uint32_t c)
@@ -176,9 +194,19 @@ static void fill(int x, int y, int w, int h, uint32_t c)
 	if (y < fb_y0) { h -= fb_y0 - y; y = fb_y0; }
 	if (x + w > W) w = W - x;
 	if (y + h > fb_y1) h = fb_y1 - y;
-	for (int j = 0; j < h; j++)
-		for (int i = 0; i < w; i++)
-			fb[(y + j) * W + x + i] = v;
+	if (w <= 0 || h <= 0 || wb_accel_fill(x, y, w, h, c))
+		return;
+	for (int j = 0; j < h; j++) {
+		uint16_t *p = &fb[(y + j) * W + x];
+		int i = 0;
+
+		if ((uintptr_t)p & 2)
+			p[i++] = v;
+		for (; i + 1 < w; i += 2)	/* two to a store */
+			*(u32_alias *)&p[i] = v | (uint32_t)v << 16;
+		if (i < w)
+			p[i] = v;
+	}
 }
 
 /*
@@ -217,10 +245,10 @@ static void put_span(int x0, int x1, int y, uint32_t c, unsigned a)
 			unsigned e5 = (i & 31) << 3 | (i & 31) >> 2, e6 = i << 2 | i >> 4;
 
 			if (i < 32) {
-				lr[i] = pack565(div255(((c >> 16) & 255) * a + e5 * na), 0, 0);
-				lb[i] = pack565(0, 0, div255((c & 255) * a + e5 * na));
+				lr[i] = pack565r(div255(((c >> 16) & 255) * a + e5 * na), 0, 0);
+				lb[i] = pack565r(0, 0, div255((c & 255) * a + e5 * na));
 			}
-			lg[i] = pack565(0, div255(((c >> 8) & 255) * a + e6 * na), 0);
+			lg[i] = pack565r(0, div255(((c >> 8) & 255) * a + e6 * na), 0);
 		}
 		la = a;
 		lc = c;
@@ -245,6 +273,8 @@ static void dim(uint32_t c, unsigned a)
 		wb_rec_rows(0, H, k, sizeof(k));
 		return;
 	}
+	if (wb_accel_tint(0, fb_y0, W, fb_y1 - fb_y0, c, a))
+		return;
 	for (unsigned i = 0; i < 64; i++) {
 		unsigned e5 = (i & 31) << 3 | (i & 31) >> 2, e6 = i << 2 | i >> 4;
 
@@ -310,9 +340,124 @@ static unsigned cover(int d)
 	return a < 0 ? 0 : a > 255 ? 255 : (unsigned)a;
 }
 
-struct glow { const uint8_t *lut; int n; };
-static const struct glow GLOW_TILE = { glow_tile, sizeof(glow_tile) };
-static const struct glow GLOW_ROW = { glow_row, sizeof(glow_row) };
+/* A circle: box() keeps to the design's square corners (WB_SQUARE), the
+ * choice circles and the volume's knob are round on the boards */
+static void disc(int x, int y, int d, uint32_t fill_c, unsigned fill_a, uint32_t border_c, int bw)
+{
+	int r = d / 2;
+
+	for (int py = y; py < y + d; py++) {
+		if (py < fb_y0 || py >= fb_y1)
+			continue;
+		for (int px = x; px < x + d; px++) {
+			unsigned ao = cover(rr_dist(px, py, x, y, d, d, r)), ai;
+
+			if (!ao)
+				continue;
+			if (fill_a)
+				put(px, py, fill_c, ao * fill_a / 255);
+			if (bw) {
+				ai = cover(rr_dist(px, py, x + bw, y + bw, d - 2 * bw, d - 2 * bw, r - bw));
+				if (ao > ai)
+					put(px, py, border_c, ao - ai);
+			}
+		}
+	}
+}
+
+/*
+ * A glow: lut outside the box, and for the focus also light inside its
+ * border: in falling inward from it and a core of 1 px along it. A glow
+ * with layers (the focus) is drawn as CSS draws a box-shadow, a blurred
+ * box: a layer's alpha is the profile across its edges in x times that in
+ * y, so outside it fades around a corner and inside it grows into one; along
+ * an edge that is the profile alone. f: 0.5 erfc(u / (sigma sqrt 2)) at u
+ * quarter pixels past the edge (gen.py), a: the layer's alpha. lut and in
+ * are then left out; n and in_n give the reach.
+ */
+struct glow_layer { const uint8_t *f; int n; unsigned a; };
+struct glow {
+	const uint8_t *lut; int n; const uint8_t *in; int in_n; uint32_t core_c; unsigned core_a;
+	struct glow_layer out[2], inside;
+};
+static const struct glow GLOW_TILE = { .lut = glow_tile, .n = sizeof(glow_tile) };
+static const struct glow GLOW_ROW = { .lut = glow_row, .n = sizeof(glow_row) };
+
+/* The light inside the border at di (rr_dist to the border's inner edge):
+ * the inner glow (cyan) and the core's alpha */
+static void glow_inside(int di, const struct glow *g, unsigned *gi, unsigned *ca)
+{
+	*gi = *ca = 0;
+	if (!g || !g->core_a || di > 8)
+		return;
+	if (!g->in)
+		;		/* layers: glow_at() */
+	else if (di < 0 && -di / 4 < g->in_n)
+		*gi = g->in[-di / 4];
+	else if (di >= 0)
+		*gi = g->in[0];
+	*ca = (cover(di) - cover(di + 16)) * g->core_a / 255;
+}
+
+/* x / 255 rounded, for x up to 65025 */
+static inline unsigned div255r(unsigned x)
+{
+	x += 128;
+	return (x + (x >> 8)) >> 8;
+}
+
+/* A layer's profile u quarter pixels past its edge (inside: u < 0). */
+static unsigned glow_f(const struct glow_layer *l, int u)
+{
+	if (u >= 0)
+		return u < l->n ? l->f[u] : 0;
+	return -u < l->n ? 255u - l->f[-u] : 255u;
+}
+
+/*
+ * The glow at pixel px, py of the box x, y, w, h with a border of bw px
+ * (d, di: rr_dist to the box and to the inside of its border, as box()
+ * has them): outside (go), inside (gi) and the core's alpha (ca).
+ */
+static void glow_at(const struct glow *g, int px, int py, int x, int y, int w, int h, int bw,
+		    int d, int di, unsigned *go, unsigned *gi, unsigned *ca)
+{
+	*go = *gi = *ca = 0;
+	if (!g)
+		return;
+	if (d < 8 + 16)
+		glow_inside(di, g, gi, ca);
+	if (!g->out[0].f) {
+		if (d > 0 && d / 4 < g->n)
+			*go = g->lut[d / 4];	/* quarter pixels */
+		return;
+	}
+	/* how far past the box's edges across x and across y, quarter pixels */
+	int cx = px * 16 + 8 - (x * 16 + w * 8), cy = py * 16 + 8 - (y * 16 + h * 8);
+
+	cx = cx < 0 ? -cx : cx;
+	cy = cy < 0 ? -cy : cy;
+	if (d > 0) {
+		unsigned clear = 255;
+
+		for (int k = 0; k < 2; k++) {
+			const struct glow_layer *l = &g->out[k];
+
+			if (l->f) {	/* a x f(x) y f(y) / 255^2, rounded */
+				unsigned p = l->a * glow_f(l, (cx - w * 8) / 4) * glow_f(l, (cy - h * 8) / 4);
+
+				clear = div255r(clear * (255 - ((p * 258u + (1u << 23)) >> 24)));
+			}
+		}
+		*go = 255 - clear;
+	}
+	if (d < 8 + 16 && di <= 8 && g->inside.f) {	/* from the inside of the border inward */
+		const struct glow_layer *l = &g->inside;
+		unsigned ex = glow_f(l, ((w - 2 * bw) * 8 - cx) / 4), ey = glow_f(l, ((h - 2 * bw) * 8 - cy) / 4);
+
+		*gi = div255r(l->a * (255 - div255r((255 - ex) * (255 - ey))));
+	}
+}
 
 /*
  * A box like the design's: optional outer glow (box-shadow), background
@@ -322,16 +467,25 @@ static void box(int x, int y, int w, int h, int r,
 		uint32_t fill_c, unsigned fill_a,
 		uint32_t border_c, int bw, const struct glow *g)
 {
-	int ext = g ? g->n / 4 + 1 : 1;
+	int ext = g ? g->n / 4 + 1 : 1, ins = g && g->core_a ? g->in_n / 4 + 1 : 0;
 #ifdef WB_SQUARE
 	if (r > WB_SQUARE)
 		r = WB_SQUARE;
 #endif
 	/* Between the two corner arcs (m0..m1) a row is the same everywhere:
 	 * worked out once, at the middle (exact while r >= 2 bw, as for
-	 * every box the design has). */
-	int m0 = x + r + 1, m1 = x + w - r - 1, uni = r >= 2 * bw && m0 < m1;
+	 * every box the design has). The light inside the border changes
+	 * along a row as far as it reaches from the sides; a glow with layers
+	 * changes as far as the glow reaches. */
+	int m0 = x + bw + (ins > r ? ins : r) + 1, m1 = x + w - bw - (ins > r ? ins : r) - 1;
+	int uni = r >= 2 * bw && m0 < m1;
+	int ix = x + bw, iy = y + bw, iw = w - 2 * bw, ih = h - 2 * bw, ir = r > bw ? r - bw : 0;
 
+	if (g && g->out[0].f) {
+		m0 = x + ext + 1;
+		m1 = x + w - ext - 1;
+		uni = r >= 2 * bw && m0 < m1;
+	}
 	if (wb_rec) {
 		int k[] = { 5, x, y, w, h, r, (int)fill_c, (int)fill_a, (int)border_c, bw, WB_P(g) };
 
@@ -339,50 +493,50 @@ static void box(int x, int y, int w, int h, int r,
 		return;
 	}
 	for (int py = y - ext; py < y + h + ext; py++) {
-		unsigned ga = 0, fa = 0, ba = 0;
+		unsigned ga = 0, fa = 0, ba = 0, gi = 0, ca = 0;
 
 		if (py < fb_y0 || py >= fb_y1)
 			continue;
 		if (uni) {
 			int d = rr_dist(x + w / 2, py, x, y, w, h, r);
+			int di = rr_dist(x + w / 2, py, ix, iy, iw, ih, ir);
 			unsigned ao = cover(d);
 
-			if (d > 0 && g && d / 4 < g->n)
-				ga = g->lut[d / 4];
+			glow_at(g, x + w / 2, py, x, y, w, h, bw, d, di, &ga, &gi, &ca);
 			if (d < 8 + 16) {
 				fa = fill_a ? ao * fill_a / 255 : 0;
 				if (bw) {
-					unsigned ai = cover(rr_dist(x + w / 2, py, x + bw, y + bw, w - 2 * bw,
-								    h - 2 * bw, r > bw ? r - bw : 0));
+					unsigned ai = cover(di);
 					ba = ao > ai ? ao - ai : 0;
 				}
 			}
 		}
 		for (int px = x - ext; px < x + w + ext; px++) {
-			int d;
-			unsigned ao;
+			int d, di;
+			unsigned ao, go, gp, cp;
 
+			/* the fill, the glow (outside or inside), the core, the border */
 			if (uni && px == m0) {
-				put_span(m0, m1, py, WB_COLOR_CYAN, ga);
 				put_span(m0, m1, py, fill_c, fa);
+				put_span(m0, m1, py, WB_COLOR_CYAN, ga > gi ? ga : gi);
+				put_span(m0, m1, py, g ? g->core_c : 0, ca);
 				put_span(m0, m1, py, border_c, ba);
 				px = m1 - 1;
 				continue;
 			}
 			d = rr_dist(px, py, x, y, w, h, r);
-			if (d > 0 && g) {
-				int q = d / 4;	/* quarter pixels */
-				if (q < g->n)
-					put(px, py, WB_COLOR_CYAN, g->lut[q]);
-			}
-			if (d >= 8 + 16)
+			di = d < 8 + 16 ? rr_dist(px, py, ix, iy, iw, ih, ir) : 0;
+			glow_at(g, px, py, x, y, w, h, bw, d, di, &go, &gp, &cp);
+			if (d >= 8 + 16) {
+				put(px, py, WB_COLOR_CYAN, go);
 				continue;
+			}
 			ao = cover(d);
 			if (fill_a)
 				put(px, py, fill_c, ao * fill_a / 255);
+			put(px, py, WB_COLOR_CYAN, go > gp ? go : gp);
+			put(px, py, g ? g->core_c : 0, cp);
 			if (bw) {
-				int di = rr_dist(px, py, x + bw, y + bw, w - 2 * bw,
-						 h - 2 * bw, r > bw ? r - bw : 0);
 				unsigned ai = cover(di);
 				if (ao > ai)
 					put(px, py, border_c, ao - ai);
@@ -397,10 +551,79 @@ static void box_plain(int x, int y, int w, int h, int r, uint32_t bg)
 	box(x, y, w, h, r, bg, 255, WB_COLOR_LINE, 1, 0);
 }
 
+/*
+ * The sheen of the focus on a tile or a row over the scene, inside a
+ * border of bw px: the void with cyan over it,
+ * as the design's linear-gradient(170deg, cyan 28 %, cyan 10 % at 50 %,
+ * transparent): light at the top left, through the middle to nothing at
+ * the bottom right; on a wide row it falls mostly from left to right.
+ * Opaque, so what was there before does not show. Dithered (the cyan
+ * part only, so its end meets the void around it): the steps of RGB565
+ * across it would show as bands.
+ */
+#define SHEEN_S		11380	/* the gradient's direction, sin and -cos */
+#define SHEEN_C		64540	/* of 170 degrees, in 1/65536 */
+static void focus_sheen(int x, int y, int w, int h, int r, int bw)
+{
+	static const uint8_t bayer[4][4] = {
+		{ 0, 8, 2, 10 }, { 12, 4, 14, 6 }, { 3, 11, 1, 9 }, { 15, 7, 13, 5 },
+	};
+	static const unsigned vr = (WB_COLOR_VOID >> 16) & 255, vg = (WB_COLOR_VOID >> 8) & 255,
+		vb = WB_COLOR_VOID & 255;
+	static const unsigned dr = ((WB_COLOR_CYAN >> 16) & 255) - vr,
+		dg = ((WB_COLOR_CYAN >> 8) & 255) - vg, db = (WB_COLOR_CYAN & 255) - vb;
+	int ix = x + bw, iy = y + bw, iw = w - 2 * bw, ih = h - 2 * bw, ir = r > bw ? r - bw : 0;
+	int64_t len;		/* the gradient's length, 1/65536 px */
+	int32_t dt;		/* t per pixel along a row, 1/2^24 */
+
+	if (iw <= 0 || ih <= 0)
+		return;
+	if (wb_rec) {
+		int k[] = { 15, x, y, w, h, r, bw };
+
+		wb_rec_rows(iy, iy + ih, k, sizeof(k));
+		return;
+	}
+	len = (int64_t)iw * SHEEN_S + (int64_t)ih * SHEEN_C;
+	dt = (int32_t)(((int64_t)SHEEN_S << 24) / len);
+	for (int j = 0; j < ih; j++) {
+		int py = iy + j;
+		/* t at the first pixel's centre: 0 at the start, 1 at the end */
+		int32_t t = (int32_t)((((int64_t)(1 - iw) * SHEEN_S + (int64_t)(2 * j + 1 - ih) * SHEEN_C) * (1 << 23)) / len) +
+			    (1 << 23);
+		uint16_t *p;
+
+		if (py < fb_y0 || py >= fb_y1)
+			continue;
+		p = &fb[py * W + ix];
+		for (int i = 0; i < iw; i++, t += dt, p++) {
+			unsigned t16 = t < 0 ? 0 : t >= 1 << 24 ? 65536 : (unsigned)t >> 8;
+			/* the cyan's alpha, 1/65536 */
+			unsigned a = t16 < 32768 ? 18350 - (23593 * t16 >> 16) : 13107 * (65536 - t16) >> 16;
+			unsigned d = bayer[py & 3][(ix + i) & 3];
+			/* the void as everywhere, the cyan over it in 1/16 of a level */
+			unsigned r5 = ((vr >> 3) * 128 + (dr * a >> 12) + d * 8) >> 7;
+			unsigned g6 = ((vg >> 2) * 64 + (dg * a >> 12) + d * 4) >> 6;
+			unsigned b5 = ((vb >> 3) * 128 + (db * a >> 12) + d * 8) >> 7;
+
+			if ((j < ir || j >= ih - ir) && (i < ir || i >= iw - ir)) {
+				/* a rounded corner inside the border */
+				unsigned c = cover(rr_dist(ix + i, py, ix, iy, iw, ih, ir));
+
+				put(ix + i, py, (vr + (dr * a >> 16)) << 16 | (vg + (dg * a >> 16)) << 8 | (vb + (db * a >> 16)), c);
+				continue;
+			}
+			*p = (uint16_t)((r5 > 31 ? 31 : r5) << 11 | (g6 > 63 ? 63 : g6) << 5 | (b5 > 31 ? 31 : b5));
+		}
+	}
+}
+
+/* The focus in a list without the scene or in a pop-up: a flat cyan tint
+ * over what is under it, the border and the glow (on a tile or a row over
+ * the scene the sheen instead: wb_glass_card()). */
 static void box_focus(int x, int y, int w, int h, int r, const struct glow *g)
 {
-	box(x, y, w, h, r, WB_COLOR_CYAN, WB_FOCUS_FILL_OPA,
-	    WB_COLOR_CYAN, WB_FOCUS_BORDER_W, g);
+	box(x, y, w, h, r, WB_COLOR_CYAN, WB_FOCUS_FILL_OPA, WB_COLOR_CYAN, WB_FOCUS_BORDER_W, g);
 }
 
 /* A pop-up's panel and a card (a row, an option): plain boxes, or what the
@@ -415,6 +638,11 @@ static void wb_panel(int x, int y, int w, int h, int r)
 	box_plain(x, y, w, h, r, WB_COLOR_SURFACE2);
 }
 
+/* A card without the scene: the menu's row over the void, solid (the void at
+ * 85 % over the scene, #11111C) with its edge of white at 26 % */
+#define WB_CARD_FILL	0x11111C
+#define WB_CARD_EDGE	0x4F4F57
+
 static void wb_card(int x, int y, int w, int h, int r, int on, const struct glow *g)
 {
 #ifdef WB_CARD
@@ -424,7 +652,7 @@ static void wb_card(int x, int y, int w, int h, int r, int on, const struct glow
 	if (on)
 		box_focus(x, y, w, h, r, g);
 	else
-		box_plain(x, y, w, h, r, WB_COLOR_SURFACE1);
+		box(x, y, w, h, r, WB_CARD_FILL, 255, WB_CARD_EDGE, 1, 0);
 }
 
 /* ------------------------------------------------------------------ */
@@ -610,9 +838,17 @@ static int text(const struct wb_font *f, int x, int y, const char *s,
 		int j0 = fb_y0 - gy > 0 ? fb_y0 - gy : 0;	/* the rows in this band */
 		int j1 = fb_y1 - gy < g->h ? fb_y1 - gy : g->h;
 
-		for (int j = j0; j < j1; j++)
-			for (int i = 0; i < g->w; i++)
-				put(gx + i, gy + j, c, a[j * g->w + i]);
+		if (f->bits4) {		/* two pixels a byte, high nibble first */
+			int rb = (g->w + 1) / 2;
+
+			for (int j = j0; j < j1; j++)
+				for (int i = 0; i < g->w; i++)
+					put(gx + i, gy + j, c, (a[j * rb + i / 2] >> (i & 1 ? 0 : 4) & 15) * 17);
+		} else {
+			for (int j = j0; j < j1; j++)
+				for (int i = 0; i < g->w; i++)
+					put(gx + i, gy + j, c, a[j * g->w + i]);
+		}
 		x16 += g->adv16 + track16;
 	}
 	return (x16 + 8) / 16;
@@ -774,13 +1010,21 @@ static void hint_bar(const struct hint *hs, int n)
 	fill(0, y0, W, WB_HINT_BAR_H, WB_COLOR_SURFACE1);
 	fill(0, y0, W, 1, WB_COLOR_LINE);
 #endif
+	/* the ones on the right from the right edge, the last one rightmost */
+	for (int i = n - 1, rx = W - WB_CHROME_PAD; i >= 0; i--)
+		if (hs[i].right) {
+			rx -= hint_w(&hs[i]);
+			text(f, keycap(rx, cy, hs[i].keys) + 8, text_top(f, cy), hs[i].label, WB_COLOR_TEXT_MID, 0);
+			rx -= WB_SPACE_4;
+		}
 	for (int i = 0; i < n; i++) {
-		int hx = hs[i].right ? W - WB_CHROME_PAD - hint_w(&hs[i]) : x;
-		int ex = keycap(hx, cy, hs[i].keys);
+		int ex;
 
+		if (hs[i].right)
+			continue;
+		ex = keycap(x, cy, hs[i].keys);
 		ex = text(f, ex + 8, text_top(f, cy), hs[i].label, WB_COLOR_TEXT_MID, 0);
-		if (!hs[i].right)
-			x = ex + WB_SPACE_4;
+		x = ex + WB_SPACE_4;
 	}
 }
 
@@ -789,7 +1033,7 @@ static const char *const app_bar_words[3] = { "log", "settings", "help" };
 
 static int app_bar_syms_w(void)
 {
-	return 12 + 6 + text_w(&f_mono13, "settings", 0);
+	return 12 + 6 + text_w(&f_mono11, "settings", 0);
 }
 
 /*
@@ -834,7 +1078,7 @@ static void app_bar(const struct hint *hs, int n)
 		int yc = cy - 16 + i * 16;
 
 		icon(keycap_syms[3 + i], sx, yc - 6, key_colors[3 + i], 255);
-		text(&f_mono13, sx + 18, text_top(&f_mono13, yc), app_bar_words[i], WB_COLOR_TEXT_MID, 0);
+		text(&f_mono11, sx + 18, text_top(&f_mono11, yc), app_bar_words[i], WB_COLOR_TEXT_MID, 0);
 	}
 }
 
@@ -898,6 +1142,48 @@ static const char *wb_fit(const struct wb_font *f, const char *s, int max_w, cha
 }
 
 /*
+ * The next line of *sp word-wrapped to w px, into line (160 bytes); *sp
+ * moves past it and the spaces after it. Returns its length, 0 at the end.
+ */
+static int wrap_next(const struct wb_font *f, int w, const char **sp, char line[160])
+{
+	const char *s = *sp, *p;
+	int len = 0, brk = 0;
+
+	while (*s == ' ')
+		s++;
+	if (!*s) {
+		*sp = s;
+		return 0;
+	}
+	/* the longest run of whole words that fits */
+	for (p = s; *p && len < 159;) {
+		const char *q = p;
+
+		while (*q && *q != ' ')
+			q++;
+		if (q - s >= 160)
+			break;
+		memcpy(line, s, (size_t)(q - s));
+		line[q - s] = 0;
+		if (text_w(f, line, 0) > w && brk)
+			break;
+		brk = len = (int)(q - s);
+		p = q;
+		while (*p == ' ')
+			p++;
+	}
+	if (!len)	/* a single word wider than w: cut it */
+		len = (int)strlen(s) < 159 ? (int)strlen(s) : 159;
+	memcpy(line, s, (size_t)len);
+	line[len] = 0;
+	for (s += len; *s == ' '; s++)
+		;
+	*sp = s;
+	return len;
+}
+
+/*
  * s word-wrapped to w px, lines lh apart from y; at most max lines (the
  * last one cut with an ellipsis). Draws when draw is set. Returns the
  * number of lines.
@@ -908,35 +1194,7 @@ static int text_wrap(const struct wb_font *f, int x, int y, int w, int lh, const
 	char line[160], buf[164];
 	int n = 0;
 
-	while (*s && n < max) {
-		int len = 0, brk = 0;
-		const char *p = s;
-
-		while (*p == ' ')
-			p++;
-		s = p;
-		/* the longest run of whole words that fits */
-		while (*p && len < (int)sizeof(line) - 1) {
-			const char *q = p;
-
-			while (*q && *q != ' ')
-				q++;
-			if (q - s >= (int)sizeof(line))
-				break;
-			memcpy(line, s, (size_t)(q - s));
-			line[q - s] = 0;
-			if (text_w(f, line, 0) > w && brk)
-				break;
-			brk = len = (int)(q - s);
-			p = q;
-			while (*p == ' ')
-				p++;
-		}
-		if (!len)	/* a single word wider than w: cut it */
-			len = (int)strlen(s) < (int)sizeof(line) - 1 ? (int)strlen(s) : (int)sizeof(line) - 1;
-		memcpy(line, s, (size_t)len);
-		line[len] = 0;
-		s += len;
+	while (n < max && wrap_next(f, w, &s, line)) {
 		if (draw)
 			text(f, x, y + n * lh, n == max - 1 && *s ? wb_fit(f, line, w - 20, buf, sizeof(buf)) : line,
 			     c, 0);
@@ -995,31 +1253,88 @@ static void scrollbar(int x, int y, int h, int total, int shown, int first)
  * screen's name, one or two sentences about it, then every key that does
  * something here with one line each. Only an explanation: nothing in it
  * can be selected; Esc or the diamond key closes it.
+ *
+ * help_popup_notes() puts notes between the about and the keys: a heading
+ * in the style of "KEYS ON THIS SCREEN" and as much text as it needs, such
+ * as what the thing in focus means. What does not fit scrolls with up and
+ * down: *scroll is the first row shown (a line or a key), kept in range
+ * here. Without scroll the rows that do not fit are left out.
  */
 struct help_key { const char *keys, *what; };
+struct help_note { const char *head, *text; };
 
 #define HELP_ROW	36
+#define HELP_ROWS	128
 
 static void panel_hints(int x0, int w, int top, const struct hint *hs, int nh);	/* wbui.h */
 
-static void help_popup(const char *screen, const char *about, const struct help_key *k, int n)
+/* a row of the help's body: a line of text, a heading or a key */
+struct help_line { const char *s; short len, h; char kind; };
+
+static int help_line(struct help_line *r, int n, int kind, const char *s, int len, int h)
+{
+	if (n < HELP_ROWS)
+		r[n] = (struct help_line){ s, (short)len, (short)h, (char)kind };
+	return n < HELP_ROWS ? n + 1 : n;
+}
+
+static int help_text(struct help_line *r, int n, const char *s, int tw)
+{
+	char line[160];
+	int len;
+
+	while (s && n < HELP_ROWS) {
+		while (*s == ' ')
+			s++;
+		{
+			const char *at = s;
+
+			if (!(len = wrap_next(&f_ui20, tw, &s, line)))
+				break;
+			n = help_line(r, n, 0, at, len, 28);
+		}
+	}
+	return n;
+}
+
+static void help_popup_notes(const char *screen, const char *about, const struct help_note *nt,
+			     const struct help_key *k, int n, int *scroll)
 {
 	static const struct hint hints[] = { { "Esc", "close", 1 } };
-	int tw = POP_W - 64, lines = about ? text_wrap(&f_ui20, 0, 0, tw, 28, about, 0, 3, 0) : 0;
-	int kw = 0, h, y, x = POP_X + 32;
-	char buf[96];
+	static const struct hint more[] = { { "\xe2\x86\x91\xe2\x86\x93", "scroll", 0 }, { "Esc", "close", 1 } };
+	static struct help_line r[HELP_ROWS];
+	int tw = POP_W - 64, kw = 0, h, y, x = POP_X + 32, rows = 0, body = 0, room, first = 0, shown = 0, used = 0;
+	char buf[160];
 
 	for (int i = 0; i < n; i++)
 		if (keycap_w(k[i].keys) + 18 > kw)
 			kw = keycap_w(k[i].keys) + 18;
-	if (n > 12)
-		n = 12;
-	h = 32 + 18 + 6 + 36 + 16 + lines * 28 + 24 + 17 + 12 + n * HELP_ROW + 14 + 1 + 10 + 23 + 16;
-	/* under the status bar, which the system draws over the top rows */
-	while (n > 1 && h > H - WB_STATUS_BAR_H - 8) {
-		n--;
-		h -= HELP_ROW;
+	rows = help_text(r, rows, about, tw);
+	for (; nt && nt->head; nt++) {
+		rows = help_line(r, rows, 1, nt->head, (int)strlen(nt->head), 24 + 17 + 12);
+		rows = help_text(r, rows, nt->text, tw);
 	}
+	rows = help_line(r, rows, 1, "KEYS ON THIS SCREEN", 19, 24 + 17 + 12);
+	for (int i = 0; i < n; i++)
+		rows = help_line(r, rows, 2, (const char *)&k[i], i, HELP_ROW);
+	for (int i = 0; i < rows; i++)
+		body += r[i].h;
+	/* under the status bar, which the system draws over the top rows */
+	room = H - WB_STATUS_BAR_H - 8 - (32 + 18 + 6 + 36 + 16) - (14 + 1 + 10 + 23 + 16);
+	if (body > room) {
+		int last = rows, tail = 0;
+
+		while (last > 0 && tail + r[last - 1].h <= room)	/* the first row that still fills it */
+			tail += r[--last].h;
+		if (scroll) {
+			*scroll = *scroll < 0 ? 0 : *scroll > last ? last : *scroll;
+			first = *scroll;
+		}
+		body = room;
+	} else if (scroll) {
+		*scroll = 0;
+	}
+	h = 32 + 18 + 6 + 36 + 16 + body + 14 + 1 + 10 + 23 + 16;
 	y = (H - h) / 2 < WB_STATUS_BAR_H + 8 ? WB_STATUS_BAR_H + 8 : (H - h) / 2;
 	pop_frame(y, h);
 	y += 32;
@@ -1027,20 +1342,38 @@ static void help_popup(const char *screen, const char *about, const struct help_
 	eyebrow(x + kc_diamond.w + 10, y, "HELP");
 	text(&f_ui28b, x, y + 18 + 6 + 2, wb_fit(&f_ui28b, screen, tw, buf, sizeof(buf)), WB_COLOR_TEXT_HI, 0);
 	y += 18 + 6 + 36 + 16;
-	if (about)
-		text_wrap(&f_ui20, x, y, tw, 28, about, WB_COLOR_TEXT_MID, 3, 1);
-	y += lines * 28 + 24;
-	text(&f_mono13, x, y, "KEYS ON THIS SCREEN", WB_COLOR_TEXT_LOW, 21);
-	y += 17 + 12;
-	for (int i = 0; i < n; i++, y += HELP_ROW) {
-		int cy = y + HELP_ROW / 2;
+	for (int i = first; i < rows && used + r[i].h <= body; i++, shown++) {
+		int ry = y + used;
 
-		keycap(x, cy, k[i].keys);
-		text(&f_ui18, x + kw + 16, text_top(&f_ui18, cy),
-		     wb_fit(&f_ui18, k[i].what, tw - kw - 16, buf, sizeof(buf)), WB_COLOR_TEXT_HI, 0);
+		if (r[i].kind == 0 || r[i].kind == 1) {	/* no stdio in libwb (README.md) */
+			int n = r[i].len < (int)sizeof(buf) - 1 ? r[i].len : (int)sizeof(buf) - 1;
+
+			memcpy(buf, r[i].s, (size_t)n);
+			buf[n] = 0;
+		}
+		if (r[i].kind == 0) {
+			text(&f_ui20, x, ry, buf, WB_COLOR_TEXT_MID, 0);
+		} else if (r[i].kind == 1) {
+			text(&f_mono13, x, ry + 24, buf, WB_COLOR_TEXT_LOW, 21);
+		} else {
+			const struct help_key *kk = (const struct help_key *)r[i].s;
+			int cy = ry + HELP_ROW / 2;
+
+			keycap(x, cy, kk->keys);
+			text(&f_ui18, x + kw + 16, text_top(&f_ui18, cy),
+			     wb_fit(&f_ui18, kk->what, tw - kw - 16, buf, sizeof(buf)), WB_COLOR_TEXT_HI, 0);
+		}
+		used += r[i].h;
 	}
-	/* its key inside the panel, as every pop-up has */
-	panel_hints(x, tw, y + 14, hints, 1);
+	if (scroll && shown < rows)
+		scrollbar(x + tw + 14, y, body, rows, shown, first);
+	/* its keys inside the panel, as every pop-up has */
+	panel_hints(x, tw, y + body + 14, scroll && shown < rows ? more : hints, scroll && shown < rows ? 2 : 1);
+}
+
+static void help_popup(const char *screen, const char *about, const struct help_key *k, int n)
+{
+	help_popup_notes(screen, about, 0, k, n, 0);
 }
 
 /*

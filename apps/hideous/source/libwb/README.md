@@ -22,11 +22,14 @@ row 0, outside the band), and writes it to `/dev/fb0` itself.
 | `wb.h` | include this; sets the style (square corners, pop-ups) and includes the rest |
 | `wb_tokens.h` | colours, sizes, spacing |
 | `wb_assets.h` | fonts, icons and the glow fall-off (`gen/assets.py`) |
-| `wbdraw.h` | pixels (`put`, `fill`, `dim`), boxes (`box`), text (`text`, `text_w`, `text_top`, `wb_fit`, `text_wrap`), icons, key caps, `hint_bar`, `app_bar`, `eyebrow`, `help_popup`, `scrollbar`, `list_scroll`, `clip_rows`, `tick`, `empty_page`, `empty_screen` |
+| `wbdraw.h` | pixels (`put`, `fill`, `dim`), boxes (`box`), circles (`disc`), text (`text`, `text_w`, `text_top`, `wb_fit`, `text_wrap`, `wrap_next`), icons, key caps, `hint_bar`, `app_bar`, `eyebrow`, `help_popup`, `help_popup_notes`, `scrollbar`, `list_scroll`, `clip_rows`, `tick`, `empty_page`, `empty_screen` |
 | `wbscene.h` | the frontpanel's figures behind the screen (moon with craters, orbits, head), turned with the badge and coloured; `scene_draw`, `rot`, `rot_read` |
 | `wbglass.h` | `glass()` boxes and frosted pop-ups (`glass_backdrop`), `GLOW_FOCUS`, `box_shaped`, `dim_outside` |
 | `wbui.h` | `wb_scene`, `wb_scene_turned`, `wb_bands`, `wb_frame`, `wb_out_wait`, `wb_header`, `wb_row`, `wb_switch`, `step_button`, `edge_rect`, `icon_scaled`, `loupe`, `menu_popup`, `dialog`, `dlg_hints`, `panel_hints` |
+| `wbaccel.h` | drawing through the PPA (`/dev/ppa`, `wbppa.h`) for a program outside the sandbox that asks for it (`wb_accel_init()`): fills, the dim behind a pop-up, the focus's glow and the frosted glass; see [The PPA](#the-ppa) |
+| `wbppa.h` | `/dev/ppa`'s calls: `WB_PPA_SCALE` for an app's small picture, `WB_PPA_SRM` and `WB_PPA_BLEND` between a program's own pictures |
 | `wbstatus.h` | the status bar's clock, sound, Wi-Fi and LoRa (`status_right`), for sysui, which draws the bar over every app; apps do not include it |
+| `wbfontfile.h` | fonts in a file instead of in the program (`wb_fonts_load`), read into one block while they are needed and freed after; sysui's lock screen keeps its large fonts so (`wb_lock_fonts.wbf`) |
 | `wbdoc.h` | text people type, in UTF-8 with Latin-1: the document fonts (`wd_ui24`, `wd_mono20` and so on), `wd_text`, `wd_text_w`, `wd_top`, `wd_fit`, `wd_glyph_draw` |
 | `keyrep.h` | which keys repeat when held: the arrows, Page Up/Down, Backspace, Delete, Space and the typing keys |
 | `lora_state.h` | whether the LoRa radio is on |
@@ -48,8 +51,10 @@ row 0, outside the band), and writes it to `/dev/fb0` itself.
    "SD CARD › /home"), the title 36 px; rows start at `WB_ROWS_TOP` (160).
 3. Content on cards: `wb_card(x, y, w, h, r, focused, &GLOW_FOCUS)` is
    one flat colour, the void with the design's faint sheen averaged in,
-   and a light edge; the focus is a flat cyan tint with a 2 px border and
-   glow. (The design has the void at 85 % over the scene with a sheen
+   and a light edge; the focus has a 2 px border and the glow, and over
+   the scene the design's cyan sheen (`focus_sheen()`), elsewhere a flat
+   cyan tint (`box_focus()`, also for a focused field or choice in a
+   pop-up). (The design has the void at 85 % over the scene with a sheen
    from 7 % to 2 %: on the panel that is 2-4 levels of RGB565, which
    shows as stripes, or dithered as grain behind the text.) `wb_row()` is
    the design's list row (icon, label, optional second line, a value in mono, a chevron or
@@ -64,9 +69,12 @@ row 0, outside the band), and writes it to `/dev/fb0` itself.
 5. Pop-ups are frosted (the void at 60 % over what is under them, blurred
    18 px), 96 px from the sides, with their keys inside at the bottom:
    `menu_popup()` for a context menu (`cur` -2) or a choice (`cur` the
-   present one, -1 when it is filtered out), `dialog()` + `dlg_hints()`
+   present one, -1 when it is filtered out; `menu_popup_note` puts a few
+   quiet lines under the options), `dialog()` + `dlg_hints()`
    for a question; `help_popup()` for the diamond key's help (its Esc
-   inside too). Blurring needs the whole picture in `fb`: a program
+   inside too), and `help_popup_notes()` for one with notes under the
+   about that scrolls with up and down when it is taller than the
+   screen. Blurring needs the whole picture in `fb`: a program
    drawing in bands gets unblurred glass there, with the void at 95 %
    instead of 60 % so what is under it does not read through. A program
    whose `fb` holds the whole panel while it redraws one band (the menu)
@@ -130,16 +138,58 @@ a field's hint `WB_COLOR_PLACEHOLDER`, focus `WB_COLOR_CYAN`, active/on
 - Glass costs a blend per pixel over what is drawn; a frosted pop-up adds
   the blur of the box under it (~40 ms for a large one) and, the first
   time, a 97 KB buffer for it (a program that never frosts never takes
-  it).
+  it). A card that is not frosted is one colour a row, filled two pixels
+  to a store.
 - Fonts and icons are pre-rendered alpha masks (`wb_assets.h`, ~1 MB of
-  source; a program links only those it uses).
+  source; a program links only those it uses). A program on the badge is
+  in RAM as a whole from its start (FLAT, no paging), so a font it links
+  takes its room the whole time: a large font a program needs now and then
+  belongs in a file (`wbfontfile.h`), with 4 bits of alpha (`bits4`), which
+  does not show at large sizes and takes half the room.
+
+## The PPA
+
+A program outside the sandbox (the menu) calls `wb_accel_init()` once its
+`fb` holds whole rows of `W` pixels; from then on libwb has the panel's PPA
+(kernel patch 0082) do what it does faster than the CPU, and draws with the
+CPU whenever the engine is not there or says `EAGAIN` (the screen turning
+on or off). `WB_ACCEL=0` in the environment keeps it off, to compare.
+
+- `fill()` of 4096 pixels or more: the engine fills, the same pixels.
+- `dim()` and `dim_outside()`: the void at an alpha over the rows, about
+  9 ms for the whole panel instead of 36. Within one RGB565 step of the CPU.
+- The focus's glow and border (`box_shaped()` with `GLOW_FOCUS`): kept as
+  one 8-bit mask of the box with its glow and laid on in cyan in one call;
+  the light core of 1 px inside the border, in its own colour, and the
+  sheen under it by the CPU.
+- Frosted glass (`glass_backdrop_dim()`, `glass()`): the engine averages
+  the picture under the pop-up and 48 px around it into cells of 8 x 8
+  (`gp`), the CPU dims, saturates and blurs the cells (three box blurs of 5
+  cells, about 20 px), and each cell row is tinted as the glass of the row
+  through its middle. The engine draws the cells up 8 times, a few rows at
+  a time with a cell more around them so the bands meet without a seam, and
+  lays a 4 x 4 pattern of alpha 0..7 in white over them on the way into
+  RGB565: a dither, as the CPU's glass has, or the steps of RGB565 would
+  show as bands. The CPU draws the edge, the highlight and the corners,
+  which blend with what is under the box. When the engine fails midway the
+  CPU's blur (`gb`) is made from the cells and the CPU draws the glass.
+- Pop-ups cast a soft shadow (`glass_shadow()`), drawn with what is around
+  them, never over itself; this one is the CPU's, with or without the engine.
+
+Blended pixels can differ from the CPU's by one RGB565 step, and the
+engine's blur from the CPU's a little more: the cells are 8 px instead of
+4 and averaged whole. The host tests and the preview draw with the CPU.
 
 ## Changing it
 
 - Fonts, icons, glows, emoji: all of them are listed in `gen/assets.py`,
   also those only one app uses: a program links only what it uses. After a
   change, `gen/gen.py` (needs python3-pil, python3-cairosvg) writes
-  `wb_assets.h`, `wb_doc_fonts.h` and `emoji_font.h`;
+  `wb_assets.h`, `wb_doc_fonts.h`, `emoji_font.h` and the lock screen's
+  font file `wb_lock_fonts.wbf` (`LOCK_FONTS`; overlay-src's Makefile puts
+  it in the rootfs as `/usr/share/badge/lock-fonts.wbf`). An icon a program
+  draws at a second size goes in `SIZED` (`wb_icon_sized()`) rather than
+  through `icon_scaled()`, which comes out soft;
   `make -C libwb/test assets` checks that they are up to date.
 - The figures: `gen/scene.py` from the frontpanel's KiCad file; the craters:
   `gen/craters.py` turns the mask `gen/moon-craters.png` into
