@@ -1,4 +1,4 @@
 # The prebuilt files/ archive (docs/repository.md §1.1), written by tools/import-sdapp.py
 path = "files.tar.gz"
-sha256 = "13d335389151b8eadc78c697c6c112e867944947cfa3b541c32264a2d323f5f5"
-built_from = "WhyOS sdapps/build.sh at ca53300, 2026-11-10"
+sha256 = "4348e6588edffc160c2c59219370acc0dc8089adad326ea7fff55c8388c2f377"
+built_from = "WhyOS sdk/python/examples/flashlight.py at 5de569d, 2026-12-08"
