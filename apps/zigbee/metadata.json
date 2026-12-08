@@ -1,0 +1,112 @@
+{
+  "name": "Zigbee",
+  "description": "Zigbee lamps plugs and sensors on the badges own network and their traffic",
+  "repository_url": "https://github.com/johndekroon/WhyOS-Apps",
+  "categories": [
+    "hardware"
+  ],
+  "version": "1.0.0",
+  "icon": {
+    "16x16": "icon16.png",
+    "32x32": "icon32.png",
+    "64x64": "icon64.png"
+  },
+  "author": "WhyOS-Apps contributors",
+  "license_type": "MIT AND OFL-1.1 AND LGPL-2.1-or-later",
+  "license_file": "zigbee.txt",
+  "application": [
+    {
+      "targets": [
+        "why2025-whyos"
+      ],
+      "type": "whyos",
+      "revision": 1,
+      "executable": "zigbee",
+      "internal_only": true,
+      "assets": []
+    }
+  ],
+  "whyos": {
+    "id": "zigbee",
+    "summary": "Zigbee lamps, plugs and sensors on the badge's own network, and their traffic",
+    "description": "The badge forms its own Zigbee network, as coordinator and trust centre,\non the 802.15.4 radio of its radio chip (the ESP32-C6), beside Wi-Fi and\nBluetooth: lamps, plugs, sensors and remotes join it without a hub. The\npackage has a service that runs the network and an app that shows it.\n\nTurn the service on in Settings > Connection > Zigbee; it starts again\nafter a restart. Its page shows the network (channel, PAN ID, how many\ndevices) and has two actions: Let devices join (3 min) and Stop letting\ndevices join. The first start picks the quietest of channels 11, 15, 20\nand 25 and a random network key. The network and its devices are kept in\nthe badge's flash, so a restart or an update keeps them; removing the\npackage removes them too.\n\nTo add a device: let devices join, then put the device in pairing mode\n(its manual says how; often holding a button, or switching a lamp on and\noff five or six times). The badge asks it what it is and sets up its\nreports, so its state reaches the badge by itself.\n\nThe app (Apps > Zigbee) lists the devices with what they say now: on and\nbrightness, temperature, open or closed, a low battery, offline. Enter\nopens a device: switch it, dim it, change its colour temperature, let it\nidentify itself, read its sensors. The square edits a device's name and\nroom or removes it; the triangle adds devices. The cross shows the\ntraffic: every frame on the network, decrypted where the badge has the\nkey, with its layers and bytes. It can follow one device, and the square\ncaptures the traffic to a pcap file that Wireshark reads (on the SD\ncard, zigbee-<time>.pcap in its top folder). Discover finds other Zigbee\nnetworks on channels 11 to 26 and listens to one, its frames shown as\nencrypted. With the service off the app says so.\n\nIn a shell (serial console or SSH), zbctl talks to the network: \"zbctl\nnetwork\", \"zbctl permit_join seconds=120\", \"zbctl on device=Lamp\",\n\"zbctl -e report,device\" for events, one a line.\n\nLimits: one network, with the badge as its coordinator. Wi-Fi, Bluetooth\nand Zigbee share one radio, so a busy Wi-Fi link or a Bluetooth\nbroadcast costs Zigbee a frame now and then. Zigbee is off while an app\nuses the radio chip as a receiver (SDRunk). The service runs as root,\noutside the app sandbox.\n\nIt needs a WhyOS image of December 2026 or later: one whose radio chip\nfirmware has the 802.15.4 radio and whose kernel has its driver.",
+    "source": "https://github.com/johndekroon/WhyOS-Apps/tree/main/apps/zigbee/source",
+    "changelog": "First version in the store.",
+    "permissions": [
+      "daemon",
+      "zigbee"
+    ],
+    "type": "app",
+    "category": "hardware",
+    "tags": [
+      "zigbee",
+      "smart-home",
+      "lamps",
+      "sensors",
+      "802-15-4",
+      "wireshark"
+    ],
+    "service": {
+      "exec": "zigbeed",
+      "section": "connection",
+      "show": [
+        {
+          "label": "Network",
+          "file": "status"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Let devices join (3 min)",
+          "run": "zbctl permit_join seconds=180"
+        },
+        {
+          "label": "Stop letting devices join",
+          "run": "zbctl permit_join seconds=0"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "name": "zbctl",
+        "exec": "zbctl"
+      }
+    ],
+    "requires": {
+      "os_api": 1,
+      "memory_kb": 1400,
+      "features": [
+        "display",
+        "keyboard"
+      ]
+    },
+    "bundled": [
+      {
+        "name": "uClibc-ng",
+        "version": "1.0.57",
+        "license": "LGPL-2.1-or-later",
+        "source": "https://downloads.uclibc-ng.org/releases/1.0.57/",
+        "license_file": "uClibc-ng.txt"
+      },
+      {
+        "name": "JetBrains Mono (font)",
+        "version": "2.211",
+        "license": "OFL-1.1",
+        "source": "https://github.com/JetBrains/JetBrainsMono",
+        "license_file": "jetbrains-mono.txt"
+      },
+      {
+        "name": "Space Grotesk (font)",
+        "version": "2.000",
+        "license": "OFL-1.1",
+        "source": "https://github.com/floriankarsten/space-grotesk",
+        "license_file": "space-grotesk.txt"
+      }
+    ],
+    "format": 2,
+    "launch": {
+      "info": "Zigbee devices and their traffic",
+      "icon": "chip"
+    }
+  }
+}

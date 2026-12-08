@@ -1,0 +1,124 @@
+Shairport Sync 4.3.7 on the badge (sdapps/build.sh airplay):
+- a tinyalsa audio back end (--with-tinyalsa, audio_tinyalsa.c beside this patch);
+- BUFFER_FRAMES 512 instead of 1024: 1.4 MB less, still 4 s of audio;
+- no fork() without an MMU: the run_this_... commands are not run;
+- the ALAC decoder refuses a frame with more samples than its buffers hold, or
+  fewer than one: a sender could otherwise make it write past them (without an
+  MMU, into other programs).
+
+diff -urN -x audio_tinyalsa.c a/Makefile.am b/Makefile.am
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -97,6 +97,10 @@
+ shairport_sync_SOURCES += audio_pipe.c
+ endif
+ 
++if USE_TINYALSA
++shairport_sync_SOURCES += audio_tinyalsa.c
++endif
++
+ if USE_DUMMY
+ shairport_sync_SOURCES += audio_dummy.c
+ endif
+diff -urN -x audio_tinyalsa.c a/alac.c b/alac.c
+--- a/alac.c
++++ b/alac.c
+@@ -687,6 +687,14 @@
+       /* now read the number of samples,
+        * as a 32bit integer */
+       outputsamples = readbits(alac, 32);
++      // The decoder's own buffers hold setinfo_max_samples_per_frame: more, or a
++      // negative count, from a sender would write past them.
++      if (outputsamples <= 0 || outputsamples > alac->setinfo_max_samples_per_frame) {
++        fprintf(stderr, "alac: %d samples in a frame, at most %d.\n", (int)outputsamples,
++                (int)alac->setinfo_max_samples_per_frame);
++        *outputsize = 0;
++        return;
++      }
+       *outputsize = outputsamples * alac->bytespersample;
+       if (*outputsize > outbuffer_allocation_size) {
+         fprintf(stderr, "FIXME: Not enough space if the output buffer for audio frame - E2.\n");
+@@ -842,6 +850,14 @@
+       /* now read the number of samples,
+        * as a 32bit integer */
+       outputsamples = readbits(alac, 32);
++      // The decoder's own buffers hold setinfo_max_samples_per_frame: more, or a
++      // negative count, from a sender would write past them.
++      if (outputsamples <= 0 || outputsamples > alac->setinfo_max_samples_per_frame) {
++        fprintf(stderr, "alac: %d samples in a frame, at most %d.\n", (int)outputsamples,
++                (int)alac->setinfo_max_samples_per_frame);
++        *outputsize = 0;
++        return;
++      }
+       *outputsize = outputsamples * alac->bytespersample;
+       if (*outputsize > outbuffer_allocation_size) {
+         fprintf(stderr, "FIXME: Not enough space if the output buffer for audio frame - E3.\n");
+diff -urN -x audio_tinyalsa.c a/audio.c b/audio.c
+--- a/audio.c
++++ b/audio.c
+@@ -55,6 +55,9 @@
+ #ifdef CONFIG_DUMMY
+ extern audio_output audio_dummy;
+ #endif
++#ifdef CONFIG_TINYALSA
++extern audio_output audio_tinyalsa;
++#endif
+ #ifdef CONFIG_PIPE
+ extern audio_output audio_pipe;
+ #endif
+@@ -63,6 +66,9 @@
+ #endif
+ 
+ static audio_output *outputs[] = {
++#ifdef CONFIG_TINYALSA
++    &audio_tinyalsa,
++#endif
+ #ifdef CONFIG_ALSA
+     &audio_alsa,
+ #endif
+diff -urN -x audio_tinyalsa.c a/common.c b/common.c
+--- a/common.c
++++ b/common.c
+@@ -28,6 +28,11 @@
+ 
+ #include "common.h"
+ 
++#if defined(__UCLIBC__) && !defined(__ARCH_USE_MMU__)
++// No fork() without an MMU: the run_this_... commands are not run.
++#define fork() (errno = ENOSYS, -1)
++#endif
++
+ #ifdef CONFIG_USE_GIT_VERSION_STRING
+ #include "gitversion.h"
+ #endif
+diff -urN -x audio_tinyalsa.c a/configure.ac b/configure.ac
+--- a/configure.ac
++++ b/configure.ac
+@@ -91,6 +91,13 @@
+ fi
+ AM_CONDITIONAL([USE_PIPE], [test "x$with_pipe" = "xyes" ])
+ 
++AC_ARG_WITH([tinyalsa],[AS_HELP_STRING([--with-tinyalsa],[include the tinyalsa audio back end])])
++if test "x$with_tinyalsa" = "xyes" ; then
++  AC_DEFINE([CONFIG_TINYALSA], 1, [Include an audio backend for tinyalsa.])
++  LIBS="-ltinyalsa ${LIBS}"
++fi
++AM_CONDITIONAL([USE_TINYALSA], [test "x$with_tinyalsa" = "xyes" ])
++
+ # Check to see if we should include the System V initscript
+ 
+ AC_ARG_WITH([systemv],[AS_HELP_STRING([--with-systemv],[install a System V startup script during a make install])])
+diff -urN -x audio_tinyalsa.c a/player.h b/player.h
+--- a/player.h
++++ b/player.h
+@@ -86,7 +86,9 @@
+ // Thus, 2048 buffers will occupy about 3 megabytes -- no big deal in a normal machine but maybe a
+ // problem in an embedded device.
+ 
+-#define BUFFER_FRAMES 1024
++// 512 packets of 352 frames is 4 s: AirPlay 1 plays 2 s behind the sender. Each packet
++// takes 2816 bytes, so this is 1.4 MB less than 1024 on a badge with 14 MB for all apps.
++#define BUFFER_FRAMES 512
+ 
+ typedef enum {
+   ast_unknown,

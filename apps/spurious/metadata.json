@@ -1,0 +1,105 @@
+{
+  "name": "SDRunk",
+  "description": "The 2.4 GHz band as a spectrum and a waterfall from the badges own radio",
+  "repository_url": "https://github.com/johndekroon/WhyOS-Apps",
+  "categories": [
+    "hardware"
+  ],
+  "version": "1.0.0",
+  "icon": {
+    "16x16": "icon16.png",
+    "32x32": "icon32.png",
+    "64x64": "icon64.png"
+  },
+  "author": "WhyOS-Apps contributors",
+  "license_type": "MIT AND OFL-1.1 AND LGPL-2.1-or-later",
+  "license_file": "spurious.txt",
+  "application": [
+    {
+      "targets": [
+        "why2025-whyos"
+      ],
+      "type": "whyos",
+      "revision": 1,
+      "executable": "spurious",
+      "external_only": true,
+      "assets": []
+    }
+  ],
+  "whyos": {
+    "id": "spurious",
+    "summary": "The 2.4 GHz band as a spectrum and a waterfall, from the badge's own radio",
+    "description": "SDRunk shows what is on the air around 2.4 GHz: Wi-Fi networks,\nBluetooth, Zigbee, a microwave oven. At the top the spectrum (now), below\nit the waterfall (the last half minute, newest on top); a marker reads\nthe frequency, the level and the channel. It receives with the badge's\nown radio chip, the ESP32-C6, which runs an SDR firmware instead of\nWi-Fi while the app listens. It only receives: no sound, no decoding, no\nsending. The chip hands over short bursts and their spectra, not a\ncontinuous stream, so a short packet shows now and then; the peak line\nkeeps it.\n\nWhile it listens, Wi-Fi, Bluetooth, LoRa and Zigbee are off: an SSH\nsession over Wi-Fi drops, and MeshCore and a Bluetooth broadcast stop.\nStarting asks first (a setting leaves the question out), and the radio\ntakes a few seconds to start. Closing the app, or pausing it with the\nlogo key, gives the radio back, and Wi-Fi returns after a few seconds\n(up to about 15 in tests); going back to the app asks again.\n\nKeys: Left and Right move the marker (held: faster). Up and Down zoom:\nthe whole band (2400 to 2484 MHz), 40 MHz or 20 MHz around the marker.\nEnter centres on the marker, the triangle holds the view or goes on, the\ncross records or stops. The square has the options: Tune to (1900 to\n2850 MHz), Go to a channel (Wi-Fi 1 to 13, Bluetooth 37 to 39, Zigbee 11\nto 26; type to filter), Recordings, Save screenshot, Save I/Q burst and\nClear the waterfall.\n\nA recording keeps the waterfall's rows and plays back on the same\nscreen without the radio, with pause and 5 s back or on (Fn with Left\nand Right); Files opens a recording (.spur) with the app too. A\nrecording can be renamed, deleted or exported as CSV. Save screenshot\nwrites the screen as PNG and the spectrum as CSV; Save I/Q burst writes\n16,380 samples at 40 MS/s as signed bytes with a SigMF description.\nEverything goes to the SD card, in badge/appdata/spurious; without a\ncard nothing is saved.\n\nLevels are dBFS: relative, not calibrated to a power. Settings: the\ngain (automatic or a fixed step), the resolution (256 to 2048 bins),\nsmoothing, the waterfall's length (10 s, 30 s or 2 min), channel\nmarkers, the peak line, suppressing the centre spike, and asking before\nthe radio goes off.\n\nIt needs a WhyOS image of December 2026 or later: one with the SDR\nfirmware on the radio chip and the service that lends the chip to the\napp.",
+    "source": "https://github.com/johndekroon/WhyOS-Apps/tree/main/apps/spurious/source",
+    "changelog": "First version in the store.",
+    "permissions": [
+      "sdr"
+    ],
+    "type": "app",
+    "category": "hardware",
+    "tags": [
+      "sdr",
+      "spectrum",
+      "waterfall",
+      "radio",
+      "wifi",
+      "bluetooth",
+      "zigbee"
+    ],
+    "requires": {
+      "os_api": 1,
+      "memory_kb": 2300,
+      "features": [
+        "display",
+        "keyboard"
+      ]
+    },
+    "storage": {
+      "data": {
+        "max_mb": 0,
+        "folders": [
+          "recordings",
+          "snapshots",
+          "iq"
+        ],
+        "user_folders": [
+          "recordings",
+          "snapshots",
+          "iq"
+        ]
+      }
+    },
+    "bundled": [
+      {
+        "name": "uClibc-ng",
+        "version": "1.0.57",
+        "license": "LGPL-2.1-or-later",
+        "source": "https://downloads.uclibc-ng.org/releases/1.0.57/",
+        "license_file": "uClibc-ng.txt"
+      },
+      {
+        "name": "JetBrains Mono (font)",
+        "version": "2.211",
+        "license": "OFL-1.1",
+        "source": "https://github.com/JetBrains/JetBrainsMono",
+        "license_file": "jetbrains-mono.txt"
+      },
+      {
+        "name": "Space Grotesk (font)",
+        "version": "2.000",
+        "license": "OFL-1.1",
+        "source": "https://github.com/floriankarsten/space-grotesk",
+        "license_file": "space-grotesk.txt"
+      }
+    ],
+    "format": 2,
+    "launch": {
+      "args": "%f",
+      "info": "2.4 GHz spectrum and waterfall",
+      "icon": "bottle",
+      "opens": [
+        "spur"
+      ]
+    }
+  }
+}

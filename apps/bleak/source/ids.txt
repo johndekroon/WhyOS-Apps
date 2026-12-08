@@ -1,0 +1,5421 @@
+C0000 Ericsson AB
+C0001 Nokia Mobile Phones
+C0002 Intel Corp.
+C0003 IBM Corp.
+C0004 Toshiba Corp.
+C0005 3Com
+C0006 Microsoft
+C0007 Lucent
+C0008 Motorola
+C0009 Infineon Technologies AG
+C000A Qualcomm Technologies International, Ltd. (QTIL)
+C000B Silicon Wave
+C000C Digianswer A/S
+C000D Texas Instruments Inc.
+C000E Parthus Technologies Inc.
+C000F Broadcom Corporation
+C0010 Mitel Semiconductor
+C0011 Widcomm, Inc.
+C0012 Zeevo, Inc.
+C0013 Atmel Corporation
+C0014 Mitsubishi Electric Corporation
+C0015 RTX A/S
+C0016 KC Technology Inc.
+C0017 Newlogic
+C0018 Transilica, Inc.
+C0019 Rohde & Schwarz GmbH & Co. KG
+C001A TTPCom Limited
+C001B Signia Technologies, Inc.
+C001C Conexant Systems Inc.
+C001D Qualcomm
+C001E Inventel
+C001F AVM Berlin
+C0020 BandSpeed, Inc.
+C0021 Mansella Ltd
+C0022 NEC Corporation
+C0023 WavePlus Technology Co., Ltd.
+C0024 Alcatel
+C0025 NXP B.V.
+C0026 C Technologies
+C0027 Open Interface
+C0028 R F Micro Devices
+C0029 Hitachi Ltd
+C002A Symbol Technologies, Inc.
+C002B Tenovis
+C002C Macronix International Co. Ltd.
+C002D GCT Semiconductor
+C002E Norwood Systems
+C002F MewTel Technology Inc.
+C0030 ST Microelectronics
+C0031 Synopsys, Inc.
+C0032 Red-M (Communications) Ltd
+C0033 Commil Ltd
+C0034 Computer Access Technology Corporation (CATC)
+C0036 Renesas Electronics Corporation
+C0037 Mobilian Corporation
+C0038 Syntronix Corporation
+C0039 Integrated System Solution Corp.
+C003A Panasonic Holdings Corporation
+C003B Gennum Corporation
+C003C BlackBerry Limited
+C003D IPextreme, Inc.
+C003E Systems and Chips, Inc
+C003F Bluetooth SIG, Inc
+C0040 Seiko Epson Corporation
+C0041 Integrated Silicon Solution Taiwan, Inc.
+C0042 CONWISE Technology Corporation Ltd
+C0043 PARROT AUTOMOTIVE SAS
+C0044 Socket Mobile
+C0045 Atheros Communications, Inc.
+C0046 MediaTek, Inc.
+C0047 Bluegiga
+C0048 Marvell Technology Group Ltd.
+C0049 3DSP Corporation
+C004A Accel Semiconductor Ltd.
+C004B AUMOVIO Systems, Inc.
+C004C Apple, Inc.
+C004D Staccato Communications, Inc.
+C004E Avago Technologies
+C004F APT Ltd.
+C0050 SiRF Technology, Inc.
+C0051 Tzero Technologies, Inc.
+C0052 J&M Corporation
+C0053 Free2move AB
+C0054 3DiJoy Corporation
+C0055 Plantronics, Inc.
+C0056 Sony Ericsson Mobile Communications
+C0057 Harman International Industries, Inc.
+C0058 Vizio, Inc.
+C0059 Nordic Semiconductor ASA
+C005A EM Microelectronic-Marin SA
+C005B Ralink Technology Corporation
+C005C Belkin International, Inc.
+C005D Realtek Semiconductor Corporation
+C005E Stonestreet One, LLC
+C005F Wicentric, Inc.
+C0060 RivieraWaves S.A.S
+C0061 RDA Microelectronics
+C0062 Gibson Guitars
+C0063 MiCommand Inc.
+C0064 Band XI International, LLC
+C0065 HP, Inc.
+C0067 GN Hearing
+C0068 General Motors
+C0069 A&D Engineering, Inc.
+C006A LTM Limited
+C006B Polar Electro OY
+C006C Beautiful Enterprise Co., Ltd.
+C006E Summit Data Communications, Inc.
+C006F Sound ID
+C0070 Monster, LLC
+C0071 connectBlue AB
+C0072 ShangHai Super Smart Electronics Co. Ltd.
+C0073 Group Sense Ltd.
+C0074 Zomm, LLC
+C0075 Samsung Electronics Co. Ltd.
+C0076 Creative Technology Ltd.
+C0077 Laird Connectivity LLC
+C0078 Nike, Inc.
+C0079 lesswire AG
+C007A MStar Semiconductor, Inc.
+C007B Hanlynn Technologies
+C007D Seers Technology Co., Ltd.
+C007F Autonet Mobile
+C0080 DeLorme Publishing Company, Inc.
+C0081 WuXi Vimicro
+C0082 DSEA A/S
+C0083 TimeKeeping Systems, Inc.
+C0084 Ludus Helsinki Ltd.
+C0085 BlueRadios, Inc.
+C0086 Equinux AG
+C0087 Garmin International, Inc.
+C0089 GN Hearing A/S
+C008A Jawbone
+C008B Topcon Positioning Systems, LLC
+C008C Gimbal Inc.
+C008D Zscan Software
+C008E Quintic Corp
+C008F Telit Wireless Solutions GmbH
+C0090 Funai Electric Co., Ltd.
+C0091 Advanced PANMOBIL systems GmbH & Co. KG
+C0092 ThinkOptics, Inc.
+C0093 Universal Electronics, Inc.
+C0094 Airoha Technology Corp.
+C0095 NEC Lighting, Ltd.
+C0096 ODM Technology, Inc.
+C0097 ConnecteDevice Ltd.
+C0098 zero1.tv GmbH
+C0099 i.Tech Dynamic Global Distribution Ltd.
+C009A Alpwise
+C009B Jiangsu Toppower Automotive Electronics Co., Ltd.
+C009C Colorfy, Inc.
+C009D Geoforce Inc.
+C009E Bose Corporation
+C009F Suunto Oy
+C00A0 Kensington Computer Products Group
+C00A1 SR-Medizinelektronik
+C00A2 Vertu Corporation Limited
+C00A3 Meta Watch Ltd.
+C00A4 LINAK A/S
+C00A5 OTL Dynamics LLC
+C00A6 Panda Ocean Inc.
+C00A7 Visteon Corporation
+C00A8 ARP Devices Limited
+C00A9 MARELLI EUROPE S.P.A.
+C00AA CAEN RFID srl
+C00AB Ingenieur-Systemgruppe Zahn GmbH
+C00AC Green Throttle Games
+C00AD Peter Systemtechnik GmbH
+C00AE Omegawave Oy
+C00AF Cinetix
+C00B0 Passif Semiconductor Corp
+C00B1 Saris Cycling Group, Inc
+C00B2 Bekey A/S
+C00B3 Clarinox Technologies Pty. Ltd.
+C00B4 BDE Technology Co., Ltd.
+C00B5 Swirl Networks
+C00B6 Meso international
+C00B7 TreLab Ltd
+C00B8 Qualcomm Innovation Center, Inc. (QuIC)
+C00B9 Johnson Controls, Inc.
+C00BA Starkey Hearing Technologies
+C00BB S-Power Electronics Limited
+C00BC Ace Sensor Inc
+C00BD Aplix Corporation
+C00BE AAMP of America
+C00BF Stalmart Technology Limited
+C00C0 AMICCOM Electronics Corporation
+C00C1 Shenzhen Excelsecu Data Technology Co.,Ltd
+C00C2 Geneq Inc.
+C00C3 adidas AG
+C00C4 LG Electronics
+C00C5 Onset Computer Corporation
+C00C6 Selfly BV
+C00C7 Quuppa Oy.
+C00C8 GeLo Inc
+C00C9 Evluma
+C00CA MC10
+C00CB Binauric SE
+C00CC Beats Electronics
+C00CD Microchip Technology Inc.
+C00CE Eve Systems GmbH
+C00CF ARCHOS SA
+C00D0 Dexcom, Inc.
+C00D1 Polar Electro Europe B.V.
+C00D2 Renesas Design Netherlands B.V.
+C00D3 Taixingbang Technology (HK) Co,. LTD.
+C00D5 Austco Communication Systems
+C00D6 Timex Group USA, Inc.
+C00D7 Qualcomm Technologies, Inc.
+C00D8 Qualcomm Connected Experiences, Inc.
+C00D9 Voyetra Turtle Beach
+C00DA txtr GmbH
+C00DB Snuza (Pty) Ltd
+C00DC Procter & Gamble
+C00DD Hosiden Corporation
+C00DE Muzik LLC
+C00DF Misfit Wearables Corp
+C00E0 Google
+C00E1 Danlers Ltd
+C00E2 Semilink Inc
+C00E3 inMusic Brands, Inc
+C00E4 L.S. Research, Inc.
+C00E5 Eden Software Consultants Ltd.
+C00E7 KS Technologies
+C00E8 ACTS Technologies
+C00E9 Vtrack Systems
+C00EA Nielsen-Kellerman
+C00EB Server Technology Inc.
+C00EC BioResearch Associates
+C00ED Jolly Logic, LLC
+C00EE Above Average Outcomes, Inc.
+C00EF Bitsplitters GmbH
+C00F0 PayPal, Inc.
+C00F1 Witron Technology Limited
+C00F2 Morse Project Inc.
+C00F3 Kent Displays Inc.
+C00F4 Nautilus Inc.
+C00F5 Smartifier Oy
+C00F7 VSN Technologies, Inc.
+C00F8 AceUni Corp., Ltd.
+C00FA Crystal Alarm AB
+C00FB KOUKAAM a.s.
+C00FC Delphi Corporation
+C00FD ValenceTech Limited
+C00FE Stanley Black and Decker
+C00FF Typo Products, LLC
+C0100 TomTom International BV
+C0101 Fugoo, Inc.
+C0102 Keiser Corporation
+C0103 Bang & Olufsen A/S
+C0104 PLUS Location Systems Pty Ltd
+C0105 Ubiquitous Computing Technology Corporation
+C0106 Innovative Yachtter Solutions
+C0107 Demant A/S
+C0108 Chicony Electronics Co., Ltd.
+C0109 Atus BV
+C010A Codegate Ltd
+C010B ERi, Inc
+C010C Transducers Direct, LLC
+C010D DENSO TEN Limited
+C010E Audi AG
+C010F HiSilicon Technologies CO., LIMITED
+C0110 Nippon Seiki Co., Ltd.
+C0111 Steelseries ApS
+C0112 Visybl Inc.
+C0113 Openbrain Technologies, Co., Ltd.
+C0115 e.solutions
+C0116 10AK Technologies
+C0117 Wimoto Technologies Inc
+C0118 Radius Networks, Inc.
+C011A Qualcomm Labs, Inc.
+C011B Hewlett Packard Enterprise
+C011C Baidu
+C011D Arendi AG
+C011E Skoda Auto a.s.
+C011F Volkswagen AG
+C0120 Porsche AG
+C0121 Sino Wealth Electronic Ltd.
+C0122 AirTurn, Inc.
+C0123 Kinsa, Inc
+C0124 HID Global
+C0125 SEAT es
+C0126 Promethean Ltd.
+C0127 Salutica Allied Solutions
+C0128 GPSI Group Pty Ltd
+C0129 Nimble Devices Oy
+C012A Changzhou Yongse Infotech  Co., Ltd.
+C012B SportIQ
+C012C TEMEC Instruments B.V.
+C012D Sony Corporation
+C012E ASSA ABLOY
+C012F Clarion Co. Inc.
+C0130 Warehouse Innovations
+C0131 Cypress Semiconductor
+C0132 MADS Inc
+C0133 Blue Maestro Limited
+C0134 Resolution Products, Ltd.
+C0135 Aireware LLC
+C0136 Silvair, Inc.
+C0137 Prestigio Plaza Ltd.
+C0138 NTEO Inc.
+C0139 Focus Systems Corporation
+C013A Tencent Holdings Ltd.
+C013B Allegion
+C013C Murata Manufacturing Co., Ltd.
+C013D WirelessWERX
+C013E Nod, Inc.
+C0140 Alpine Electronics (China) Co., Ltd
+C0141 FedEx Services
+C0142 Grape Systems Inc.
+C0143 Bkon Connect
+C0144 Lintech GmbH
+C0145 Novatel Wireless
+C0146 Ciright
+C0147 Mighty Cast, Inc.
+C0148 Ambimat Electronics
+C0149 Perytons Ltd.
+C014A Tivoli Audio, LLC
+C014B Master Lock
+C014C Mesh-Net Ltd
+C014D HUIZHOU DESAY SV AUTOMOTIVE CO., LTD.
+C014E Tangerine, Inc.
+C014F B&W Group Ltd.
+C0150 Pioneer Corporation
+C0151 OnBeep
+C0152 Vernier Software & Technology
+C0153 ROL Ergo
+C0154 Pebble Technology
+C0155 NETATMO
+C0156 Accumulate AB
+C0157 Anhui Huami Information Technology Co., Ltd.
+C0158 Inmite s.r.o.
+C0159 ChefSteps, Inc.
+C015A micas AG
+C015B Biomedical Research Ltd.
+C015C Pitius Tec S.L.
+C015D Estimote, Inc.
+C015E Unikey Technologies, Inc.
+C015F Timer Cap Co.
+C0160 AwoX
+C0161 yikes
+C0162 MADSGlobalNZ Ltd.
+C0163 PCH International
+C0164 Qingdao Yeelink Information Technology Co., Ltd.
+C0165 Milwaukee Electric Tools
+C0166 MISHIK Pte Ltd
+C0167 Ascensia Diabetes Care US Inc.
+C0168 Spicebox LLC
+C0169 emberlight
+C016A Copeland Cold Chain LP
+C016B Qblinks
+C016C MYSPHERA
+C016D LifeScan Inc
+C016E Volantic AB
+C016F Podo Labs, Inc
+C0170 Roche Diabetes Care AG
+C0171 Amazon.com Services LLC
+C0172 Connovate Technology Private Limited
+C0173 Kocomojo, LLC
+C0174 Everykey Inc.
+C0175 Dynamic Controls
+C0176 SentriLock
+C0177 I-SYST inc.
+C0178 CASIO COMPUTER CO., LTD.
+C0179 LAPIS Semiconductor Co.,Ltd
+C017A Telemonitor, Inc.
+C017B taskit GmbH
+C017C Mercedes-Benz Group AG
+C017D BatAndCat
+C017E BluDotz Ltd
+C017F XTel Wireless ApS
+C0180 Gigaset Technologies GmbH
+C0181 Gecko Health Innovations, Inc.
+C0183 Walt Disney
+C0184 Nectar
+C0187 Seraphim Sense Ltd
+C0188 Unico RBC
+C0189 Physical Enterprises Inc.
+C018A Able Trend Technology Limited
+C018B Konica Minolta, Inc.
+C018C Wilo SE
+C018D Extron Design Services
+C018E Google LLC
+C0190 Intelletto Technologies Inc.
+C0191 FDK CORPORATION
+C0192 Cloudleaf, Inc
+C0193 Maveric Automation LLC
+C0194 Acoustic Stream Corporation
+C0195 Zuli
+C0196 Paxton Access Ltd
+C0197 WiSilica Inc.
+C0198 VENGIT Korlatolt Felelossegu Tarsasag
+C0199 SALTO SYSTEMS S.L.
+C019A TRON Forum
+C019B CUBETECH s.r.o.
+C019C Cokiya Incorporated
+C019D CVS Health
+C019E Ceruus
+C019F Strainstall Ltd
+C01A0 Channel Enterprises (HK) Ltd.
+C01A1 FIAMM
+C01A2 GIGALANE.CO.,LTD
+C01A4 MSA Innovation, LLC
+C01A5 Icon Health and Fitness
+C01A6 Wille Engineering
+C01A7 ENERGOUS CORPORATION
+C01A8 Taobao
+C01A9 Canon Inc.
+C01AA Geophysical Technology Inc.
+C01AB Meta Platforms, Inc.
+C01AC Trividia Health, Inc.
+C01AD FlightSafety International
+C01AF Sunrise Micro Devices, Inc.
+C01B0 Star Micronics Co., Ltd.
+C01B1 Netizens Sp. z o.o.
+C01B2 Nymi Inc.
+C01B3 Nytec, Inc.
+C01B4 Trineo Sp. z o.o.
+C01B5 Nest Labs Inc.
+C01B6 LM Technologies Ltd
+C01B7 General Electric Company
+C01B8 i+D3 S.L.
+C01B9 HANA Micron
+C01BA SPIA Cycling Inc.
+C01BB Cochlear Bone Anchored Solutions AB
+C01BC SenionLab AB
+C01BD Syszone Co., Ltd
+C01BE Pulsate Mobile Ltd.
+C01BF Hongkong OnMicro Electronics Limited
+C01C1 BRADATECH Corp.
+C01C2 Transenergooil AG
+C01C4 DME Microelectronics
+C01C5 Bitcraze AB
+C01C6 HASWARE Inc.
+C01C7 Abiogenix Inc.
+C01C8 Poly-Control ApS
+C01C9 Avi-on
+C01CA Laerdal Medical AS
+C01CB Fetch My Pet
+C01CC Sam Labs Ltd.
+C01CD Chengdu Synwing Technology Ltd
+C01CE HOUWA SYSTEM DESIGN, k.k.
+C01CF BSH
+C01D0 Primus Inter Pares Ltd
+C01D1 August Home, Inc
+C01D2 Gill Electronics
+C01D3 Sky Wave Design
+C01D4 Newlab S.r.l.
+C01D5 ELAD srl
+C01D6 G-wearables inc.
+C01D8 Code Corporation
+C01D9 Savant Systems LLC
+C01DA Logitech International SA
+C01DB Innblue Consulting
+C01DD Koninklijke Philips N.V.
+C01DE Minelab Electronics Pty Limited
+C01DF Bison Group Ltd.
+C01E0 WS Audiology Denmark A/S
+C01E1 Jolla Ltd
+C01E3 Caterpillar Inc
+C01E4 Freedom Innovations
+C01E5 Dynamic Devices Ltd
+C01E6 Technology Solutions (UK) Ltd
+C01EA Advanced Application Design, Inc.
+C01EC Spreadtrum Communications Shanghai Ltd
+C01EE Valeo Service
+C01EF Fullpower Technologies, Inc.
+C01F0 KloudNation
+C01F1 Zebra Technologies Corporation
+C01F2 Itron, Inc.
+C01F3 The University of Tokyo
+C01F4 UTC Fire and Security
+C01F5 Cool Webthings Limited
+C01F6 DJO Global
+C01F7 Gelliner Limited
+C01F8 Anyka (Guangzhou) Microelectronics Technology Co, LTD
+C01F9 Medtronic Inc.
+C01FA Gozio Inc.
+C01FB Form Lifting, LLC
+C01FC Wahoo Fitness, LLC
+C01FD Kontakt Micro-Location Sp. z o.o.
+C01FE Radio Systems Corporation
+C01FF Freescale Semiconductor, Inc.
+C0200 Verifone Systems Pte Ltd. Taiwan Branch
+C0201 AR Timing
+C0202 Rigado LLC
+C0203 Kemppi Oy
+C0206 Otter Products, LLC
+C0207 STEMP Inc.
+C0208 LumiGeek LLC
+C0209 InvisionHeart Inc.
+C020A Macnica Inc.
+C020B Jaguar Land Rover Limited
+C020C CoroWare Technologies, Inc
+C020E Omron Healthcare Co., LTD
+C020F Comodule GMBH
+C0210 ikeGPS
+C0211 Telink Semiconductor Co. Ltd
+C0212 Interplan Co., Ltd
+C0213 Wyler AG
+C0214 IK Multimedia Production srl
+C0215 Lukoton Experience Oy
+C0216 MTI Ltd
+C0217 Tech4home, Lda
+C0219 DOTT Limited
+C021A Blue Speck Labs, LLC
+C021B Cisco Systems, Inc
+C021C Mobicomm Inc
+C021D Edamic
+C021E Goodnet, Ltd
+C021F Luster Leaf Products  Inc
+C0220 Manus Machina BV
+C0221 Mobiquity Networks Inc
+C0222 Praxis Dynamics
+C0223 Philip Morris Products S.A.
+C0224 Comarch SA
+C0225 Nestlé Nespresso S.A.
+C0226 Merlinia A/S
+C0227 LifeBEAM Technologies
+C0228 Twocanoes Labs, LLC
+C0229 Muoverti Limited
+C022A Stamer Musikanlagen GMBH
+C022B Tesla, Inc.
+C022C Pharynks Corporation
+C022D Lupine
+C022E Siemens AG
+C0230 Foster Electric Company, Ltd
+C0231 ETA SA
+C0232 x-Senso Solutions Kft
+C0234 FengFan (BeiJing) Technology Co, Ltd
+C0235 Qrio Inc
+C0236 Pitpatpet Ltd
+C0237 MSHeli s.r.l.
+C0238 Trakm8 Ltd
+C0239 JIN CO, Ltd
+C023A Alatech Tehnology
+C023B Beijing CarePulse Electronic Technology Co, Ltd
+C023D ViCentra B.V.
+C023E Raven Industries
+C023F WaveWare Technologies Inc.
+C0240 Argenox Technologies
+C0241 Bragi GmbH
+C0243 Masimo Corp
+C0244 Iotera Inc
+C0245 Endress+Hauser
+C0246 ACKme Networks, Inc.
+C0247 FiftyThree Inc.
+C0248 Parker Hannifin Corp
+C024A Uwatec AG
+C024B Orlan LLC
+C024C Blue Clover Devices
+C024D M-Way Solutions GmbH
+C024E Microtronics Engineering GmbH
+C024F Schneider Schreibgeräte GmbH
+C0250 Sapphire Circuits LLC
+C0251 Lumo Bodytech Inc.
+C0252 Restar Corporation
+C0253 Xicato Inc.
+C0254 Playbrush
+C0255 Dai Nippon Printing Co., Ltd.
+C0256 G24 Power Limited
+C0257 AdBabble Local Commerce Inc.
+C0258 Devialet SA
+C0259 ALTYOR
+C025A University of Applied Sciences Valais/Haute Ecole Valaisanne
+C025B Five Interactive, LLC dba Zendo
+C025C NetEase（Hangzhou）Network co.Ltd.
+C025D Lexmark International Inc.
+C025E Fluke Corporation
+C025F Yardarm Technologies
+C0261 SECVRE GmbH
+C0262 Glacial Ridge Technologies
+C0264 DDS, Inc.
+C0265 SMK Corporation
+C0266 Schawbel Technologies LLC
+C0267 XMI Systems SA
+C0268 Cerevo
+C0269 Torrox GmbH & Co KG
+C026A Gemalto
+C026B DEKA Research & Development Corp.
+C026C Domster Tadeusz Szydlowski
+C026D Technogym SPA
+C026E FLEURBAEY BVBA
+C026F Aptcode Solutions
+C0270 LSI ADL Technology
+C0271 Animas Corp
+C0272 Alps Alpine Co., Ltd.
+C0273 OCEASOFT
+C0274 Motsai Research
+C0275 Geotab
+C0276 E.G.O. Elektro-Geraetebau GmbH
+C0277 bewhere inc
+C0278 Johnson Outdoors Inc
+C0279 steute Schaltgerate GmbH & Co. KG
+C027A Ekomini inc.
+C027B DEFA AS
+C027C Aseptika Ltd
+C027D HUAWEI Technologies Co., Ltd.
+C027E HabitAware, LLC
+C027F ruwido austria gmbh
+C0280 ITEC corporation
+C0281 StoneL
+C0282 Sonova AG
+C0283 Maven Machines, Inc.
+C0284 Synapse Electronics
+C0285 WOWTech Canada Ltd.
+C0286 RF Code, Inc.
+C0287 Wally Ventures S.L.
+C0289 SK Telecom
+C028A Jetro AS
+C028B Code Gears LTD
+C028C NANOLINK APS
+C028E RF Digital Corp
+C028F Church & Dwight Co., Inc
+C0290 Multibit Oy
+C0291 CliniCloud Inc
+C0293 Blue Bite
+C0294 ELIAS GmbH
+C0295 Sivantos GmbH
+C0296 Petzl
+C0297 storm power ltd
+C0298 EISST Ltd
+C0299 Inexess Technology Simma KG
+C029A Currant, Inc.
+C029B C2 Development, Inc.
+C029C Blue Sky Scientific, LLC
+C029D ALOTTAZS LABS, LLC
+C029E Kupson spol. s r.o.
+C029F Areus Engineering GmbH
+C02A0 Impossible Camera GmbH
+C02A2 Sera4 Ltd.
+C02A3 Itude
+C02A4 Pacific Lock Company
+C02A5 Tendyron Corporation
+C02A6 Robert Bosch GmbH
+C02A7 Illuxtron international B.V.
+C02A8 miSport Ltd.
+C02A9 Chargelib
+C02AA Doppler Lab
+C02AB BBPOS Limited
+C02AD Rx Networks, Inc.
+C02AE WeatherFlow, Inc.
+C02AF Technicolor USA Inc.
+C02B0 Bestechnic(Shanghai),Ltd
+C02B1 Raden Inc
+C02B2 Oura Health Oy
+C02B3 CLABER S.P.A.
+C02B4 Hyginex, Inc.
+C02B5 HANSHIN ELECTRIC RAILWAY CO.,LTD.
+C02B6 Schneider Electric
+C02B7 Oort Technologies LLC
+C02B8 Chrono Therapeutics
+C02B9 Rinnai Corporation
+C02BA Swissprime Technologies AG
+C02BB YOKOWO CO., LTD.
+C02BC Genevac Ltd
+C02BD Chemtronics
+C02BE Seguro Technology Sp. z o.o.
+C02C0 Dash Robotics
+C02C1 LINE Corporation
+C02C2 Guillemot Corporation
+C02C3 Techtronic Power Tools Technology Limited
+C02C4 Wilson Sporting Goods
+C02C5 Lenovo (Singapore) Pte Ltd.
+C02C6 Ayatan Sensors
+C02C7 Electronics Tomorrow Limited
+C02C8 OneSpan
+C02C9 PayRange Inc.
+C02CA ABOV Semiconductor
+C02CB AINA-Wireless Inc.
+C02CD BMA ergonomics b.v.
+C02CE Teva Branded Pharmaceutical Products R&D, Inc.
+C02CF Anima
+C02D0 3M
+C02D1 Empatica Srl
+C02D2 Afero, Inc.
+C02D3 Powercast Corporation
+C02D4 Secuyou ApS
+C02D5 OMRON Corporation
+C02D6 Send Solutions
+C02D7 NIPPON SYSTEMWARE CO.,LTD.
+C02D8 Neosfar
+C02D9 Fliegl Agrartechnik GmbH
+C02DA Gilvader
+C02DB Digi International Inc (R)
+C02DC DeWalch Technologies, Inc.
+C02DD Flint Rehabilitation Devices, LLC
+C02DE Samsung SDS Co., Ltd.
+C02DF Blur Product Development
+C02E0 University of Michigan
+C02E1 Victron Energy BV
+C02E2 NTT docomo
+C02E3 Carmanah Technologies Corp.
+C02E4 Bytestorm Ltd.
+C02E5 Espressif Systems (Shanghai) Co., Ltd.
+C02E6 Unwire
+C02E7 Connected Yard, Inc.
+C02E8 American Music Environments
+C02E9 Sensogram Technologies, Inc.
+C02EA Fujitsu Limited
+C02EB Ardic Technology
+C02ED HTC Corporation
+C02EE Citizen Holdings Co., Ltd.
+C02EF SMART-INNOVATION.inc
+C02F0 Blackrat Software
+C02F1 The Idea Cave, LLC
+C02F2 GoPro, Inc.
+C02F3 AuthAir, Inc
+C02F4 Vensi, Inc.
+C02F5 Indagem Tech LLC
+C02F6 Intemo Technologies
+C02F8 Runteq Oy Ltd
+C02F9 IMAGINATION TECHNOLOGIES LTD
+C02FB Clarius Mobile Health Corp.
+C02FC Shanghai Frequen Microelectronics Co., Ltd.
+C02FE Lierda Science & Technology Group Co., Ltd.
+C02FF Silicon Laboratories
+C0300 World Moto Inc.
+C0301 Giatec Scientific Inc.
+C0302 Loop Devices, Inc
+C0303 IACA electronique
+C0304 Oura Health Ltd
+C0305 Swipp ApS
+C0306 Life Laboratory Inc.
+C0307 FUJI INDUSTRIAL CO.,LTD.
+C0308 Surefire, LLC
+C0309 Dolby Labs
+C030A Ellisys
+C030B Magnitude Lighting Converters
+C030C Hilti AG
+C030D Devdata S.r.l.
+C030F Shortcut Labs
+C0310 SGL Italia S.r.l.
+C0311 PEEQ DATA
+C0312 Ducere Technologies Pvt Ltd
+C0313 DiveNav, Inc.
+C0314 RIIG AI Sp. z o.o.
+C0315 Thermo Fisher Scientific
+C0316 AG Measurematics Pvt. Ltd.
+C0317 CHUO Electronics CO., LTD.
+C0318 Aspenta International
+C0319 Eugster Frismag AG
+C031A Wurth Elektronik eiSos GmbH & Co. KG
+C031B HQ Inc
+C031C Lab Sensor Solutions
+C031D Enterlab ApS
+C031E Eyefi, Inc.
+C031F MetaSystem S.p.A.
+C0320 SONO ELECTRONICS. CO., LTD
+C0323 Rotor Bike Components
+C0324 Astro, Inc.
+C0326 Healthwear Technologies (Changzhou)Ltd
+C0327 Essex Electronics
+C0328 Grundfos A/S
+C0329 Eargo, Inc.
+C032A Electronic Design Lab
+C032B ESYLUX
+C032C NIPPON SMT.CO.,Ltd
+C032D BM innovations GmbH
+C032E indoormap
+C032F OttoQ Inc
+C0330 North Pole Engineering
+C0331 3flares Technologies Inc.
+C0333 Mul-T-Lock
+C0334 Airthings ASA
+C0335 Enlighted Inc
+C0336 GISTIC
+C0337 AJP2 Holdings, LLC
+C0338 COBI GmbH
+C0339 Blue Sky Scientific, LLC
+C033A Appception, Inc.
+C033B Courtney Thorne Limited
+C033D TPV Technology Limited
+C033E Monitra SA
+C033F Automation Components, Inc.
+C0341 Etesian Technologies LLC
+C0342 GERTEC BRASIL LTDA.
+C0343 Drekker Development Pty. Ltd.
+C0344 Whirl Inc
+C0345 Locus Positioning
+C0346 Acuity Brands Lighting, Inc
+C0347 Prevent Biometrics
+C0349 VersaMe
+C034B Libratone A/S
+C034C HM Electronics, Inc.
+C034D TASER International, Inc.
+C034F Heartland Payment Systems
+C0350 Bitstrata Systems Inc.
+C0351 Pieps GmbH
+C0352 iRiding(Xiamen)Technology Co.,Ltd.
+C0353 Alpha Audiotronics, Inc.
+C0354 TOPPAN, Inc.
+C0355 Sigma Designs, Inc.
+C0356 Spectrum Brands, Inc.
+C0357 Polymap Wireless
+C0358 MagniWare Ltd.
+C0359 Novotec Medical GmbH
+C035A Phillips-Medisize A/S
+C035B Matrix Inc.
+C035C Eaton Corporation
+C035D KYS
+C035E Naya Health, Inc.
+C035F Acromag
+C0360 Insulet Corporation
+C0361 Wellinks Inc.
+C0362 ON Semiconductor
+C0363 FREELAP SA
+C0364 Favero Electronics Srl
+C0365 BioMech Sensor LLC
+C0366 BOLTT Sports technologies Private limited
+C0368 Metormote AB
+C0369 littleBits
+C036A SetPoint Medical
+C036B BRControls Products BV
+C036C Zipcar
+C036D AirBolt Pty Ltd
+C036E MOTIVE TECHNOLOGIES, INC.
+C036F Motiv, Inc.
+C0370 Wazombi Labs OÜ
+C0372 Nixie Labs, Inc.
+C0373 AppNearMe Ltd
+C0374 Holman Industries
+C0375 Expain AS
+C0376 Electronic Temperature Instruments Ltd
+C0377 Plejd AB
+C0378 Propeller Health
+C0379 Shenzhen iMCO Electronic Technology Co.,Ltd
+C037A Algoria
+C037B Apption Labs Inc.
+C037C Cronologics Corporation
+C037D MICRODIA Ltd.
+C037E lulabytes S.L.
+C037F Société des Produits Nestlé S.A.
+C0380 LLC "MEGA-F service"
+C0381 Sharp Corporation
+C0382 Precision Outcomes Ltd
+C0383 Kronos Incorporated
+C0385 Embedded Electronic Solutions Ltd. dba e2Solutions
+C0386 Aterica Inc.
+C0387 BluStor PMC, Inc.
+C0388 Kapsch TrafficCom AB
+C0389 ActiveBlu Corporation
+C038A Kohler Mira Limited
+C038B Noke
+C038C Appion Inc.
+C038D Resmed Ltd
+C038E Crownstone B.V.
+C038F Xiaomi Inc.
+C0390 INFOTECH s.r.o.
+C0391 Thingsquare AB
+C0392 T&D
+C0393 LAVAZZA S.p.A.
+C0395 SDATAWAY
+C0396 BLOKS GmbH
+C0397 LEGO System A/S
+C0398 Thetatronics Ltd
+C0399 Nikon Corporation
+C039A NeST
+C039B South Silicon Valley Microelectronics
+C039C ALE International
+C039D CareView Communications, Inc.
+C039E SchoolBoard Limited
+C039F Molex Corporation
+C03A0 IVT Wireless Limited
+C03A1 Alpine Labs LLC
+C03A2 Candura Instruments
+C03A3 SmartMovt Technology Co., Ltd
+C03A4 Token Zero Ltd
+C03A5 ACE CAD Enterprise Co., Ltd. (ACECAD)
+C03A6 Medela, Inc
+C03A7 AeroScout
+C03A8 Esrille Inc.
+C03AA Exon Sp. z o.o.
+C03AB Meizu Technology Co., Ltd.
+C03AD XiQ
+C03AE Allswell Inc.
+C03AF Comm-N-Sense Corp DBA Verigo
+C03B0 VIBRADORM GmbH
+C03B1 Otodata Wireless Network Inc.
+C03B2 Propagation Systems Limited
+C03B3 Midwest Instruments & Controls
+C03B4 Alpha Nodus, inc.
+C03B5 petPOMM, Inc
+C03B6 Mattel
+C03B7 Airbly Inc.
+C03B8 A-Safe Limited
+C03B9 FREDERIQUE CONSTANT SA
+C03BA Maxscend Microelectronics Company Limited
+C03BB Abbott
+C03BC ASB Bank Ltd
+C03BD amadas
+C03BE Applied Science, Inc.
+C03BF iLumi Solutions Inc.
+C03C0 Arch Systems Inc.
+C03C1 Ember Technologies, Inc.
+C03C2 Snapchat Inc
+C03C3 Casambi Technologies Oy
+C03C4 Pico Technology Inc.
+C03C5 Abbott Medical
+C03C6 Intricon
+C03C7 Structural Health Systems, Inc.
+C03C8 Avvel International
+C03C9 Gallagher Group
+C03CA In2things Automation Pvt. Ltd.
+C03CB SYSDEV Srl
+C03CC Vonkil Technologies Ltd
+C03CD Wynd Technologies, Inc.
+C03CE CONTRINEX S.A.
+C03CF MIRA, Inc.
+C03D0 Watteam Ltd
+C03D1 Density Inc.
+C03D2 IOT Pot India Private Limited
+C03D3 Sigma Connectivity AB
+C03D4 PEG PEREGO SPA
+C03D5 Wyzelink Systems Inc.
+C03D6 Yota Devices LTD
+C03D7 FINSECUR
+C03D8 Zen-Me Labs Ltd
+C03D9 3IWare Co., Ltd.
+C03DA EnOcean GmbH
+C03DB Instabeat, Inc
+C03DC Nima Labs
+C03DD Andreas Stihl AG & Co. KG
+C03DE Nathan Rhoades LLC
+C03DF Grob Technologies, LLC
+C03E0 Actions Technology Co.,Ltd
+C03E1 SPD Development Company Ltd
+C03E2 Sensoan Oy
+C03E3 Qualcomm Life Inc
+C03E4 Chip-ing AG
+C03E5 ffly4u
+C03E6 IoT Instruments Oy
+C03E7 TRUE Fitness Technology
+C03E9 SHENZHEN LEMONJOY TECHNOLOGY CO., LTD.
+C03EA Hello Inc.
+C03EB Ozo Edu, Inc.
+C03EC Jigowatts Inc.
+C03ED BASIC MICRO.COM,INC.
+C03EE CUBE TECHNOLOGIES
+C03F0 CLINK
+C03F1 Hestan Smart Cooking Inc.
+C03F2 WindowMaster A/S
+C03F4 PAL Technologies Ltd
+C03F5 WHERE, Inc.
+C03F6 Iton Technology Corp.
+C03F7 Owl Labs Inc.
+C03F8 Rockford Corp.
+C03F9 Becon Technologies Co.,Ltd.
+C03FA Vyassoft Technologies Inc
+C03FB Nox Medical
+C03FC Kimberly-Clark
+C03FD Trimble Inc.
+C03FE Littelfuse
+C03FF Withings
+C0400 i-developer IT Beratung UG
+C0401 Relations Inc.
+C0402 Sears Holdings Corporation
+C0403 Gantner Electronic GmbH
+C0404 Authomate Inc
+C0405 Vertex International, Inc.
+C0407 Swiss Audio SA
+C0408 ToGetHome Inc.
+C040A ZF OPENMATICS s.r.o.
+C040B Jana Care Inc.
+C040D NorthStar Battery Company, LLC
+C040E SKF (U.K.) Limited
+C040F CO-AX Technology, Inc.
+C0410 Fender Musical Instruments
+C0411 Luidia Inc
+C0412 SEFAM
+C0413 Wireless Cables Inc
+C0416 SODA GmbH
+C0417 Fatigue Science
+C0419 Novalogy LTD
+C041A Friday Labs Limited
+C041B OrthoAccel Technologies
+C041C WaterGuru, Inc.
+C041D Benning Elektrotechnik und Elektronik GmbH & Co. KG
+C041E Dell Computer Corporation
+C041F Kopin Corporation
+C0420 TecBakery GmbH
+C0421 Backbone Labs, Inc.
+C0422 DELSEY SA
+C0423 Chargifi Limited
+C0424 Trainesense Ltd.
+C0425 Unify Software and Solutions GmbH & Co. KG
+C0426 Husqvarna AB
+C0427 Focus fleet and fuel management inc
+C0428 SmallLoop, LLC
+C0429 Prolon Inc.
+C042A BD Medical
+C042B iMicroMed Incorporated
+C042C Ticto N.V.
+C042D Meshtech AS
+C042E MemCachier Inc.
+C042F Danfoss A/S
+C0430 SnapStyk Inc.
+C0431 Alticor Inc.
+C0432 Silk Labs, Inc.
+C0433 Pillsy Inc.
+C0434 Hatch Baby, Inc.
+C0435 Blocks Wearables Ltd.
+C0436 Drayson Technologies (Europe) Limited
+C0437 eBest IOT Inc.
+C0438 Helvar Ltd
+C0439 Radiance Technologies
+C043A Nuheara Limited
+C043B Appside co., ltd.
+C043D Coiler Corporation
+C043E Thermomedics, Inc.
+C043F Tentacle Sync GmbH
+C0440 Valencell, Inc.
+C0442 SECOM CO., LTD.
+C0443 Tucker International LLC
+C0444 Metanate Limited
+C0445 Kobian Canada Inc.
+C0446 NETGEAR, Inc.
+C0447 Fabtronics Australia Pty Ltd
+C0448 Grand Centrix GmbH
+C0449 1UP USA.com llc
+C044A SHIMANO INC.
+C044B Nain Inc.
+C044C LifeStyle Lock, LLC
+C044D VEGA Grieshaber KG
+C044E Xtrava Inc.
+C044F TTS Tooltechnic Systems AG & Co. KG
+C0450 Teenage Engineering AB
+C0451 Tunstall Nordic AB
+C0452 Svep Design Center AB
+C0453 Qorvo Utrecht B.V.
+C0454 Sphinx Electronics GmbH & Co KG
+C0456 Nemik Consulting Inc
+C0457 RF INNOVATION
+C0458 Mini Solution Co., Ltd.
+C045A 2048450 Ontario Inc
+C045C Delta T Corporation
+C045D Boston Scientific Corporation
+C045E Nuviz, Inc.
+C045F Real Time Automation, Inc.
+C0460 Kolibree
+C0461 vhf elektronik GmbH
+C0462 Bonsai Systems GmbH
+C0463 Fathom Systems Inc.
+C0464 Bellman & Symfon Group AB
+C0465 International Forte Group LLC
+C0467 Codenex Oy
+C0468 Kynesim Ltd
+C0469 Palago AB
+C046A INSIGMA INC.
+C046B PMD Solutions
+C046C Qingdao Realtime Technology Co., Ltd.
+C046D BEGA Gantenbrink-Leuchten KG
+C046E Pambor Ltd.
+C046F Develco Products A/S
+C0470 iDesign s.r.l.
+C0471 TiVo Corp
+C0472 Control-J Pty Ltd
+C0473 Steelcase, Inc.
+C0474 iApartment co., ltd.
+C0475 Icom inc.
+C0477 Blue Spark Technologies
+C0478 FarSite Communications Limited
+C0479 mywerk system GmbH
+C047A Sinosun Technology Co., Ltd.
+C047B MIYOSHI ELECTRONICS CORPORATION
+C047D Occly LLC
+C047E OurHub Dev IvS
+C047F Pro-Mark, Inc.
+C0481 Quintrax Limited
+C0482 POS Tuning Udo Vosshenrich GmbH & Co. KG
+C0484 Revol Technologies Inc
+C0485 SKIDATA AG
+C0486 DEV TECNOLOGIA INDUSTRIA, COMERCIO E MANUTENCAO DE EQUIPAMENTOS LTDA. - ME
+C0487 Centrica Connected Home
+C0488 Automotive Data Solutions Inc
+C0489 Igarashi Engineering
+C048A Taelek Oy
+C048C Vectronix AG
+C048D S-Labs Sp. z o.o.
+C048E Companion Medical, Inc.
+C048F BlueKitchen GmbH
+C0490 Matting AB
+C0491 SOREX - Wireless Solutions GmbH
+C0492 ADC Technology, Inc.
+C0493 Lynxemi Pte Ltd
+C0494 SENNHEISER electronic GmbH & Co. KG
+C0496 Polymorphic Labs LLC
+C0497 Cochlear Limited
+C0498 METER Group, Inc. USA
+C0499 Ruuvi Innovations Ltd.
+C049A Situne AS
+C049B nVisti, LLC
+C049C DyOcean
+C049D Uhlmann & Zacher GmbH
+C049E AND!XOR LLC
+C049F Popper Pay AB
+C04A2 ovrEngineered, LLC
+C04A3 GT-tronics HK Ltd
+C04A4 Herbert Waldmann GmbH & Co. KG
+C04A5 Guangzhou FiiO Electronics Technology Co.,Ltd
+C04A6 Vinetech Co., Ltd
+C04A7 Dallas Logic Corporation
+C04A8 BioTex, Inc.
+C04AA LINKIO SAS
+C04AB Harbortronics, Inc.
+C04AC Undagrid B.V.
+C04AD Shure Inc
+C04AE ERM Electronic Systems LTD
+C04AF BIOROWER Handelsagentur GmbH
+C04B1 Kartographers Technologies Pvt. Ltd.
+C04B2 The Shadow on the Moon
+C04B3 mobike (Hong Kong) Limited
+C04B4 Inuheat Group AB
+C04B5 Swiftronix AB
+C04B6 Diagnoptics Technologies
+C04B7 Analog Devices, Inc.
+C04B8 Soraa Inc.
+C04B9 CSR Building Products Limited
+C04BA Crestron Electronics, Inc.
+C04BB Neatebox Ltd
+C04BC Draegerwerk AG & Co. KGaA
+C04BD AlbynMedical
+C04BE Averos FZCO
+C04BF VIT Initiative, LLC
+C04C0 Statsports International
+C04C1 Sospitas, s.r.o.
+C04C2 Dmet Products Corp.
+C04C3 Mantracourt Electronics Limited
+C04C4 TeAM Hutchins AB
+C04C5 Seibert Williams Glass, LLC
+C04C6 Insta GmbH
+C04C7 Svantek Sp. z o.o.
+C04C8 Shanghai Flyco Electrical Appliance Co., Ltd.
+C04C9 Thornwave Labs Inc
+C04CA Steiner-Optik GmbH
+C04CB Novo Nordisk A/S
+C04CD Safetech Products LLC
+C04CE GOOOLED S.R.L.
+C04CF DOM Sicherheitstechnik GmbH & Co. KG
+C04D0 Olympus Corporation
+C04D1 KTS GmbH
+C04D2 Anloq Technologies Inc.
+C04D3 Queercon, Inc
+C04D4 TASKA PROSTHETICS LIMITED
+C04D5 Gooee Limited
+C04D6 LUGLOC LLC
+C04D7 Blincam, Inc.
+C04D8 FUJIFILM Corporation
+C04D9 RM Acquisition LLC
+C04DA Franceschi Marina snc
+C04DB Engineered Audio, LLC.
+C04DC IOTTIVE (OPC) PRIVATE LIMITED
+C04DD 4MOD Technology
+C04DE Lutron Electronics Co., Inc.
+C04DF Emerson Electric Co.
+C04E0 Guardtec, Inc.
+C04E1 REACTEC LIMITED
+C04E3 Under Armour
+C04E4 Woodenshark
+C04E5 Avack Oy
+C04E6 Smart Solution Technology, Inc.
+C04E8 STABILO International
+C04E9 Busch Jaeger Elektro GmbH
+C04EA Pacific Bioscience Laboratories, Inc
+C04EB Bird Home Automation GmbH
+C04EC Motorola Solutions
+C04EE Auxivia
+C04EF DaisyWorks, Inc
+C04F0 Kosi Limited
+C04F1 Theben AG
+C04F2 InDreamer Techsol Private Limited
+C04F3 Cerevast Medical
+C04F4 ZanCompute Inc.
+C04F5 Pirelli Tyre S.P.A.
+C04F6 McLear Limited
+C04F7 Shenzhen Goodix Technology Co., Ltd
+C04F8 Convergence Systems Limited
+C04F9 Interactio
+C04FA Androtec GmbH
+C04FB Benchmark Drives GmbH & Co. KG
+C04FC SwingLync L. L. C.
+C04FD Tapkey GmbH
+C04FE Woosim Systems Inc.
+C04FF Microsemi Corporation
+C0500 Wiliot LTD.
+C0501 Polaris IND
+C0502 Specifi-Kali LLC
+C0503 Locoroll, Inc
+C0504 PHYPLUS Inc
+C0505 InPlay, Inc.
+C0506 Hager
+C0508 Axes System sp. z o. o.
+C0509 Garage Smart, Inc.
+C050A Shake-on B.V.
+C050B Vibrissa Inc.
+C050C OSRAM GmbH
+C050D TRSystems GmbH
+C050E Yichip Microelectronics (Hangzhou) Co.,Ltd.
+C050F Foundation Engineering LLC
+C0510 UNI-ELECTRONICS, INC.
+C0511 Brookfield Equinox LLC
+C0512 Soprod SA
+C0513 9974091 Canada Inc.
+C0514 FIBRO GmbH
+C0515 RB Controls Co., Ltd.
+C0516 Footmarks
+C0517 Amtronic Sverige AB
+C0518 MAMORIO.inc
+C0519 Tyto Life LLC
+C051A Leica Camera AG
+C051C EDPS
+C051D OFF Line Co., Ltd.
+C051E Detect Blue Limited
+C051F Setec Pty Ltd
+C0520 Target Corporation
+C0521 IAI Corporation
+C0522 NS Tech, Inc.
+C0523 MTG Co., Ltd.
+C0524 Hangzhou iMagic Technology Co., Ltd
+C0525 HONGKONG NANO IC TECHNOLOGIES  CO., LIMITED
+C0526 Honeywell International Inc.
+C0527 Albrecht JUNG
+C0528 Lunera Lighting Inc.
+C0529 Lumen UAB
+C052A Keynes Controls Ltd
+C052B Novartis AG
+C052C Geosatis SA
+C052D EXFO, Inc.
+C052E LEDVANCE GmbH
+C052F Center ID Corp.
+C0530 Adolene, Inc.
+C0531 D&M Holdings Inc.
+C0532 CRESCO Wireless, Inc.
+C0533 Nura Operations Pty Ltd
+C0534 Frontiergadget, Inc.
+C0535 Smart Component Technologies Limited
+C0536 ZTR Control Systems LLC
+C0537 MetaLogics Corporation
+C0538 Medela AG
+C0539 OPPLE Lighting Co., Ltd
+C053A Savitech Corp.,
+C053B prodigy
+C053C Screenovate Technologies Ltd
+C053D TESA SA
+C053E CLIM8 LIMITED
+C053F Silergy Corp
+C0540 SilverPlus, Inc
+C0541 Sharknet srl
+C0542 Mist Systems, Inc.
+C0543 MIWA LOCK CO.,Ltd
+C0544 OrthoSensor, Inc.
+C0546 Apexar Technologies S.A.
+C0547 LOGICDATA Electronic & Software Entwicklungs GmbH
+C0548 Knick Elektronische Messgeraete GmbH & Co. KG
+C0549 Smart Technologies and Investment Limited
+C054A Linough Inc.
+C054B Advanced Electronic Designs, Inc.
+C054C Carefree Scott Fetzer Co Inc
+C054D Sensome
+C054E FORTRONIK storitve d.o.o.
+C054F Sinnoz
+C0551 Sylero
+C0552 Avempace SARL
+C0553 Nintendo Co., Ltd.
+C0554 National Instruments
+C0555 KROHNE Messtechnik GmbH
+C0556 Otodynamics Ltd
+C0557 Arwin Technology Limited
+C0558 benegear, inc.
+C0559 Newcon Optik
+C055A CANDY HOUSE, Inc.
+C055B FRANKLIN TECHNOLOGY INC
+C055C Lely
+C055D Valve Corporation
+C055E Hekatron Vertriebs GmbH
+C055F PROTECH S.A.S. DI GIRARDI ANDREA & C.
+C0560 Sarita CareTech APS
+C0561 Finder S.p.A.
+C0562 Thalmic Labs Inc.
+C0563 Steinel GmbH
+C0564 Beghelli Spa
+C0566 CORE TRANSPORT TECHNOLOGIES NZ LIMITED
+C0567 Xiamen Everesports Goods Co., Ltd
+C0568 Bodyport Inc.
+C056A Flipnavi Co.,Ltd.
+C056B Rion Co., Ltd.
+C056C Long Range Systems, LLC
+C056D Redmond Industrial Group LLC
+C056E VIZPIN INC.
+C056F BikeFinder AS
+C0570 Consumer Sleep Solutions LLC
+C0571 PSIKICK, INC.
+C0572 AntTail.com
+C0573 Lighting Science Group Corp.
+C0574 AFFORDABLE ELECTRONICS INC
+C0575 Integral Memroy Plc
+C0576 Globalstar, Inc.
+C0577 True Wearables, Inc.
+C0578 Wellington Drive Technologies Ltd
+C057A OMNI Remotes
+C057B Duracell U.S. Operations Inc.
+C057C Toor Technologies LLC
+C057D Instinct Performance
+C057E Beco, Inc
+C057F Scuf Gaming International, LLC
+C0581 LYS TECHNOLOGIES LTD
+C0582 Breakwall Analytics, LLC
+C0583 Code Blue Communications
+C0584 Gira Giersiepen GmbH & Co. KG
+C0585 Hearing Lab Technology
+C0586 LEGRAND
+C0587 Derichs GmbH
+C0588 ALT-TEKNIK LLC
+C0589 Star Technologies
+C058A START TODAY CO.,LTD.
+C058B Maxim Integrated Products
+C058C Fracarro Radioindustrie SRL
+C058D Jungheinrich Aktiengesellschaft
+C058E Meta Platforms Technologies, LLC
+C058F HENDON SEMICONDUCTORS PTY LTD
+C0590 Pur3 Ltd
+C0591 Viasat Group S.p.A.
+C0592 IZITHERM
+C0593 Spaulding Clinical Research
+C0594 Kohler Company
+C0595 Inor Process AB
+C0596 My Smart Blinds
+C0597 RadioPulse Inc
+C0598 rapitag GmbH
+C0599 Lazlo326, LLC.
+C059A Teledyne Lecroy, Inc.
+C059B Dataflow Systems Limited
+C059C Macrogiga Electronics
+C059D Tandem Diabetes Care
+C059E Polycom, Inc.
+C059F Fisher & Paykel Healthcare
+C05A0 Dream Devices Technologies Oy
+C05A1 Shanghai Xiaoyi Technology Co.,Ltd.
+C05A2 ADHERIUM(NZ) LIMITED
+C05A3 Axiomware Systems Incorporated
+C05A4 O. E. M. Controls, Inc.
+C05A5 Kiiroo BV
+C05A6 Telecon Mobile Limited
+C05A7 Sonos Inc
+C05A8 Tom Allebrandi Consulting
+C05A9 Monidor
+C05AA Tramex Limited
+C05AB Nofence AS
+C05AC GoerTek Dynaudio Co., Ltd.
+C05AD INIA
+C05AE CARMATE MFG.CO.,LTD
+C05AF OV LOOP, INC.
+C05B0 NewTec GmbH
+C05B1 Medallion Instrumentation Systems
+C05B2 CAREL INDUSTRIES S.P.A.
+C05B3 Parabit Systems, Inc.
+C05B4 White Horse Scientific ltd
+C05B5 verisilicon
+C05B6 Elecs Industry Co.,Ltd.
+C05B7 Beijing Pinecone Electronics Co.,Ltd.
+C05B8 Ambystoma Labs Inc.
+C05B9 Suzhou Pairlink Network Technology
+C05BA igloohome
+C05BB Oxford Metrics plc
+C05BC Leviton Mfg. Co., Inc.
+C05BD ULC Robotics Inc.
+C05BF Real-World-Systems Corporation
+C05C0 Nalu Medical, Inc.
+C05C1 P.I.Engineering
+C05C2 Grote Industries
+C05C3 Runtime, Inc.
+C05C4 Codecoup sp. z o.o. sp. k.
+C05C5 SELVE GmbH & Co. KG
+C05C7 Lippert Components, INC
+C05C8 SOMFY SAS
+C05C9 TBS Electronics B.V.
+C05CA MHL Custom Inc
+C05CB LucentWear LLC
+C05CC WATTS ELECTRONICS
+C05CD RJ Brands LLC
+C05CE V-ZUG Ltd
+C05CF Biowatch SA
+C05D0 Anova Applied Electronics
+C05D1 Lindab AB
+C05D2 frogblue TECHNOLOGY GmbH
+C05D3 Acurable Limited
+C05D4 LAMPLIGHT Co., Ltd.
+C05D5 TEGAM, Inc.
+C05D6 Zhuhai Jieli technology Co.,Ltd
+C05D7 modum.io AG
+C05D8 Farm Jenny LLC
+C05D9 Toyo Electronics Corporation
+C05DA Applied Neural Research Corp
+C05DB Avid Identification Systems, Inc.
+C05DC Petronics Inc.
+C05DD essentim GmbH
+C05DE QT Medical INC.
+C05DF VIRTUALCLINIC.DIRECT LIMITED
+C05E0 Viper Design LLC
+C05E1 Human, Incorporated
+C05E2 stAPPtronics GmbH
+C05E3 Elemental Machines, Inc.
+C05E4 Taiyo Yuden Co., Ltd
+C05E5 INEO ENERGY& SYSTEMS
+C05E6 Motion Instruments Inc.
+C05E7 PressurePro
+C05E8 COWBOY
+C05E9 iconmobile GmbH
+C05EA ACS-Control-System GmbH
+C05EB Bayerische Motoren Werke AG
+C05EC Gycom Svenska AB
+C05ED Fuji Xerox Co., Ltd
+C05EF SIKOM AS
+C05F0 beken
+C05F1 The Linux Foundation
+C05F2 Try and E CO.,LTD.
+C05F3 SeeScan
+C05F4 Clearity, LLC
+C05F5 GS TAG
+C05F6 DPTechnics
+C05F7 TRACMO, INC.
+C05F8 Anki Inc.
+C05F9 Hagleitner Hygiene International GmbH
+C05FA Konami Sports Life Co., Ltd.
+C05FB Arblet Inc.
+C05FC Masbando GmbH
+C05FD Innoseis
+C05FE Niko nv
+C05FF Wellnomics Ltd
+C0600 iRobot Corporation
+C0601 Schrader Electronics
+C0602 Geberit International AG
+C0603 Fourth Evolution Inc
+C0605 FMW electronic Futterer u. Maier-Wolf OHG
+C0606 John Deere
+C0607 Rookery Technology Ltd
+C0608 KeySafe-Cloud
+C0609 BUCHI Labortechnik AG
+C060A IQAir AG
+C060B Triax Technologies Inc
+C060C Vuzix Corporation
+C060D TDK Corporation
+C060E Blueair AB
+C060F Signify Netherlands B.V.
+C0610 ADH GUARDIAN USA LLC
+C0611 Beurer GmbH
+C0612 Playfinity AS
+C0613 Hans Dinslage GmbH
+C0614 OnAsset Intelligence, Inc.
+C0615 INTER ACTION Corporation
+C0616 OS42 UG (haftungsbeschraenkt)
+C0618 Audio-Technica Corporation
+C0619 Six Guys Labs, s.r.o.
+C061A R.W. Beckett Corporation
+C061B silex technology, inc.
+C061C Univations Limited
+C061D SENS Innovation ApS
+C061E Diamond Kinetics, Inc.
+C061F Phrame Inc.
+C0620 Forciot Oy
+C0621 Noordung d.o.o.
+C0622 Beam Labs, LLC
+C0624 Biovotion AG
+C0625 Square Panda, Inc.
+C0626 Amplifico
+C0627 WEG S.A.
+C0628 Ensto Oy
+C0629 PHONEPE PVT LTD
+C062B MinebeaMitsumi Inc.
+C062C ASPion GmbH
+C062D Vossloh-Schwabe Deutschland GmbH
+C062E Procept
+C062F ONKYO Corporation
+C0630 Asthrea D.O.O.
+C0631 Fortiori Design LLC
+C0632 Hugo Muller GmbH & Co KG
+C0633 Wangi Lai PLT
+C0634 Fanstel Corp
+C0635 Crookwood
+C0636 ELECTRONICA INTEGRAL DE SONIDO S.A.
+C0637 GiP Innovation Tools GmbH
+C0638 LX SOLUTIONS PTY LIMITED
+C0639 Shenzhen Minew Technologies Co., Ltd.
+C063A Prolojik Limited
+C063B Kromek Group Plc
+C063C Contec Medical Systems Co., Ltd.
+C063D Xradio Technology Co.,Ltd.
+C063E The Indoor Lab, LLC
+C063F LDL TECHNOLOGY
+C0640 Dish Network LLC
+C0641 Revenue Collection Systems FRANCE SAS
+C0642 Bluetrum Technology Co.,Ltd
+C0643 makita corporation
+C0644 Apogee Instruments
+C0645 BM3
+C0646 SGV Group Holding GmbH & Co. KG
+C0647 MED-EL
+C0648 Ultune Technologies
+C0649 Ryeex Technology Co.,Ltd.
+C064A Open Research Institute, Inc.
+C064B Scale-Tec, Ltd
+C064C Zumtobel Group AG
+C064D iLOQ Oy
+C064E KRUXWorks Technologies Private Limited
+C064F Digital Matter Pty Ltd
+C0650 Coravin, Inc.
+C0651 Stasis Labs, Inc.
+C0652 ITZ Innovations- und Technologiezentrum GmbH
+C0653 Meggitt SA
+C0654 Ledlenser GmbH & Co. KG
+C0655 Renishaw PLC
+C0656 ZhuHai AdvanPro Technology Company Limited
+C0657 Meshtronix Limited
+C0658 Payex Norge AS
+C0659 UnSeen Technologies Oy
+C065A Marshall Group AB
+C065B Sesam Solutions BV
+C065C PixArt Imaging Inc.
+C065D Panduit Corp.
+C065E Alo AB
+C065F Ricoh Company Ltd
+C0660 RTC Industries, Inc.
+C0661 Mode Lighting Limited
+C0662 Particle Industries, Inc.
+C0663 Advanced Telemetry Systems, Inc.
+C0664 RHA TECHNOLOGIES LTD
+C0665 Pure International Limited
+C0666 WTO Werkzeug-Einrichtungen GmbH
+C0668 Bleb Technology srl
+C0669 Livanova USA, Inc.
+C066A Brady Worldwide Inc.
+C066B DewertOkin GmbH
+C066C Ztove ApS
+C066D Venso EcoSolutions AB
+C066E Eurotronik Kranj d.o.o.
+C066F Hug Technology Ltd
+C0670 Gema Switzerland GmbH
+C0671 Buzz Products Ltd.
+C0672 Kopi
+C0673 Innova Ideas Limited
+C0674 BeSpoon
+C0676 Expai Solutions Private Limited
+C0677 Innovation First, Inc.
+C0678 SABIK Offshore GmbH
+C0679 4iiii Innovations Inc.
+C067A The Energy Conservatory, Inc.
+C067B I.FARM, INC.
+C067C Tile, Inc.
+C067D Form Athletica Inc.
+C067F NETGRID S.N.C. DI BISSOLI MATTEO, CAMPOREALE SIMONE, TOGNETTI FEDERICO
+C0680 Mannkind Corporation
+C0681 Trade FIDES a.s.
+C0682 Photron Limited
+C0683 Eltako GmbH
+C0684 Dermalapps, LLC
+C0685 Greenwald Industries
+C0686 inQs Co., Ltd.
+C0687 Cherry GmbH
+C0688 Amsted Digital Solutions Inc.
+C0689 Tacx b.v.
+C068A Raytac Corporation
+C068B Jiangsu Teranovo Tech Co., Ltd.
+C068E Razer Inc.
+C068F JRM Group Limited
+C0690 Eccrine Systems, Inc.
+C0691 Curie Point AB
+C0692 Georg Fischer AG
+C0693 Hach - Danaher
+C0694 T&A Laboratories LLC
+C0695 Koki Holdings Co., Ltd.
+C0696 Gunakar Private Limited
+C0697 Stemco Products Inc
+C0698 Wood IT Security, LLC
+C0699 RandomLab SAS
+C069A Adero, Inc.
+C069B Dragonchip Limited
+C069C Noomi AB
+C069E Delta Electronics, Inc.
+C069F FlowMotion Technologies AS
+C06A0 OBIQ Location Technology Inc.
+C06A1 Cardo Systems, Ltd
+C06A2 Globalworx GmbH
+C06A3 Nymbus, LLC
+C06A4 LIMNO Co. Ltd.
+C06A5 TEKZITEL PTY LTD
+C06A6 Roambee Corporation
+C06A7 Chipsea Technologies (ShenZhen) Corp.
+C06A8 GD Midea Air-Conditioning Equipment Co., Ltd.
+C06A9 Soundmax Electronics Limited
+C06AA Produal Oy
+C06AB HMS Industrial Networks AB
+C06AC Ingchips Technology Co., Ltd.
+C06AD InnovaSea Systems Inc.
+C06AE SenseQ Inc.
+C06AF Shoof Technologies
+C06B0 BRK Brands, Inc.
+C06B1 SimpliSafe, Inc.
+C06B2 Tussock Innovation 2013 Limited
+C06B4 Sencilion Oy
+C06B5 Wabilogic Ltd.
+C06B6 Sociometric Solutions, Inc.
+C06B7 iCOGNIZE GmbH
+C06B8 ShadeCraft, Inc
+C06B9 Beflex Inc.
+C06BA Beaconzone Ltd
+C06BB Leaftronix Analogic Solutions Private Limited
+C06BC TWS Srl
+C06BD ABB Oy
+C06BE HitSeed Oy
+C06C0 CAME S.p.A.
+C06C1 Alarm.com Holdings, Inc
+C06C2 Measurlogic Inc.
+C06C3 King I Electronics.Co.,Ltd
+C06C4 Dream Labs GmbH
+C06C5 Urban Compass, Inc
+C06C6 Simm Tronic Limited
+C06C8 Storz & Bickel GmbH & Co. KG
+C06C9 MYLAPS B.V.
+C06CA Shenzhen Zhongguang Infotech Technology Development Co., Ltd
+C06CB Dyeware, LLC
+C06CC Dongguan SmartAction Technology Co.,Ltd.
+C06CD DIG Corporation
+C06CE FIOR & GENTZ
+C06D0 Etekcity Corporation
+C06D1 Meyer Sound Laboratories, Incorporated
+C06D2 CeoTronics AG
+C06D5 Sensirion AG
+C06D6 JCT Healthcare Pty Ltd
+C06D7 FUBA Automotive Electronics GmbH
+C06D8 AW Company
+C06D9 Shanghai Mountain View Silicon Co.,Ltd.
+C06DA Zliide Technologies ApS
+C06DB Automatic Labs, Inc.
+C06DC Industrial Network Controls, LLC
+C06DD Intellithings Ltd.
+C06DE Navcast, Inc.
+C06DF HLI Solutions Inc.
+C06E0 Avaya Inc.
+C06E1 Milestone AV Technologies LLC
+C06E2 Alango Technologies Ltd
+C06E3 Spinlock Ltd
+C06E4 Aluna
+C06E5 OPTEX CO.,LTD.
+C06E6 NIHON DENGYO KOUSAKU
+C06E7 VELUX A/S
+C06E8 Almendo Technologies GmbH
+C06E9 Zmartfun Electronics, Inc.
+C06EA SafeLine Sweden AB
+C06EB Houston Radar LLC
+C06ED J Neades Ltd
+C06EF ALCARE Co., Ltd.
+C06F0 Chargy Technologies, SL
+C06F1 Shibutani Co., Ltd.
+C06F2 Trapper Data AB
+C06F3 Alfred International Inc.
+C06F4 Touché Technology Ltd
+C06F5 Vigil Technologies Inc.
+C06F6 Vitulo Plus BV
+C06F7 WILKA Schliesstechnik GmbH
+C06F8 BodyPlus Technology Co.,Ltd
+C06F9 happybrush GmbH
+C06FA Enequi AB
+C06FB Sartorius AG
+C06FC Tom Communication Industrial Co.,Ltd.
+C06FD ESS Embedded System Solutions Inc.
+C06FE Mahr GmbH
+C06FF Redpine Signals Inc
+C0700 TraqFreq LLC
+C0701 PAFERS TECH
+C0702 Akciju sabiedriba "SAF TEHNIKA"
+C0703 Beijing Jingdong Century Trading Co., Ltd.
+C0704 JBX Designs Inc.
+C0705 AB Electrolux
+C0706 Wernher von Braun Center for ASdvanced Research
+C0707 Essity Hygiene and Health Aktiebolag
+C0708 Be Interactive Co., Ltd
+C0709 Carewear Corp.
+C070B Element Products, Inc.
+C070C Beijing Winner Microelectronics Co.,Ltd
+C070D SmartSnugg Pty Ltd
+C070E FiveCo Sarl
+C070F California Things Inc.
+C0710 Audiodo AB
+C0711 ABAX AS
+C0712 Bull Group Company Limited
+C0713 Respiri Limited
+C0714 MindPeace Safety LLC
+C0715 MBARC LABS Inc
+C0716 Altonics
+C0718 IDIBAIX enginneering
+C0719 COREIOT PTY LTD
+C071A REVSMART WEARABLE HK CO LTD
+C071B Precor
+C071C F5 Sports, Inc
+C071D exoTIC Systems
+C071E DONGGUAN HELE ELECTRONICS CO., LTD
+C071F Dongguan Liesheng Electronic Co.Ltd
+C0720 Oculeve, Inc.
+C0721 Clover Network, Inc.
+C0722 Xiamen Eholder Electronics Co.Ltd
+C0723 Ford Motor Company
+C0724 Guangzhou SuperSound Information Technology Co.,Ltd
+C0725 Tedee Sp. z o.o.
+C0726 PHC Corporation
+C0728 Eli Lilly and Company
+C0729 SwaraLink Technologies
+C072A JMR embedded systems GmbH
+C072B Bitkey Inc.
+C072C GWA Hygiene GmbH
+C072D Safera Oy
+C072E Open Platform Systems LLC
+C072F OnePlus Electronics (Shenzhen) Co., Ltd.
+C0730 Wildlife Acoustics, Inc.
+C0731 ABLIC Inc.
+C0732 Dairy Tech, LLC
+C0733 Iguanavation, Inc.
+C0734 DiUS Computing Pty Ltd
+C0735 UpRight Technologies LTD
+C0736 Luna XIO, Inc.
+C0737 LLC Navitek
+C0738 Glass Security Pte Ltd
+C0739 Jiangsu Qinheng Co., Ltd.
+C073A Chandler Systems Inc.
+C073B Fantini Cosmi s.p.a.
+C073D Beijing Hao Heng Tian Tech Co., Ltd.
+C073E Bluepack S.R.L.
+C073F Beijing Unisoc Technologies Co., Ltd.
+C0741 MAC SRL
+C0742 DML LLC
+C0743 Sanofi
+C0744 SOCOMEC
+C0745 WIZNOVA, Inc.
+C0746 Seitec Elektronik GmbH
+C0747 OR Technologies Pty Ltd
+C0748 GuangZhou KuGou Computer Technology Co.Ltd
+C0749 DIAODIAO (Beijing) Technology Co., Ltd.
+C074A Illusory Studios LLC
+C074B Sarvavid Software Solutions LLP
+C074D Amtech Systems, LLC
+C074E EAGLE DETECTION SA
+C074F MEDIATECH S.R.L.
+C0750 Hamilton Professional Services of Canada Incorporated
+C0751 Changsha JEMO IC Design Co.,Ltd
+C0752 Elatec GmbH
+C0753 JLG Industries, Inc.
+C0754 Michael Parkin
+C0755 Brother Industries, Ltd
+C0756 Lumens For Less, Inc
+C0757 ELA Innovation
+C0758 umanSense AB
+C0759 Shanghai InGeek Cyber Security Co., Ltd.
+C075A HARMAN CO.,LTD.
+C075B Smart Sensor Devices AB
+C075C Antitronics Inc.
+C075D RHOMBUS SYSTEMS, INC.
+C075E Katerra Inc.
+C075F Remote Solution Co., LTD.
+C0760 Vimar SpA
+C0761 Mantis Tech LLC
+C0762 TerOpta Ltd
+C0763 PIKOLIN S.L.
+C0764 WWZN Information Technology Company Limited
+C0765 Voxx International
+C0766 ART AND PROGRAM, INC.
+C0767 NITTO DENKO ASIA TECHNICAL CENTRE PTE. LTD.
+C0768 Peloton Interactive Inc.
+C0769 Force Impact Technologies
+C076A Dmac Mobile Developments, LLC
+C076B Engineered Medical Technologies
+C076C Noodle Technology inc
+C076D Graesslin GmbH
+C076E WuQi technologies, Inc.
+C076F Successful Endeavours Pty Ltd
+C0770 InnoCon Medical ApS
+C0771 Corvex Connected Safety
+C0772 Thirdwayv Inc.
+C0774 C-MAX Asia Limited
+C0775 4eBusiness GmbH
+C0776 Cyber Transport Control GmbH
+C0777 Cue
+C0778 KOAMTAC INC.
+C0779 Loopshore Oy
+C077A Niruha Systems Private Limited
+C077C radius co., ltd.
+C077D Sensority, s.r.o.
+C077E Sparkage Inc.
+C077F Glenview Software Corporation
+C0780 Finch Technologies Ltd.
+C0781 Qingping Technology (Beijing) Co., Ltd.
+C0782 DeviceDrive AS
+C0783 ESEMBER LIMITED LIABILITY COMPANY
+C0784 audifon GmbH & Co. KG
+C0785 O2 Micro, Inc.
+C0788 BubblyNet, LLC
+C0789 PCB Piezotronics, Inc.
+C078A The Wildflower Foundation
+C078B Optikam Tech Inc.
+C078C MINIBREW HOLDING B.V
+C078D Cybex GmbH
+C078E FUJIMIC NIIGATA, INC.
+C078F Hanna Instruments, Inc.
+C0790 KOMPAN A/S
+C0791 Scosche Industries, Inc.
+C0792 Cricut, Inc.
+C0793 AEV spol. s r.o.
+C0794 The Coca-Cola Company
+C0795 GASTEC CORPORATION
+C0796 StarLeaf Ltd
+C0797 Water-i.d. GmbH
+C0798 HoloKit, Inc.
+C0799 PlantChoir Inc.
+C079A GuangDong Oppo Mobile Telecommunications Corp., Ltd.
+C079B CST ELECTRONICS (PROPRIETARY) LIMITED
+C079C Sky UK Limited
+C079D Digibale Pty Ltd
+C079E Smartloxx GmbH
+C079F Pune Scientific LLP
+C07A0 Regent Beleuchtungskorper AG
+C07A2 Roku, Inc.
+C07A4 Xiamen Mage Information Technology Co., Ltd.
+C07A5 RAB Lighting, Inc.
+C07A6 Musen Connect, Inc.
+C07A7 Zume, Inc.
+C07A8 conbee GmbH
+C07A9 Bruel & Kjaer Sound & Vibration
+C07AA The Kroger Co.
+C07AB Granite River Solutions, Inc.
+C07AC LoupeDeck Oy
+C07AD New H3C Technologies Co.,Ltd
+C07AE Aurea Solucoes Tecnologicas Ltda.
+C07AF Hong Kong Bouffalo Lab Limited
+C07B0 GV Concepts Inc.
+C07B1 Thomas Dynamics, LLC
+C07B2 Moeco IOT Inc.
+C07B3 2N TELEKOMUNIKACE a.s.
+C07B4 Hormann KG Antriebstechnik
+C07B5 CRONO CHIP, S.L.
+C07B6 Soundbrenner Limited
+C07B7 ETABLISSEMENTS GEORGES RENAULT
+C07B8 iSwip
+C07BA Battery-Biz Inc.
+C07BB EPIC S.R.L.
+C07BD Genedrive Diagnostics Ltd
+C07BE Axentia Technologies AB
+C07BF REGULA Ltd.
+C07C0 Biral AG
+C07C2 Radinn AB
+C07C3 CIMTechniques, Inc.
+C07C4 Johnson Health Tech NA
+C07C5 June Life, Inc.
+C07C6 Bluenetics GmbH
+C07C7 iaconicDesign Inc.
+C07C8 WRLDS Creations AB
+C07C9 Skullcandy, Inc.
+C07CB West Pharmaceutical Services, Inc.
+C07CC Barnacle Systems Inc.
+C07CD Smart Wave Technologies Canada Inc
+C07CE Shanghai Top-Chip Microelectronics Tech. Co., LTD
+C07CF NeoSensory, Inc.
+C07D0 Hangzhou Tuya Information  Technology Co., Ltd
+C07D1 Shanghai Panchip Microelectronics Co., Ltd
+C07D2 React Accessibility Limited
+C07D3 LIVNEX Co.,Ltd.
+C07D4 Kano Computing Limited
+C07D5 hoots classic GmbH
+C07D6 ecobee Inc.
+C07D7 Nanjing Qinheng Microelectronics Co., Ltd
+C07D8 SOLUTIONS AMBRA INC.
+C07D9 Micro-Design, Inc.
+C07DA STARLITE Co., Ltd.
+C07DB Remedee Labs
+C07DC ThingOS GmbH & Co KG
+C07DD Linear Circuits
+C07DE Unlimited Engineering SL
+C07DF Snap-on Incorporated
+C07E0 Edifier International Limited
+C07E2 Alfred Kaercher SE & Co. KG
+C07E3 Airoha Technology Corp.
+C07E4 Geeksme S.L.
+C07E5 Minut, Inc.
+C07E6 Waybeyond Limited
+C07E7 Komfort IQ, Inc.
+C07E8 Packetcraft, Inc.
+C07E9 Häfele GmbH & Co KG
+C07EA ShapeLog, Inc.
+C07EB NOVABASE S.R.L.
+C07EC Frecce LLC
+C07ED Joule IQ, INC.
+C07EE KidzTek LLC
+C07EF Aktiebolaget Sandvik Coromant
+C07F0 e-moola.com Pty Ltd
+C07F1 Zimi Innovations Pty Ltd
+C07F2 SERENE GROUP, INC
+C07F3 DIGISINE ENERGYTECH CO. LTD.
+C07F4 MEDIRLAB Orvosbiologiai Fejleszto Korlatolt Felelossegu Tarsasag
+C07F5 Byton North America Corporation
+C07F6 Shenzhen TonliScience and Technology Development Co.,Ltd
+C07F7 Cesar Systems Ltd.
+C07F8 quip NYC Inc.
+C07FA Klipsch Group, Inc.
+C07FB Access Co., Ltd
+C07FC Renault SA
+C07FD JSK CO., LTD.
+C07FE BIROTA
+C07FF maxon motor ltd.
+C0800 Optek
+C0801 CRONUS ELECTRONICS LTD
+C0802 NantSound, Inc.
+C0803 Domintell s.a.
+C0804 Andon Health Co.,Ltd
+C0805 Urbanminded Ltd
+C0806 TYRI Sweden AB
+C0807 ECD Electronic Components GmbH Dresden
+C0808 SISTEMAS KERN, SOCIEDAD ANÓMINA
+C0809 Trulli Audio
+C080A Altaneos
+C080B Nanoleaf Canada Limited
+C080C Ingy B.V.
+C080D Azbil Co.
+C080E TATTCOM LLC
+C080F Paradox Engineering SA
+C0810 LECO Corporation
+C0811 Becker Antriebe GmbH
+C0812 Mstream Technologies., Inc.
+C0813 Flextronics International USA Inc.
+C0814 Ossur hf.
+C0815 SKC Inc
+C0816 SPICA SYSTEMS LLC
+C0817 Wangs Alliance Corporation
+C0818 tatwah SA
+C0819 Hunter Douglas Inc
+C081A Shenzhen Conex
+C081B DIM3
+C081C Bobrick Washroom Equipment, Inc.
+C081D Potrykus Holdings and Development LLC
+C081E iNFORM Technology GmbH
+C081F eSenseLab LTD
+C0820 Brilliant Home Technology, Inc.
+C0821 INOVA Geophysical, Inc.
+C0822 adafruit industries
+C0824 8Power Limited
+C0825 CME PTE. LTD.
+C0826 Hyundai Motor Company
+C0827 Kickmaker
+C0828 Shanghai Suisheng Information Technology Co., Ltd.
+C0829 HEXAGON METROLOGY DIVISION ROMER
+C082A Mitutoyo Corporation
+C082B shenzhen fitcare electronics Co.,Ltd
+C082C INGICS TECHNOLOGY CO., LTD.
+C082D INCUS PERFORMANCE LTD.
+C082E ABB S.p.A.
+C082F Blippit AB
+C0831 Foxble, LLC
+C0832 Intermotive,Inc.
+C0833 Conneqtech B.V.
+C0834 RIKEN KEIKI CO., LTD.,
+C0835 Canopy Growth Corporation
+C0836 Bitwards Oy
+C0837 vivo Mobile Communication Co., Ltd.
+C0838 Etymotic Research, Inc.
+C0839 A puissance 3
+C083A BPW Bergische Achsen Kommanditgesellschaft
+C083B Piaggio Fast Forward
+C083C BeerTech LTD
+C083D Tokenize, Inc.
+C083E Zorachka LTD
+C083F D-Link Corp.
+C0840 Down Range Systems LLC
+C0841 General Luminaire (Shanghai) Co., Ltd.
+C0842 Tangshan HongJia electronic technology co., LTD.
+C0843 FRAGRANCE DELIVERY TECHNOLOGIES LTD
+C0844 Pepperl + Fuchs GmbH
+C0845 Dometic Corporation
+C0846 USound GmbH
+C0847 DNANUDGE LIMITED
+C0848 JUJU JOINTS CANADA CORP.
+C0849 Dopple Technologies B.V.
+C084A ARCOM
+C084B Biotechware SRL
+C084C ORSO Inc.
+C084D SafePort
+C084E Carol Cole Company
+C084F Embedded Fitness B.V.
+C0850 Yealink (Xiamen) Network Technology Co.,LTD
+C0851 Subeca, Inc.
+C0852 Cognosos, Inc.
+C0853 Pektron Group Limited
+C0854 Tap Sound System
+C0855 Helios Sports, Inc.
+C0856 Canopy Growth Corporation
+C0857 Parsyl Inc
+C0858 SOUNDBOKS
+C0859 BlueUp
+C085A DAKATECH
+C085B Nisshinbo Micro Devices Inc.
+C085C ACOS CO.,LTD.
+C085D Guilin Zhishen Information Technology Co.,Ltd.
+C085E Krog Systems LLC
+C0860 Alflex Products B.V.
+C0861 SmartSensor Labs Ltd
+C0862 SmartDrive
+C0863 Yo-tronics Technology Co., Ltd.
+C0864 Rafaelmicro
+C0865 Emergency Lighting Products Limited
+C0866 LAONZ Co.,Ltd
+C0867 Western Digital Techologies, Inc.
+C0868 WIOsense GmbH & Co. KG
+C0869 EVVA Sicherheitstechnologie GmbH
+C086A Odic Incorporated
+C086B Pacific Track, LLC
+C086C Revvo Technologies, Inc.
+C086D Biometrika d.o.o.
+C086E Vorwerk Elektrowerke GmbH & Co. KG
+C086F Trackunit A/S
+C0870 Wyze Labs, Inc
+C0871 Dension Elektronikai Kft.
+C0872 11 Health & Technologies Limited
+C0873 Innophase Incorporated
+C0874 Treegreen Limited
+C0875 Berner International LLC
+C0876 SmartResQ ApS
+C0877 Valtech
+C0878 The Chamberlain Group, Inc.
+C0879 MIZUNO Corporation
+C087A ZRF, LLC
+C087B BYSTAMP
+C087C Crosscan GmbH
+C087D Konftel AB
+C087E 1bar.net Limited
+C087F Phillips Connect Technologies LLC
+C0880 imagiLabs AB
+C0881 Optalert
+C0882 PSYONIC, Inc.
+C0883 Wintersteiger AG
+C0884 Controlid Industria, Comercio de Hardware e Servicos de Tecnologia Ltda
+C0886 Movella Technologies B.V.
+C0887 Hydro-Gear Limited Partnership
+C0888 EnPointe Fencing Pty Ltd
+C0889 XANTHIO
+C088A sclak s.r.l.
+C088B Tricorder Arraay Technologies LLC
+C088C GB Solution co.,Ltd
+C088D Soliton Systems K.K.
+C088F Tait International Limited
+C0890 NICHIEI INTEC CO., LTD.
+C0891 SmartWireless GmbH & Co. KG
+C0892 Ingenieurbuero Birnfeld UG (haftungsbeschraenkt)
+C0893 Maytronics Ltd
+C0894 EPIFIT
+C0895 Gimer medical
+C0896 Nokian Renkaat Oyj
+C0897 Current Lighting Solutions LLC
+C0899 SFS unimarket AG
+C089A Private limited company "Teltonika"
+C089B Saucon Technologies
+C089C Embedded Devices Co. Company
+C089D J-J.A.D.E. Enterprise LLC
+C089E i-SENS, inc.
+C089F Witschi Electronic Ltd
+C08A0 Aclara Technologies LLC
+C08A1 EXEO TECH CORPORATION
+C08A2 Epic Systems Co., Ltd.
+C08A3 Hoffmann SE
+C08A4 Realme Chongqing Mobile Telecommunications Corp., Ltd.
+C08A6 Intelligenceworks Inc.
+C08A7 TGR 1.618 Limited
+C08A8 Shanghai Kfcube Inc
+C08A9 Fraunhofer IIS
+C08AA SZ DJI TECHNOLOGY CO.,LTD
+C08AB Coburn Technology, LLC
+C08AC Topre Corporation
+C08AD Kayamatics Limited
+C08AE Moticon ReGo AG
+C08AF Polidea Sp. z o.o.
+C08B0 Trivedi Advanced Technologies LLC
+C08B1 CORE|vision BV
+C08B2 PF SCHWEISSTECHNOLOGIE GMBH
+C08B3 IONIQ Skincare GmbH & Co. KG
+C08B4 Sengled Co., Ltd.
+C08B6 Boehringer Ingelheim Vetmedica GmbH
+C08B7 ABB Inc
+C08B8 Check Technology Solutions LLC
+C08B9 U-Shin Ltd.
+C08BA HYPER ICE, INC.
+C08BB Tokai-rika co.,ltd.
+C08BC Prevayl Limited
+C08BD bf1systems limited
+C08BE ubisys technologies GmbH
+C08BF SIRC Co., Ltd.
+C08C0 Accent Advanced Systems SLU
+C08C1 Rayden.Earth LTD
+C08C2 Lindinvent AB
+C08C3 CHIPOLO d.o.o.
+C08C5 J. Wagner GmbH
+C08C7 Monadnock Systems Ltd.
+C08C8 Liteboxer Technologies Inc.
+C08C9 Noventa AG
+C08CA Nubia Technology Co.,Ltd.
+C08CB JT INNOVATIONS LIMITED
+C08CC TGM TECHNOLOGY CO., LTD.
+C08CD ifly
+C08CE ZIMI CORPORATION
+C08CF betternotstealmybike UG (with limited liability)
+C08D0 ESTOM Infotech Kft.
+C08D1 Sensovium Inc.
+C08D2 Virscient Limited
+C08D3 Novel Bits, LLC
+C08D4 ADATA Technology Co., LTD.
+C08D5 KEYes
+C08D7 Inovonics Corp
+C08D8 WARES
+C08D9 Pointr Labs Limited
+C08DA Miridia Technology Incorporated
+C08DB Tertium Technology
+C08DC SHENZHEN AUKEY E BUSINESS CO., LTD
+C08DD code-Q
+C08DE TE Connectivity Corporation
+C08DF IRIS OHYAMA CO.,LTD.
+C08E0 Philia Technology
+C08E1 KOZO KEIKAKU ENGINEERING Inc.
+C08E2 Shenzhen Simo Technology co. LTD
+C08E3 Republic Wireless, Inc.
+C08E4 Rashidov ltd
+C08E5 Crowd Connected Ltd
+C08E6 Eneso Tecnologia de Adaptacion S.L.
+C08E7 Barrot Technology Co.,Ltd.
+C08E8 Naonext
+C08E9 Taiwan Intelligent Home Corp.
+C08EA COWBELL ENGINEERING CO.,LTD.
+C08EB Beijing Big Moment Technology Co., Ltd.
+C08EC Denso Corporation
+C08ED IMI Hydronic Engineering International SA
+C08EE Askey Computer Corp.
+C08EF Cumulus Digital Systems, Inc
+C08F0 Joovv, Inc.
+C08F1 The L.S. Starrett Company
+C08F2 Microoled
+C08F3 PSP - Pauli Services & Products GmbH
+C08F4 Kodimo Technologies Company Limited
+C08F5 Tymtix Technologies Private Limited
+C08F6 Dermal Photonics Corporation
+C08F7 MTD Products Inc & Affiliates
+C08F8 instagrid GmbH
+C08F9 Spacelabs Medical Inc.
+C08FB Darkglass Electronics Oy
+C08FC Hill-Rom
+C08FD BioIntelliSense, Inc.
+C08FE Ketronixs Sdn Bhd
+C08FF Plastimold Products, Inc
+C0900 Beijing Zizai Technology Co., LTD.
+C0901 Lucimed
+C0902 TSC Auto-ID Technology Co., Ltd.
+C0903 DATAMARS, Inc.
+C0904 SUNCORPORATION
+C0905 Yandex Services AG
+C0906 Scope Logistical Solutions
+C0907 User Hello, LLC
+C0908 Pinpoint Innovations Limited
+C0909 70mai Co.,Ltd.
+C090A Zhuhai Hoksi Technology CO.,LTD
+C090B EMBR labs, INC
+C090C Radiawave Technologies Co.,Ltd.
+C090E OPTIMUSIOT TECH LLP
+C090F VC Inc.
+C0910 ASR Microelectronics (Shanghai) Co., Ltd.
+C0911 Douglas Lighting Controls Inc.
+C0912 Nerbio Medical Software Platforms Inc
+C0913 Braveheart Wireless, Inc.
+C0914 INEO-SENSE
+C0915 Honda Motor Co., Ltd.
+C0916 Ambient Sensors LLC
+C0917 ASR Microelectronics(ShenZhen)Co., Ltd.
+C0919 NO SMD LIMITED
+C091A Albertronic BV
+C091B Luminostics, Inc.
+C091C Oblamatik AG
+C091D Innokind, Inc.
+C091E Melbot Studios, Sociedad Limitada
+C091F Myzee Technology
+C0921 KAHA PTE. LTD.
+C0922 Shanghai MXCHIP Information Technology Co., Ltd.
+C0923 JSB TECH PTE LTD
+C0925 Yukai Engineering Inc.
+C0926 Gooligum Technologies Pty Ltd
+C0927 ROOQ GmbH
+C0928 AiRISTA
+C0929 Qingdao Haier Technology Co., Ltd.
+C092A Sappl Verwaltungs- und Betriebs GmbH
+C092B TekHome
+C092C PCI Private Limited
+C092D Leggett & Platt, Incorporated
+C092E PS GmbH
+C092F C.O.B.O. SpA
+C0930 James Walker RotaBolt Limited
+C0931 BREATHINGS Co., Ltd.
+C0933 SRAM
+C0934 KiteSpring Inc.
+C0935 Reconnect, Inc.
+C0936 Elekon AG
+C0937 RealThingks GmbH
+C0938 Henway Technologies, LTD.
+C0939 ASTEM Co.,Ltd.
+C093A LinkedSemi Microelectronics (Xiamen) Co., Ltd
+C093B ENSESO LLC
+C093C Xenoma Inc.
+C093D Adolf Wuerth GmbH & Co KG
+C093E Catalyft Labs, Inc.
+C093F JEPICO Corporation
+C0940 Hero Workout GmbH
+C0941 Rivian Automotive, LLC
+C0942 TRANSSION HOLDINGS LIMITED
+C0944 Agitron d.o.o.
+C0945 Globe (Jiangsu) Co., Ltd
+C0946 AMC International Alfa Metalcraft Corporation AG
+C0947 First Light Technologies Ltd.
+C0948 Wearable Link Limited
+C0949 Metronom Health Europe
+C094A Zwift, Inc.
+C094B Kindeva Drug Delivery L.P.
+C094C GimmiSys GmbH
+C094D tkLABS INC.
+C094E PassiveBolt, Inc.
+C094F Limited Liability Company "Mikrotikls"
+C0950 Capetech
+C0951 PPRS
+C0952 Apptricity Corporation
+C0953 LogiLube, LLC
+C0954 Julbo
+C0955 Breville Group
+C0956 Kerlink
+C0957 Ohsung Electronics
+C0958 ZTE Corporation
+C0959 HerdDogg, Inc
+C095B Lismore Instruments Limited
+C095C LogiLube, LLC
+C095D Electronic Theatre Controls
+C095E BioEchoNet inc.
+C095F NUANCE HEARING LTD
+C0960 Sena Technologies Inc.
+C0961 Linkura AB
+C0962 GL Solutions K.K.
+C0963 Moonbird BV
+C0964 Countrymate Technology Limited
+C0965 Asahi Kasei Corporation
+C0966 PointGuard, LLC
+C0967 Neo Materials and Consulting Inc.
+C0968 Actev Motors, Inc.
+C0969 Woan Technology (Shenzhen) Co., Ltd.
+C096A dricos, Inc.
+C096B Guide ID B.V.
+C096D Gunwerks, LLC
+C096E Band Industries, inc.
+C0970 IBA Dosimetry GmbH
+C0971 GA
+C0973 Popit Oy
+C0974 ABEYE
+C0975 BlueIOT(Beijing) Technology Co.,Ltd
+C0976 Fauna Audio GmbH
+C0977 TOYOTA motor corporation
+C0978 ZifferEins GmbH & Co. KG
+C0979 BIOTRONIK SE & Co. KG
+C097A CORE CORPORATION
+C097B CTEK Sweden AB
+C097C Thorley Industries, LLC
+C097D CLB B.V.
+C097E SonicSensory Inc
+C097F ISEMAR S.R.L.
+C0980 DEKRA TESTING AND CERTIFICATION, S.A.U.
+C0981 Bernard Krone Holding SE & Co.KG
+C0982 ELPRO-BUCHS AG
+C0983 Feedback Sports LLC
+C0984 TeraTron GmbH
+C0986 Cello Hill, LLC
+C0987 TSE BRAKES, INC.
+C0988 BHM-Tech Produktionsgesellschaft m.b.H
+C0989 WIKA Alexander Wiegand SE & Co.KG
+C098A Biovigil
+C098B Mequonic Engineering, S.L.
+C098C bGrid B.V.
+C098E ADVEEZ
+C098F Aktiebolaget Regin
+C0990 Anton Paar GmbH
+C0991 Telenor ASA
+C0992 Big Kaiser Precision Tooling Ltd
+C0993 Absolute Audio Labs B.V.
+C0994 VT42 Pty Ltd
+C0995 Bronkhorst High-Tech B.V.
+C0996 C. & E. Fein GmbH
+C0997 NextMind
+C0998 Pixie Dust Technologies, Inc.
+C0999 eTactica ehf
+C099A New Audio LLC
+C099B Sendum Wireless Corporation
+C099C deister electronic GmbH
+C099D YKK AP Inc.
+C099E Step One Limited
+C099F Koya Medical, Inc.
+C09A0 Proof Diagnostics, Inc.
+C09A1 VOS Systems, LLC
+C09A2 ENGAGENOW DATA SCIENCES PRIVATE LIMITED
+C09A3 ARDUINO SA
+C09A4 KUMHO ELECTRICS, INC
+C09A5 Security Enhancement Systems, LLC
+C09A6 BEIJING ELECTRIC VEHICLE CO.,LTD
+C09A7 Paybuddy ApS
+C09A8 KHN Solutions LLC
+C09A9 Nippon Ceramic Co.,Ltd.
+C09AA PHOTODYNAMIC INCORPORATED
+C09AB DashLogic, Inc.
+C09AC Ambiq
+C09AD Narhwall Inc.
+C09AE Pozyx NV
+C09AF ifLink Open Community
+C09B0 Deublin Company, LLC
+C09B1 BLINQY
+C09B2 DYPHI
+C09B3 BlueX Microelectronics Corp Ltd.
+C09B4 PentaLock Aps.
+C09B5 AUTEC Gesellschaft fuer Automationstechnik mbH
+C09B6 Pegasus Technologies, Inc.
+C09B7 Bout Labs, LLC
+C09B8 PlayerData Limited
+C09B9 SAVOY ELECTRONIC LIGHTING
+C09BA Elimo Engineering Ltd
+C09BB SkyStream Corporation
+C09BC Aerosens LLC
+C09BD Centre Suisse d'Electronique et de Microtechnique SA
+C09BE Vessel Ltd.
+C09BF Span.IO, Inc.
+C09C0 AnotherBrain inc.
+C09C1 Rosewill
+C09C2 Universal Audio, Inc.
+C09C3 JAPAN TOBACCO INC.
+C09C4 UVISIO
+C09C5 HungYi Microelectronics Co.,Ltd.
+C09C6 Honor Device Co., Ltd.
+C09C7 Combustion, LLC
+C09C8 XUNTONG
+C09C9 CrowdGlow Ltd
+C09CA Mobitrace
+C09CB Hx Engineering, LLC
+C09CC Senso4s d.o.o.
+C09CE Julius Blum GmbH
+C09CF BlueStreak IoT, LLC
+C09D0 Chess Wise B.V.
+C09D1 ABLEPAY TECHNOLOGIES AS
+C09D2 Temperature Sensitive Solutions Systems Sweden AB
+C09D4 ORBIS Inc.
+C09D5 GEAR RADIO ELECTRONICS CORP.
+C09D6 EAR TEKNIK ISITME VE ODIOMETRI CIHAZLARI SANAYI VE TICARET ANONIM SIRKETI
+C09D7 Coyotta
+C09D8 Synergy Tecnologia em Sistemas Ltda
+C09D9 VivoSensMedical GmbH
+C09DA Nagravision SA
+C09DB Bionic Avionics Inc.
+C09DD Innoware Development AB
+C09DE JLD Technology Solutions, LLC
+C09DF Magnus Technology Sdn Bhd
+C09E1 Tag-N-Trac Inc
+C09E3 Friday Home Aps
+C09E4 CPS AS
+C09E5 Mobilogix
+C09E6 Masonite Corporation
+C09E7 Kabushikigaisha HANERON
+C09E8 Melange Systems Pvt. Ltd.
+C09E9 LumenRadio AB
+C09EA Athlos Oy
+C09EB KEAN ELECTRONICS PTY LTD
+C09EC Yukon advanced optics worldwide, UAB
+C09ED Sibel Inc.
+C09EE OJMAR SA
+C09EF Steinel Solutions AG
+C09F0 WatchGas B.V.
+C09F1 OM Digital Solutions Corporation
+C09F2 Audeara Pty Ltd
+C09F3 Beijing Zero Zero Infinity Technology Co.,Ltd.
+C09F4 Spectrum Technologies, Inc.
+C09F5 OKI Electric Industry Co., Ltd
+C09F6 Mobile Action Technology Inc.
+C09F7 SENSATEC Co., Ltd.
+C09F8 R.O. S.R.L.
+C09F9 Hangzhou Yaguan Technology Co. LTD
+C09FA Listen Technologies Corporation
+C09FB TOITU CO., LTD.
+C09FC Confidex
+C09FE Lichtvision Engineering GmbH
+C09FF AIRSTAR
+C0A00 Ampler Bikes OU
+C0A01 Cleveron AS
+C0A02 Ayxon-Dynamics GmbH
+C0A03 donutrobotics Co., Ltd.
+C0A04 Flosonics Medical
+C0A05 Southwire Company, LLC
+C0A06 Shanghai wuqi microelectronics Co.,Ltd
+C0A07 Reflow Pty Ltd
+C0A08 Oras Oy
+C0A0A Volan Technology Inc.
+C0A0C Shanghai Yidian Intelligent Technology Co., Ltd.
+C0A0D Blue Peacock GmbH
+C0A0E Roland Corporation
+C0A0F LIXIL Corporation
+C0A10 SUBARU Corporation
+C0A11 Sensolus
+C0A12 Dyson Technology Limited
+C0A13 Tec4med LifeScience GmbH
+C0A14 CROXEL, INC.
+C0A15 Syng Inc
+C0A17 Plume Design Inc
+C0A18 Cambridge Animal Technologies Ltd
+C0A19 Maxell, Ltd.
+C0A1A Link Labs, Inc.
+C0A1B Embrava Pty Ltd
+C0A1C INPEAK sp. z o.o.
+C0A1D API-K
+C0A1E CombiQ AB
+C0A1F DeVilbiss Healthcare LLC
+C0A20 Jiangxi Innotech Technology Co., Ltd
+C0A21 Apollogic Sp. z o.o.
+C0A22 DAIICHIKOSHO CO., LTD.
+C0A23 BIXOLON CO.,LTD
+C0A24 Atmosic Technologies, Inc.
+C0A25 Eran Financial Services LLC
+C0A26 Louis Vuitton
+C0A28 NanoFlex Power Corporation
+C0A29 Worthcloud Technology Co.,Ltd
+C0A2A Yamaha Corporation
+C0A2B PaceBait IVS
+C0A2C Shenzhen H&T Intelligent Control Co., Ltd
+C0A2D Shenzhen Feasycom Technology Co., Ltd.
+C0A2F Instamic, Inc.
+C0A30 Air-Weigh
+C0A31 Nevro Corp.
+C0A32 Pinnacle Technology, Inc.
+C0A33 WMF AG
+C0A34 Luxer Corporation
+C0A35 safectory GmbH
+C0A36 NGK SPARK PLUG CO., LTD.
+C0A37 2587702 Ontario Inc.
+C0A38 Bouffalo Lab (Nanjing)., Ltd.
+C0A39 BLUETICKETING SRL
+C0A3B Galileo Technology Limited
+C0A3C Siteco GmbH
+C0A3D DELABIE
+C0A3F Shenzhen Yopeak Optoelectronics Technology Co., Ltd.
+C0A41 OPEX Corporation
+C0A42 Motionalysis, Inc.
+C0A43 Busch Systems International Inc.
+C0A44 Novidan, Inc.
+C0A45 3SI Security Systems, Inc
+C0A46 Beijing HC-Infinite Technology Limited
+C0A47 The Wand Company Ltd
+C0A48 JRC Mobility Inc.
+C0A4A Map Large, Inc.
+C0A4B MistyWest Energy and Transport Ltd.
+C0A4C SiFli Technologies (shanghai) Inc.
+C0A4D Lockn Technologies Private Limited
+C0A4E Toytec Corporation
+C0A4F VANMOOF Global Holding B.V.
+C0A50 Nextscape Inc.
+C0A51 CSIRO
+C0A52 Follow Sense Europe B.V.
+C0A53 KKM COMPANY LIMITED
+C0A54 SQL Technologies Corp.
+C0A55 Inugo Systems Limited
+C0A56 ambie
+C0A57 Meizhou Guo Wei Electronics Co., Ltd
+C0A58 Indigo Diabetes
+C0A59 TourBuilt, LLC
+C0A5A Sontheim Industrie Elektronik GmbH
+C0A5B LEGIC Identsystems AG
+C0A5C Innovative Design Labs Inc.
+C0A5D MG Energy Systems B.V.
+C0A5F stryker
+C0A60 DATANG SEMICONDUCTOR TECHNOLOGY CO.,LTD
+C0A61 Smart Parks B.V.
+C0A62 MOKO TECHNOLOGY Ltd
+C0A64 Geopal system A/S
+C0A65 Lytx, INC.
+C0A67 Beijing SuperHexa Century Technology CO. Ltd
+C0A68 Focus Ingenieria SRL
+C0A69 HAPPIEST BABY, INC.
+C0A6A Scribble Design Inc.
+C0A6B Olympic Ophthalmics, Inc.
+C0A6C Pokkels
+C0A6E Pac Sane Limited
+C0A6F Warner Bros.
+C0A70 Ooma
+C0A71 Senquip Pty Ltd
+C0A72 Jumo GmbH & Co. KG
+C0A73 Innohome Oy
+C0A74 MICROSON S.A.
+C0A75 Delta Cycle Corporation
+C0A76 Synaptics Incorporated
+C0A77 AXTRO PTE. LTD.
+C0A78 Shenzhen Sunricher Technology Limited
+C0A79 Webasto SE
+C0A7A Emlid Limited
+C0A7B UniqAir Oy
+C0A7C WAFERLOCK
+C0A7D Freedman Electronics Pty Ltd
+C0A7E KEBA Handover Automation GmbH
+C0A7F Intuity Medical
+C0A80 Cleer Limited
+C0A81 Universal Biosensors Pty Ltd
+C0A82 Corsair
+C0A83 Rivata, Inc.
+C0A84 Greennote Inc,
+C0A85 Snowball Technology Co., Ltd.
+C0A86 ALIZENT International
+C0A87 Shanghai Smart System Technology Co., Ltd
+C0A88 PSA Peugeot Citroen
+C0A89 VusionGroup
+C0A8A HAINBUCH GMBH SPANNENDE TECHNIK
+C0A8B SANlight GmbH
+C0A8C DelpSys, s.r.o.
+C0A8D JCM TECHNOLOGIES S.A.
+C0A8E Perfect Company
+C0A8F TOTO LTD.
+C0A90 Shenzhen Grandsun Electronic Co.,Ltd.
+C0A91 Monarch International Inc.
+C0A92 Carestream Dental LLC
+C0A93 GiPStech S.r.l.
+C0A94 OOBIK Inc.
+C0A95 Pamex Inc.
+C0A98 Foil, Inc.
+C0A99 Shanghai high-flying electronics technology Co.,Ltd
+C0A9A TEMKIN ASSOCIATES, LLC
+C0A9B Eello LLC
+C0A9C Xi'an Fengyu Information Technology Co., Ltd.
+C0A9D Canon Finetech Nisca Inc.
+C0A9F ista International GmbH
+C0AA0 Loy Tec electronics GmbH
+C0AA1 LINCOGN TECHNOLOGY CO. LIMITED
+C0AA2 Care Bloom, LLC
+C0AA3 DIC Corporation
+C0AA4 FAZEPRO LLC
+C0AA5 Shenzhen Uascent Technology Co., Ltd
+C0AA6 Realityworks, inc.
+C0AA7 Urbanista AB
+C0AA8 Zencontrol Pty Ltd
+C0AA9 Spintly, Inc.
+C0AAA Computime International Ltd
+C0AAB Anhui Listenai Co
+C0AAC OSM HK Limited
+C0AAD Adevo Consulting AB
+C0AAE PS Engineering, Inc.
+C0AAF AIAIAI ApS
+C0AB0 Visiontronic s.r.o.
+C0AB1 InVue Security Products Inc
+C0AB2 TouchTronics, Inc.
+C0AB3 INNER RANGE PTY. LTD.
+C0AB4 Ellenby Technologies, Inc.
+C0AB5 Elstat Electronics Ltd.
+C0AB6 Xenter, Inc.
+C0AB7 LogTag North America Inc.
+C0AB8 Sens.ai Incorporated
+C0AB9 STL
+C0ABA Open Bionics Ltd.
+C0ABB R-DAS, s.r.o.
+C0ABC KCCS Mobile Engineering Co., Ltd.
+C0ABD Inventas AS
+C0ABE Robkoo Information & Technologies Co., Ltd.
+C0ABF PAUL HARTMANN AG
+C0AC0 Omni-ID USA, INC.
+C0AC1 Shenzhen Jingxun Technology Co., Ltd.
+C0AC2 RealMega Microelectronics technology (Shanghai) Co. Ltd.
+C0AC3 Kenzen, Inc.
+C0AC4 CODIUM
+C0AC5 Flexoptix GmbH
+C0AC6 Barnes Group Inc.
+C0AC7 Chengdu Aich Technology Co.,Ltd
+C0AC8 Keepin Co., Ltd.
+C0AC9 Swedlock AB
+C0ACA Shenzhen CoolKit Technology Co., Ltd
+C0ACB ise Individuelle Software und Elektronik GmbH
+C0ACC Nuvoton
+C0ACD Visuallex Sport International Limited
+C0ACE KOBATA GAUGE MFG. CO., LTD.
+C0ACF CACI Technologies
+C0AD0 Nordic Strong ApS
+C0AD2 Lautsprecher Teufel GmbH
+C0AD3 SSV Software Systems GmbH
+C0AD4 Zhuhai Pantum Electronisc Co., Ltd
+C0AD5 Streamit B.V.
+C0AD6 nymea GmbH
+C0AD7 AL-KO Geraete GmbH
+C0AD8 Franz Kaldewei GmbH&Co KG
+C0ADA Codefabrik GmbH
+C0ADB Reelables, Inc.
+C0ADC Duravit AG
+C0ADD Boss Audio
+C0ADE Vocera Communications, Inc.
+C0ADF Douglas Dynamics L.L.C.
+C0AE3 GlobalMed
+C0AE4 DALI Alliance
+C0AE5 unu GmbH
+C0AE6 Hexology
+C0AE7 Sunplus Technology Co., Ltd.
+C0AE8 LEVEL, s.r.o.
+C0AE9 FLIR Systems AB
+C0AEA Borda Technology
+C0AEB Square, Inc.
+C0AEC FUTEK ADVANCED SENSOR TECHNOLOGY, INC
+C0AED Saxonar GmbH
+C0AEE Velentium, LLC
+C0AEF GLP German Light Products GmbH
+C0AF0 Leupold & Stevens, Inc.
+C0AF1 CRADERS,CO.,LTD
+C0AF3 701x Inc.
+C0AF4 Radioworks Microelectronics PTY LTD
+C0AF5 Unitech Electronic Inc.
+C0AF6 AMETEK, Inc.
+C0AF7 Irdeto
+C0AF8 First Design System Inc.
+C0AF9 Unisto AG
+C0AFA Chengdu Ambit Technology Co., Ltd.
+C0AFB SMT ELEKTRONIK GmbH
+C0AFC Cerebrum Sensor Technologies Inc.
+C0AFD Weber Sensors, LLC
+C0AFE Earda Technologies Co.,Ltd
+C0AFF FUSEAWARE LIMITED
+C0B00 Flaircomm Microelectronics Inc.
+C0B01 RESIDEO TECHNOLOGIES, INC.
+C0B02 IORA Technology Development Ltd. Sti.
+C0B03 Precision Triathlon Systems Limited
+C0B05 Marquardt GmbH
+C0B06 FAZUA GmbH
+C0B07 Workaround Gmbh
+C0B08 Shenzhen Qianfenyi Intelligent Technology Co., LTD
+C0B0A Belun Technology Company Limited
+C0B0B Sanistaal A/S
+C0B0C BluPeak
+C0B0D SANYO DENKO Co.,Ltd.
+C0B0E Minebea Access Solutions Inc.
+C0B0F B.E.A. S.A.
+C0B10 Alfa Laval Corporate AB
+C0B11 ThermoWorks, Inc.
+C0B12 ToughBuilt Industries LLC
+C0B13 IOTOOLS
+C0B14 Olumee
+C0B15 NAOS JAPAN K.K.
+C0B16 Guard RFID Solutions Inc.
+C0B17 SIG SAUER, INC.
+C0B18 DECATHLON SE
+C0B19 WBS PROJECT H PTY LTD
+C0B1A Roca Sanitario, S.A.
+C0B1C Nanoleq AG
+C0B1D Accelerated Systems
+C0B1E PB INC.
+C0B1F Beijing ESWIN Computing Technology Co., Ltd.
+C0B20 TKH Security B.V.
+C0B22 Hygiene IQ, LLC.
+C0B23 iRhythm Technologies, Inc.
+C0B24 BeiJing ZiJie TiaoDong KeJi Co.,Ltd.
+C0B25 NIBROTECH LTD
+C0B26 Baracoda Daily Healthtech.
+C0B27 Lumi United Technology Co., Ltd
+C0B29 Tech-Venom Entertainment Private Limited
+C0B2B MAINBOT
+C0B2C ILLUMAGEAR, Inc.
+C0B2D REDARC ELECTRONICS PTY LTD
+C0B2E MOCA System Inc.
+C0B2F Duke Manufacturing Co
+C0B30 ART SPA
+C0B31 Silver Wolf Vehicles Inc.
+C0B32 Hala Systems, Inc.
+C0B33 ARMATURA LLC
+C0B34 CONZUMEX INDUSTRIES PRIVATE LIMITED
+C0B35 BH SENS
+C0B36 SINTEF
+C0B37 Omnivoltaic Energy Solutions Limited Company
+C0B38 WISYCOM S.R.L.
+C0B39 Red 100 Lighting Co., ltd.
+C0B3A Impact Biosystems, Inc.
+C0B3B AIC semiconductor (Shanghai) Co., Ltd.
+C0B3C Dodge Industrial, Inc.
+C0B3D REALTIMEID AS
+C0B3E ISEO Serrature S.p.a.
+C0B3F MindRhythm, Inc.
+C0B40 Havells India Limited
+C0B41 Sentrax GmbH
+C0B42 TSI
+C0B43 INCITAT ENVIRONNEMENT
+C0B44 nFore Technology Co., Ltd.
+C0B45 Electronic Sensors, Inc.
+C0B47 Gentex Corporation
+C0B48 NIO USA, Inc.
+C0B49 SkyHawke Technologies
+C0B4A Nomono AS
+C0B4B EMS Integrators, LLC
+C0B4C BiosBob.Biz
+C0B4D Adam Hall GmbH
+C0B4E ICP Systems B.V.
+C0B4F Breezi.io, Inc.
+C0B50 Mesh Systems LLC
+C0B51 FUN FACTORY GmbH
+C0B52 ZIIP Inc
+C0B53 SHENZHEN KAADAS INTELLIGENT TECHNOLOGY CO.,Ltd
+C0B54 Emotion Fitness GmbH & Co. KG
+C0B55 H G M Automotive Electronics, Inc.
+C0B56 BORA - Vertriebs GmbH & Co KG
+C0B57 CONVERTRONIX TECHNOLOGIES AND SERVICES LLP
+C0B58 TOKAI-DENSHI INC
+C0B5B Shenzhen ImagineVision Technology Limited
+C0B5D Fujian Newland Auto-ID Tech. Co., Ltd.
+C0B5E CELLCONTROL, INC.
+C0B5F Rivieh, Inc.
+C0B60 RATOC Systems, Inc.
+C0B61 Sentek Pty Ltd
+C0B62 NOVEA ENERGIES
+C0B63 Innolux Corporation
+C0B64 NingBo klite Electric Manufacture Co.,LTD
+C0B65 The Apache Software Foundation
+C0B66 MITSUBISHI ELECTRIC AUTOMATION (THAILAND) COMPANY LIMITED
+C0B68 Quha oy
+C0B69 Addaday
+C0B6A Dymo
+C0B6B Samsara Networks, Inc
+C0B6C Sensitech, Inc.
+C0B6D SOLUM CO., LTD
+C0B6E React Mobile
+C0B70 JDRF Electromag Engineering Inc
+C0B71 lilbit ODM AS
+C0B72 Geeknet, Inc.
+C0B73 HARADA INDUSTRY CO., LTD.
+C0B74 BQN
+C0B75 Triple W Japan Inc.
+C0B76 MAX-co., ltd
+C0B77 Aixlink(Chengdu) Co., Ltd.
+C0B78 FIELD DESIGN INC.
+C0B79 Sankyo Air Tech Co.,Ltd.
+C0B7A Shenzhen KTC Technology Co.,Ltd.
+C0B7B Hardcoder Oy
+C0B7C Scangrip A/S
+C0B7D FoundersLane GmbH
+C0B7E Offcode Oy
+C0B7F ICU tech GmbH
+C0B80 AXELIFE
+C0B81 SCM Group
+C0B82 Mammut Sports Group AG
+C0B83 Taiga Motors Inc.
+C0B84 Presidio Medical, Inc.
+C0B85 VIMANA TECH PTY LTD
+C0B86 Trek Bicycle
+C0B87 Ampetronic Ltd
+C0B88 Muguang (Guangdong) Intelligent Lighting Technology Co., Ltd
+C0B89 Rotronic AG
+C0B8A Seiko Instruments Inc.
+C0B8B American Technology Components, Incorporated
+C0B8C MOTREX
+C0B8D Pertech Industries Inc
+C0B8E Gentle Energy Corp.
+C0B8F Senscomm Semiconductor Co., Ltd.
+C0B91 Alfen ICU B.V.
+C0B93 Hangzhou BroadLink Technology Co., Ltd.
+C0B94 Dreem SAS
+C0B96 Telecom Design
+C0B97 SILVER TREE LABS, INC.
+C0B98 Gymstory B.V.
+C0B99 The Goodyear Tire & Rubber Company
+C0B9A Beijing Wisepool Infinite Intelligence Technology Co.,Ltd
+C0B9C Komatsu Ltd.
+C0B9D Sensoria Holdings LTD
+C0B9E Audio Partnership Plc
+C0B9F Group Lotus Limited
+C0BA0 Data Sciences International
+C0BA1 Bunn-O-Matic Corporation
+C0BA2 TireCheck GmbH
+C0BA3 Sonova Consumer Hearing GmbH
+C0BA4 Vervent Audio Group
+C0BA5 SONICOS ENTERPRISES, LLC
+C0BA6 Nissan Motor Co., Ltd.
+C0BA7 hearX Group (Pty) Ltd
+C0BA8 GLOWFORGE INC.
+C0BA9 Allterco Robotics ltd
+C0BAA Infinitegra, Inc.
+C0BAB Grandex International Corporation
+C0BAC Machfu Inc.
+C0BAD Roambotics, Inc.
+C0BAE Soma Labs LLC
+C0BAF NITTO KOGYO CORPORATION
+C0BB0 Ecolab Inc.
+C0BB1 Beijing ranxin intelligence technology Co.,LTD
+C0BB2 Fjorden Electra AS
+C0BB3 Flender GmbH
+C0BB4 New Cosmos USA, Inc.
+C0BB5 Xirgo Technologies, LLC
+C0BB6 Build With Robots Inc.
+C0BB7 IONA Tech LLC
+C0BB8 INNOVAG PTY. LTD.
+C0BB9 SaluStim Group Oy
+C0BBA Huso, INC
+C0BBB SWISSINNO SOLUTIONS AG
+C0BBC T2REALITY SOLUTIONS PRIVATE LIMITED
+C0BBE SAAB Aktiebolag
+C0BBF HIMSA II K/S
+C0BC0 READY FOR SKY LLP
+C0BC1 Miele & Cie. KG
+C0BC2 EntWick Co.
+C0BC3 MCOT INC.
+C0BC4 TECHTICS ENGINEERING B.V.
+C0BC5 Aperia Technologies, Inc.
+C0BC6 TCL COMMUNICATION EQUIPMENT CO.,LTD.
+C0BC7 Signtle Inc.
+C0BC8 OTF Distribution, LLC
+C0BC9 Neuvatek Inc.
+C0BCA Perimeter Technologies, Inc.
+C0BCB Divesoft s.r.o.
+C0BCC Sylvac sa
+C0BCD Amiko srl
+C0BCE Neurosity, Inc.
+C0BCF LL Tec Group LLC
+C0BD0 Durag GmbH
+C0BD1 Hubei Yuan Times Technology Co., Ltd.
+C0BD2 IDEC
+C0BD3 Procon Analytics, LLC
+C0BD4 ndd Medizintechnik AG
+C0BD5 Super B Lithium Power B.V.
+C0BD6 Shenzhen Injoinic Technology Co., Ltd.
+C0BD8 PURA SCENTS, INC.
+C0BDA Aardex Ltd.
+C0BDB CHAR-BROIL, LLC
+C0BDC TWINKLY SRL
+C0BDD Coroflo Limited
+C0BDE Yale
+C0BDF WINKEY ENTERPRISE (HONG KONG) LIMITED
+C0BE0 Koizumi Lighting Technology corp.
+C0BE2 OTC engineering
+C0BE3 Comtel Systems Ltd.
+C0BE4 Deepfield Connect GmbH
+C0BE5 ZWILLING J.A. Henckels Aktiengesellschaft
+C0BE6 Puratap Pty Ltd
+C0BE7 Fresnel Technologies, Inc.
+C0BE8 Sensormate AG
+C0BE9 Shindengen Electric Manufacturing Co., Ltd.
+C0BEA Twenty Five Seven, prodaja in storitve, d.o.o.
+C0BEB Luna Health, Inc.
+C0BED CORAL-TAIYI Co. Ltd.
+C0BEE LINKSYS USA, INC.
+C0BEF Safetytest GmbH
+C0BF0 KIDO SPORTS CO., LTD.
+C0BF1 Site IQ LLC
+C0BF2 Angel Medical Systems, Inc.
+C0BF3 PONE BIOMETRICS AS
+C0BF5 T5 tek, Inc.
+C0BF6 greenTEG AG
+C0BF7 Wacker Neuson SE
+C0BF8 Innovacionnye Resheniya
+C0BFA CleanBands Systems Ltd.
+C0BFB Dodam Enersys Co., Ltd
+C0BFC T+A elektroakustik GmbH & Co.KG
+C0BFD Esmé Solutions
+C0BFE Media-Cartec GmbH
+C0BFF Ratio Electric BV
+C0C00 MQA Limited
+C0C01 NEOWRK SISTEMAS INTELIGENTES S.A.
+C0C02 Loomanet, Inc.
+C0C03 Puff Corp
+C0C04 Happy Health, Inc.
+C0C05 Montage Connect, Inc.
+C0C06 LED Smart Inc.
+C0C07 CONSTRUKTS, INC.
+C0C08 limited liability company "Red"
+C0C09 Senic Inc.
+C0C0A Automated Pet Care Products, LLC
+C0C0B aconno GmbH
+C0C0C Mendeltron, Inc.
+C0C0D Mereltron bv
+C0C0E ALEX DENKO CO.,LTD.
+C0C0F AETERLINK
+C0C10 Cosmed s.r.l.
+C0C11 Gordon Murray Design Limited
+C0C12 IoSA
+C0C13 Scandinavian Health Limited
+C0C14 Fasetto, Inc.
+C0C15 Geva Sol B.V.
+C0C16 TYKEE PTY. LTD.
+C0C17 SomnoMed Limited
+C0C18 CORROHM
+C0C19 Arlo Technologies, Inc.
+C0C1A Catapult Group International Ltd
+C0C1B Rockchip Electronics Co., Ltd.
+C0C1C GEMU
+C0C1D OFF Line Japan Co., Ltd.
+C0C1E EC sense co., Ltd
+C0C1F LVI Co.
+C0C20 COMELIT GROUP S.P.A.
+C0C21 Foshan Viomi Electrical Technology Co., Ltd
+C0C22 Glamo Inc.
+C0C23 KEYTEC,Inc.
+C0C24 SMARTD TECHNOLOGIES INC.
+C0C25 JURA Elektroapparate AG
+C0C26 Performance Electronics, Ltd.
+C0C27 Pal Electronics
+C0C28 Embecta Corp.
+C0C29 DENSO AIRCOOL CORPORATION
+C0C2A Caresix Inc.
+C0C2B GigaDevice Semiconductor Inc.
+C0C2C Zeku Technology (Shanghai) Corp., Ltd.
+C0C2D OTF Product Sourcing, LLC
+C0C2E Easee AS
+C0C2F BEEHERO, INC.
+C0C30 McIntosh Group Inc
+C0C31 KINDOO LLP
+C0C32 Xian Yisuobao Electronic Technology Co., Ltd.
+C0C33 Exeger Operations AB
+C0C34 BYD Company Limited
+C0C35 Thermokon-Sensortechnik GmbH
+C0C37 SignalQuest, LLC
+C0C38 Noritz Corporation.
+C0C39 TIGER CORPORATION
+C0C3B ORB Innovations Ltd
+C0C3C Classified Cycling
+C0C3D Wrmth Corp.
+C0C3E BELLDESIGN Inc.
+C0C3F Stinger Equipment, Inc.
+C0C40 HORIBA, Ltd.
+C0C41 Control Solutions LLC
+C0C42 Heath Consultants Inc.
+C0C43 Berlinger & Co. AG
+C0C44 ONCELABS LLC
+C0C45 Brose Verwaltung SE, Bamberg
+C0C47 Epsilon Electronics,lnc
+C0C48 VALEO MANAGEMENT SERVICES
+C0C49 twopounds gmbh
+C0C4A atSpiro ApS
+C0C4B ADTRAN, Inc.
+C0C4C Orpyx Medical Technologies Inc.
+C0C4D Seekwave Technology Co.,ltd.
+C0C4E Tactile Engineering, Inc.
+C0C4F SharkNinja Operating LLC
+C0C50 Imostar Technologies Inc.
+C0C51 INNOVA S.R.L.
+C0C52 ESCEA LIMITED
+C0C53 Taco, Inc.
+C0C54 HiViz Lighting, Inc.
+C0C55 Zintouch B.V.
+C0C56 Rheem Sales Company, Inc.
+C0C57 UNEEG medical A/S
+C0C58 Hykso Inc.
+C0C59 CYBERDYNE Inc.
+C0C5A Lockswitch Sdn Bhd
+C0C5B Alban Giacomo S.P.A.
+C0C5C MGM WIRELESSS HOLDINGS PTY LTD
+C0C5D StepUp Solutions ApS
+C0C5E BlueID GmbH
+C0C5F Wuxi Linkpower Microelectronics Co.,Ltd
+C0C60 KEBA Energy Automation GmbH
+C0C61 NNOXX, Inc
+C0C62 Phiaton Corporation
+C0C63 phg Peter Hengstler GmbH + Co. KG
+C0C64 dormakaba Holding AG
+C0C65 WAKO CO,.LTD
+C0C67 TRACKTING S.R.L.
+C0C68 Emerja Corporation
+C0C6A CONSORCIO TRUST CONTROL - NETTEL
+C0C6B GILSON SAS
+C0C6C SNIFF LOGIC LTD
+C0C6D Fidure Corp.
+C0C6E Sensa LLC
+C0C6F Parakey AB
+C0C70 SCARAB SOLUTIONS LTD
+C0C71 BitGreen Technolabz (OPC) Private Limited
+C0C72 StreetCar ORV, LLC
+C0C73 Truma Gerätetechnik GmbH & Co. KG
+C0C74 yupiteru
+C0C75 Embedded Engineering Solutions LLC
+C0C77 TEAC Corporation
+C0C78 CHARGTRON IOT PRIVATE LIMITED
+C0C79 Zhuhai Smartlink Technology Co., Ltd
+C0C7A Triductor Technology (Suzhou), Inc.
+C0C7B PT SADAMAYA GRAHA TEKNOLOGI
+C0C7C Mopeka Products LLC
+C0C7D 3ALogics, Inc.
+C0C7F Rochester Sensors, LLC
+C0C80 CARDIOID - TECHNOLOGIES, LDA
+C0C81 Carrier Corporation
+C0C82 NACON
+C0C83 Watchdog Systems LLC
+C0C84 MAXON INDUSTRIES, INC.
+C0C85 Amlogic, Inc.
+C0C86 Qingdao Eastsoft Communication Technology Co.,Ltd
+C0C87 Weltek Technologies Company Limited
+C0C88 Nextivity Inc.
+C0C89 AGZZX OPTOELECTRONICS TECHNOLOGY CO., LTD
+C0C8A A.GLOBAL co.,Ltd.
+C0C8B Heavys Inc
+C0C8C T-Mobile USA
+C0C8D tonies GmbH
+C0C8E Technocon Engineering Ltd.
+C0C8F Radar Automobile Sales(Shandong)Co.,Ltd.
+C0C90 WESCO AG
+C0C91 Yashu Systems
+C0C92 Kesseböhmer Ergonomietechnik GmbH
+C0C93 Movesense Oy
+C0C94 Baxter Healthcare Corporation
+C0C95 Gemstone Lights Canada Ltd.
+C0C96 H+B Hightech GmbH
+C0C97 Deako
+C0C99 Vire Health Oy
+C0C9A ALF Inc.
+C0C9B NTT sonority, Inc.
+C0C9C Sunstone-RTLS Ipari Szolgaltato Korlatolt Felelossegu Tarsasag
+C0C9D Ribbiot, INC.
+C0C9F Dragonfly Energy Corp.
+C0CA0 BIGBEN
+C0CA1 YAMAHA MOTOR CO.,LTD.
+C0CA2 XSENSE LTD
+C0CA3 MAQUET GmbH
+C0CA4 MITSUBISHI ELECTRIC LIGHTING CO, LTD
+C0CA5 Princess Cruise Lines, Ltd.
+C0CA6 Megger Ltd
+C0CA7 Verve InfoTec Pty Ltd
+C0CA8 Sonas, Inc.
+C0CA9 Mievo Technologies Private Limited
+C0CAA Shenzhen Poseidon Network Technology Co., Ltd
+C0CAB HERUTU ELECTRONICS CORPORATION
+C0CAC Shenzhen Shokz Co.,Ltd.
+C0CAD Shenzhen Openhearing Tech CO., LTD .
+C0CAE Evident Corporation
+C0CAF NEURINNOV
+C0CB0 SwipeSense, Inc.
+C0CB1 RF Creations
+C0CB2 SHINKAWA Sensor Technology, Inc.
+C0CB3 janova GmbH
+C0CB4 Eberspaecher Climate Control Systems GmbH
+C0CB5 Racketry, d. o. o.
+C0CB6 THE EELECTRIC MACARON LLC
+C0CB7 Cucumber Lighting Controls Limited
+C0CB9 seca GmbH & Co. KG
+C0CBA Ameso Tech (OPC) Private Limited
+C0CBB Emlid Tech Kft.
+C0CBD Pricer AB
+C0CBF Forward Thinking Systems LLC.
+C0CC0 Garnet Instruments Ltd.
+C0CC1 CLEIO Inc.
+C0CC2 Anker Innovations Limited
+C0CC3 HMD Global Oy
+C0CC4 ABUS August Bremicker Soehne Kommanditgesellschaft
+C0CC5 Open Road Solutions, Inc.
+C0CC6 Serial Technology Corporation
+C0CC7 SB C&S Corp.
+C0CC8 TrikThom
+C0CC9 Innocent Technology Co., Ltd.
+C0CCA Cyclops Marine Ltd
+C0CCB NOTHING TECHNOLOGY LIMITED
+C0CCC Kord Defence Pty Ltd
+C0CCD YanFeng Visteon(Chongqing) Automotive Electronic Co.,Ltd
+C0CCE SENOSPACE LLC
+C0CCF Shenzhen CESI Information Technology Co., Ltd.
+C0CD0 MooreSilicon Semiconductor Technology (Shanghai) Co., LTD.
+C0CD1 Imagine Marketing Limited
+C0CD2 EQOM SSC B.V.
+C0CD3 TechSwipe
+C0CD4 Reoqoo IoT Technology Co., Ltd.
+C0CD5 Numa Products, LLC
+C0CD6 HHO (Hangzhou) Digital Technology Co., Ltd.
+C0CD7 Maztech Industries, LLC
+C0CD8 SIA Mesh Group
+C0CD9 Minami acoustics Limited
+C0CDA Wolf Steel ltd
+C0CDB Circus World Displays Limited
+C0CDC Ypsomed AG
+C0CDD Alif Semiconductor, Inc.
+C0CDF SHENZHEN CHENYUN ELECTRONICS  CO., LTD
+C0CE0 VODALOGIC PTY LTD
+C0CE1 Regal Beloit America, Inc.
+C0CE2 CORVENT MEDICAL, INC.
+C0CE3 Taiwan Fuhsing
+C0CE4 Off-Highway Powertrain Services Germany GmbH
+C0CE5 Amina Distribution AS
+C0CE6 mwConnect
+C0CE7 TAG HEUER SA
+C0CE8 Dongguan Yougo Electronics Co.,Ltd.
+C0CE9 PEAG, LLC dba JLab Audio
+C0CEA HAYWARD INDUSTRIES, INC.
+C0CEB Shenzhen Tingting Technology Co. LTD
+C0CEC Pacific Coast Fishery Services (2003) Inc.
+C0CED CV. NURI TEKNIK
+C0CEE MadgeTech, Inc
+C0CEF POGS B.V.
+C0CF0 THOTAKA TEKHNOLOGIES INDIA PRIVATE LIMITED
+C0CF1 Midmark
+C0CF3 Radio Sound
+C0CF4 SOLUX PTY LTD
+C0CF5 BOS Balance of Storage Systems AG
+C0CF6 OJ Electronics A/S
+C0CF7 TVS Motor Company Ltd.
+C0CF8 core sensing GmbH
+C0CF9 Tamblue Oy
+C0CFA Protect Animals With Satellites LLC
+C0CFB Tyromotion GmbH
+C0CFC ElectronX design
+C0CFE Thule Group AB
+C0D01 KEEPEN
+C0D02 Rocky Mountain ATV/MC Jake Wilson
+C0D03 MakuSafe Corp
+C0D04 Bartec Auto Id Ltd
+C0D05 Energy Technology and Control Limited
+C0D06 doubleO Co., Ltd.
+C0D07 Datalogic S.r.l.
+C0D08 Datalogic USA, Inc.
+C0D09 Leica Geosystems AG
+C0D0A CATEYE Co., Ltd.
+C0D0B Research Products Corporation
+C0D0C Planmeca Oy
+C0D0D C.Ed. Schulte GmbH Zylinderschlossfabrik
+C0D0E PetVoice Co., Ltd.
+C0D0F Timebirds Australia Pty Ltd
+C0D10 JVC KENWOOD Corporation
+C0D12 Spartek Systems Inc.
+C0D13 MERRY ELECTRONICS CO., LTD.
+C0D14 Merry Electronics (S) Pte Ltd
+C0D15 Spark
+C0D16 Nations Technologies Inc.
+C0D17 Akix S.r.l.
+C0D18 Bioliberty Ltd
+C0D19 C.G. Air Systemes Inc.
+C0D1A Maturix ApS
+C0D1B RACHIO, INC.
+C0D1C LIMBOID LLC
+C0D1D Electronics4All Inc.
+C0D1E FESTINA LOTUS SA
+C0D1F Synkopi, Inc.
+C0D20 SCIENTERRA LIMITED
+C0D21 Cennox Group Limited
+C0D22 Cedarware, Corp.
+C0D23 GREE Electric Appliances, Inc. of Zhuhai
+C0D24 Japan Display Inc.
+C0D25 System Elite Holdings Group Limited
+C0D26 Burkert Werke GmbH & Co. KG
+C0D27 velocitux
+C0D28 FUJITSU COMPONENT LIMITED
+C0D29 MIYAKAWA ELECTRIC WORKS LTD.
+C0D2A PhysioLogic Devices, Inc.
+C0D2B Sensoryx AG
+C0D2C SIL System Integration Laboratory GmbH
+C0D2D Cooler Pro, LLC
+C0D2E Advanced Electronic Applications, Inc
+C0D2F Delta Development Team, Inc
+C0D30 Laxmi Therapeutic Devices, Inc.
+C0D31 SYNCHRON, INC.
+C0D32 Badger Meter
+C0D33 Micropower Group AB
+C0D34 ZILLIOT TECHNOLOGIES PRIVATE LIMITED
+C0D35 Universidad Politecnica de Madrid
+C0D36 XIHAO INTELLIGENGT TECHNOLOGY CO., LTD
+C0D37 Zerene Inc.
+C0D38 CycLock
+C0D3A Frost Solutions, LLC
+C0D3B Lone Star Marine Pty Ltd
+C0D3C SIRONA Dental Systems GmbH
+C0D3D bHaptics Inc.
+C0D3E LUMINOAH, INC.
+C0D3F Vogels Products B.V.
+C0D40 SignalFire Telemetry, Inc.
+C0D41 CPAC Systems AB
+C0D42 TEKTRO TECHNOLOGY CORPORATION
+C0D43 Gosuncn Technology Group Co., Ltd.
+C0D44 Ex Makhina Inc.
+C0D45 Odeon, Inc.
+C0D46 Thales Simulation & Training AG
+C0D47 Shenzhen DOKE Electronic Co., Ltd
+C0D48 Vemcon GmbH
+C0D49 Refrigerated Transport Electronics, Inc.
+C0D4A Rockpile Solutions, LLC
+C0D4B Soundwave Hearing, LLC
+C0D4D Optec, LLC
+C0D4E NIKAT SOLUTIONS PRIVATE LIMITED
+C0D4F Movano Inc.
+C0D50 NINGBO FOTILE KITCHENWARE CO., LTD.
+C0D51 Genetus inc.
+C0D52 DIVAN TRADING CO., LTD.
+C0D53 Luxottica Group S.p.A
+C0D54 ISEKI FRANCE S.A.S
+C0D55 NO CLIMB PRODUCTS LTD
+C0D56 Wellang.Co,.Ltd
+C0D57 Nanjing Xinxiangyuan Microelectronics Co., Ltd.
+C0D58 ifm electronic gmbh
+C0D59 HYUPSUNG MACHINERY ELECTRIC CO., LTD.
+C0D5A Gunnebo Aktiebolag
+C0D5B Axis Communications AB
+C0D5D Stogger B.V.
+C0D5E Pella Corp
+C0D5F SiChuan Homme Intelligent Technology co.,Ltd.
+C0D60 Smart Products Connection, S.A.
+C0D61 F.I.P. FORMATURA INIEZIONE POLIMERI - S.P.A.
+C0D62 MEBSTER s.r.o.
+C0D63 SKF France
+C0D64 Southco
+C0D65 Molnlycke Health Care AB
+C0D66 Hendrickson USA , L.L.C
+C0D67 BLACK BOX NETWORK SERVICES INDIA PRIVATE LIMITED
+C0D68 Status Audio LLC
+C0D69 AIR AROMA INTERNATIONAL PTY LTD
+C0D6A Helge Kaiser GmbH
+C0D6B Crane Payment Innovations, Inc.
+C0D6D DYNAMOX S/A
+C0D6E Look Cycle International
+C0D6F Closed Joint Stock Company NVP BOLID
+C0D70 Kindhome
+C0D71 Kiteras Inc.
+C0D72 Earfun Technology (HK) Limited
+C0D73 iota Biosciences, Inc.
+C0D74 ANUME s.r.o.
+C0D75 Indistinguishable From Magic, Inc.
+C0D76 i-focus Co.,Ltd
+C0D77 DualNetworks SA
+C0D78 MITACHI CO.,LTD.
+C0D79 VIVIWARE JAPAN, Inc.
+C0D7A Xiamen Intretech Inc.
+C0D7B MindMaze SA
+C0D7C BeiJing SmartChip Microelectronics Technology Co.,Ltd
+C0D7D Taiko Audio B.V.
+C0D7E Daihatsu Motor Co., Ltd.
+C0D7F Konova
+C0D80 Gravaa B.V.
+C0D81 Beyerdynamic GmbH & Co. KG
+C0D82 VELCO
+C0D83 ATLANTIC SOCIETE FRANCAISE DE DEVELOPPEMENT THERMIQUE
+C0D84 Testo SE & Co. KGaA
+C0D85 SEW-EURODRIVE GmbH & Co KG
+C0D86 ROCKWELL AUTOMATION, INC.
+C0D87 Quectel Wireless Solutions Co., Ltd.
+C0D89 Nanohex Corp
+C0D8A Simply Embedded Inc.
+C0D8B Software Development, LLC
+C0D8C Ultimea Technology (Shenzhen) Limited
+C0D8D RF Electronics Limited
+C0D8E Optivolt Labs, Inc.
+C0D8F Canon Electronics Inc.
+C0D90 LAAS ApS
+C0D91 Beamex Oy Ab
+C0D92 TACHIKAWA CORPORATION
+C0D93 HagerEnergy GmbH
+C0D95 Hunter Industries Incorporated
+C0D96 NEOKOHM SISTEMAS ELETRONICOS LTDA
+C0D97 Zhejiang Huanfu Technology Co., LTD
+C0D98 E.F. Johnson Company
+C0D99 Caire Inc.
+C0D9A Yeasound (Xiamen) Hearing Technology Co., Ltd
+C0D9B Boxyz, Inc.
+C0D9C Skytech Creations Limited
+C0D9D Cear, Inc.
+C0D9E Impulse Wellness LLC
+C0D9F MML US, Inc
+C0DA0 SICK AG
+C0DA1 Fen Systems Ltd.
+C0DA2 KIWI.KI GmbH
+C0DA3 Airgraft Inc.
+C0DA4 HP Tuners
+C0DA5 PIXELA CORPORATION
+C0DA6 Generac Corporation
+C0DA7 Novoferm tormatic GmbH
+C0DA8 Airwallet ApS
+C0DA9 Inventronics GmbH
+C0DAA Shenzhen EBELONG Technology Co., Ltd.
+C0DAB Efento
+C0DAC ITALTRACTOR ITM S.P.A.
+C0DAE TITUM AUDIO, INC.
+C0DAF Hexagon Aura Reality AG
+C0DB0 Invisalert Solutions, Inc.
+C0DB1 TELE System Communications Pte. Ltd.
+C0DB2 Whirlpool
+C0DB3 SHENZHEN REFLYING ELECTRONIC CO., LTD
+C0DB4 Franklin Control Systems
+C0DB5 Djup AB
+C0DB6 SAFEGUARD EQUIPMENT, INC.
+C0DB7 Morningstar Corporation
+C0DB8 Shenzhen Chuangyuan Digital Technology Co., Ltd
+C0DB9 CompanyDeep Ltd
+C0DBA Veo Technologies ApS
+C0DBB Nexis Link Technology Co., Ltd.
+C0DBC Felion Technologies Company Limited
+C0DBD MAATEL
+C0DBE HELLA GmbH & Co. KGaA
+C0DBF HWM-Water Limited
+C0DC0 Shenzhen Jahport Electronic Technology Co., Ltd.
+C0DC1 NACHI-FUJIKOSHI CORP.
+C0DC2 Cirrus Research plc
+C0DC3 GEARBAC TECHNOLOGIES INC.
+C0DC4 Hangzhou NationalChip Science & Technology Co.,Ltd
+C0DC5 DHL
+C0DC6 Levita
+C0DC7 MORNINGSTAR FX PTE. LTD.
+C0DC8 ETO GRUPPE TECHNOLOGIES GmbH
+C0DC9 farmunited GmbH
+C0DCA Aptener Mechatronics Private Limited
+C0DCB GEOPH, LLC
+C0DCC Trotec GmbH
+C0DCD Astra LED AG
+C0DCE NOVAFON - Electromedical devices limited liability company
+C0DCF KUBU SMART LIMITED
+C0DD0 ESNAH
+C0DD1 OrangeMicro Limited
+C0DD2 Fresh n Rebel B.V.
+C0DD3 Global Satellite Engineering
+C0DD4 KOQOON GmbH & Co.KG
+C0DD5 BEEPINGS
+C0DD6 MODULAR MEDICAL, INC.
+C0DD7 Xiant Technologies, Inc.
+C0DD9 SCHELL GmbH & Co. KG
+C0DDA Minebea Intec GmbH
+C0DDB KAGA FEI Co., Ltd.
+C0DDC AUTHOR-ALARM, razvoj in prodaja avtomobilskih sistemov proti kraji, d.o.o.
+C0DDD Tozoa LLC
+C0DDE SHENZHEN DNS INDUSTRIES CO., LTD.
+C0DDF Shenzhen Lunci Technology Co., Ltd
+C0DE0 KNOG PTY. LTD.
+C0DE1 Outshiny India Private Limited
+C0DE2 TAMADIC Co., Ltd.
+C0DE3 Shenzhen MODSEMI Co., Ltd
+C0DE4 EMBEINT INC
+C0DE5 Ehong Technology Co.,Ltd
+C0DE6 DEXATEK Technology LTD
+C0DE7 Dendro Technologies, Inc.
+C0DE8 Vivint, Inc.
+C0DE9 General Laser GmbH
+C0DEA Kathrein Solutions GmbH
+C0DEB Fitz Inc.
+C0DEC ATEGENOS PHARMACEUTICALS INC
+C0DED Flextronic GmbH
+C0DEE Safety Swim LLC
+C0DEF SING SUN TECHNOLOGY (INTERNATIONAL) LIMITED
+C0DF0 Woncan (Hong Kong) Limited
+C0DF1 iFLYTEK (Suzhou) Technology Co., Ltd.
+C0DF2 Weber-Stephen Products LLC
+C0DF3 hDrop Technologies Inc.
+C0DF4 REEKON TOOLS INC.
+C0DF5 Delta Faucet Company
+C0DF6 Mutrack Co., Ltd
+C0DF7 Hangzhou Zhaotong Microelectronics Co., Ltd.
+C0DF8 Chengdu CSCT Microelectronics Co., Ltd.
+C0DF9 Belusun Technology Ltd.
+C0DFA Shenzhen Matches IoT Technology Co., Ltd.
+C0DFB Beidou Intelligent Connected Vehicle Technology Co., Ltd.
+C0DFC SOJI ELECTRONICS JOINT STOCK COMPANY
+C0DFD BH Technologies
+C0DFE Haptech, Inc.
+C0DFF WaveRF, Corp.
+C0E00 SHENZHEN SOUNDSOUL INFORMATION TECHNOLOGY CO.,LTD
+C0E01 Wuhu Mengbo Technology Co., Ltd.
+C0E02 PROSYS DEV LIMITED
+C0E03 Shenzhen eMeet technology Co.,Ltd
+C0E04 Doro AB
+C0E05 SUREPULSE MEDICAL LIMITED
+C0E06 iodyne, LLC
+C0E07 Pinpoint GmbH
+C0E08 Heinrich Kopp GmbH
+C0E09 Evolutive Systems SL
+C0E0B Sounding Audio Industrial Ltd.
+C0E0C Yuanfeng Technology Co., Ltd.
+C0E0D FrontAct Co., Ltd.
+C0E0F SenseWorks Tecnologia Ltda.
+C0E10 Eko Health, Inc.
+C0E11 Wanzl GmbH & Co. KGaA
+C0E12 CLEVER LOGGER TECHNOLOGIES PTY LIMITED
+C0E13 ASYSTOM
+C0E14 Heilongjiang Tianyouwei Electronics Co.,Ltd.
+C0E15 Eastern Partner Limited
+C0E16 Xiamen RUI YI Da Electronic Technology Co.,Ltd
+C0E17 Ad Hoc Electronics, llc.
+C0E18 Hangzhou Microimage Software Co.,Ltd.
+C0E19 Hive-Zox International SA
+C0E1A Sensovo GmbH
+C0E1B Time Location Systems AS
+C0E1C SHENZHEN DIGITECH CO., LTD
+C0E1D Capte B.V.
+C0E1E 9512-5837 QUEBEC INC.
+C0E1F Blecon Ltd
+C0E20 CFLAB TEKNOLOJI TICARET LIMITED SIRKETI
+C0E21 FOGO
+C0E22 HITO INC
+C0E23 MS kajak7 UG (limited liability)
+C0E24 Avedis Zildjian Co.
+C0E25 Hangzhou Hikvision Digital Technology Co., Ltd.
+C0E26 LIHJOEN SPEED METER CO., LTD.
+C0E27 NextSense, Inc.
+C0E28 PatchRx, Inc.
+C0E29 Flipper Devices Inc.
+C0E2A Huizhou Foryou General Electronics Co., Ltd.
+C0E2B JE electronic a/s
+C0E2C 9313-7263 Quebec inc.
+C0E2D ECARX (Hubei) Tech Co.,Ltd.
+C0E2E NIHON KOHDEN CORPORATION
+C0E2F ONWI
+C0E30 Primax Electronics Ltd.
+C0E31 AlphaTheta Corporation
+C0E32 PACIFIC INDUSTRIAL CO., LTD.
+C0E33 Crescent NV
+C0E34 Vermis, software solutions llc
+C0E35 SNAPPWISH LLC
+C0E36 Cousins and Sears LLC
+C0E37 CESYS Gesellschaft für angewandte Mikroelektronik mbH
+C0E38 SLOC GmbH
+C0E39 IRES Infrarot Energie Systeme GmbH
+C0E3A OFIVE LIMITED
+C0E3B Swift IOT Tech (Shenzhen) Co., LTD.
+C0E3C Viselabs
+C0E3D Walmart Inc.
+C0E3E VANBOX
+C0E3F Wiser Devices, LLC
+C0E40 WKD Labs Ltd
+C0E41 Asustek Computer Inc.
+C0E42 Z-ONE Technology Co., Ltd.
+C0E43 InnoVision Medical Technologies, LLC
+C0E44 QUANTATEC
+C0E45 Filo Srl
+C0E46 SOUNDUCT
+C0E47 Hosiden Besson Limited
+C0E48 KARLUNA MUHENDISLIK SANAYI VE TICARET ANONIM SIRKETI
+C0E49 Deone (Shanghai) Communication & Technology Co., Ltd
+C0E4A Nitto Denko Corporation
+C0E4B PUDSEY DIAMOND ENGINEERING LIMITED
+C0E4C Luxshare Precision Industry Co., Ltd.
+C0E4D Brooksee, Inc.
+C0E4E QSC, LLC
+C0E4F eBet Gaming Sytems Pty Limited
+C0E50 Zhejiang Desman Intelligent Technology Co., Ltd.
+C0E51 Dyaco International Inc.
+C0E52 Aquana, LLC
+C0E53 MINIRIG
+C0E54 After Technologies AS
+C0E55 New Cosmos Electric Co., Ltd.
+C0E56 INEPRO Metering B.V.
+C0E57 Altina Inc.
+C0E58 Urban Armor Gear, LLC
+C0E59 Loewe Technology GmbH
+C0E5A OmniWave Microelectronics Shanghai Co., Ltd
+C0E5B Wuhu Hongjing Electronic Co.,Ltd
+C0E5C Rocoto Ltd
+C0E5D L.T.H. Electronics Limited
+C0E5E SHAPER TOOLS, INC.
+C0E5F Ruptela
+C0E60 Ant Group Co., Ltd.
+C0E61 Queclink Wireless Solutions Co., Ltd.
+C0E62 GOKI PTY LTD
+C0E63 LAST LOCK INC.
+C0E64 HuiTong intelligence Company Limited
+C0E65 Daikin Industries, LTD
+C0E66 Shenzhen Baseus Technology Co., Ltd.
+C0E67 NEXT DEVICES LTDA
+C0E69 Megatronix (Beijing) Technology Co., Ltd
+C0E6A Hyena Inc.
+C0E6B Shenzhen Goodocom Information Technology Co., Ltd.
+C0E6C RIGH, INC.
+C0E6F OpConnect, Inc.
+C0E70 Powerstick.com
+C0E71 ENABLEWEAR LLC
+C0E73 Adventures of the Persistently Impaired (and other tales) Limited
+C0E74 Rocky Radios LLC
+C0E75 Le Touch (Shenzhen) Electronics Co., Ltd.
+C0E76 Guangdong Nanguang Photo&Video Systems Co., Ltd.
+C0E77 MOBILE TECH, INC.
+C0E78 HONG KONG COMMUNICATIONS COMPANY LIMITED
+C0E79 Neptune First OU
+C0E7A Vivago Oy
+C0E7B Circular
+C0E7C final Inc.
+C0E7D Jiangsu XinTongda Electric Technology Co.,Ltd.
+C0E7E Archon Controls LLC
+C0E7F SZR-Dev UG
+C0E80 IQNEXXT Solutions GmbH
+C0E81 Guangdong Hengqin Xingtong Technology Co.,ltd.
+C0E82 CHEVALIER TECH LIMITED
+C0E83 SPRiNTUS GmbH
+C0E84 Tymphany HK Ltd
+C0E85 TigerLight, Inc.
+C0E86 Mercury Marine, a division of Brunswick Corporation
+C0E87 OpenTech Alliance, Inc.
+C0E88 Skewered Fencing, LLC
+C0E89 Brudden
+C0E8A Tele-Radio i Lysekil AB
+C0E8B Allgon AB
+C0E8C Gopod Group Holding Limited
+C0E8D Celebrities Management Private Limited
+C0E8E Nobest Inc
+C0E8F Avetos Design LLC
+C0E90 RainMaker Solutions, Inc.
+C0E91 Identita Inc.
+C0E92 Glutz AG
+C0E93 MIV ELECTRONICS, LTD
+C0E94 Tactrix
+C0E95 Viaanix, Inc.
+C0E96 SCSK Corporation
+C0E97 kokoromil Inc.
+C0E98 Chromatic Inc.
+C0E99 Medibound, Inc.
+C0E9A Scanbro OU
+C0E9B Panasonic Automotive Systems Co., Ltd.
+C0E9C Andrews & Arnold Ltd
+C0E9D Audinor ApS
+C0E9E Travelxp India Private Limited
+C0E9F Owlet Baby Care Inc.
+C0EA0 ENLESS WIRELESS
+C0EA1 Culligan International Company
+C0EA2 QIKCONNEX LLC
+C0EA3 OLIS ELECTRONICS, LLC
+C0EA4 BiTECH Automotive (Wuhu) Co.,Ltd
+C0EA6 AMG Lab LLC
+C0EA7 BrickXter GmbH
+C0EA8 Dongguan Trangjan Industrial Co., Ltd
+C0EA9 Makichie Co., Ltd.
+C0EAB STEYR Sport GmbH
+C0EAC Dynetrex Solutions Inc.
+C0EAD OPTRON Co., Ltd.
+C0EAE BHClears Microelectronics (Shanghai) Co., Ltd.
+C0EAF Unfolded Circle ApS
+C0EB0 FactorySense
+C0EB1 WearNex Limited
+C0EB2 PRADCO Outdoor Brands
+C0EB3 Zucchetti Axess
+C0EB4 BLUEFIN DATA, LLC
+C0EB5 Preseed Japan Corporation
+C0EB6 Server Products, Inc.
+C0EB7 Embedded Solutions LLC
+C0EBA THERMY LTD
+C0EBB Asahi Denso Co.,Ltd.
+C0EBC GP Acoustics International Limited
+C0EBD Tongfang Health Technology (Beijing) Co., Ltd.
+C0EBE Deity Acoustic Technology Co.
+C0EBF Schulte-Schlagbaum AG
+C0EC0 WEST inx Ltd.
+C0EC1 Crossdoor
+C0EC2 High Entropy, LLC
+C0EC3 Herschel Infrared Ltd
+C0EC4 PACIFIC MARINE BATTERIES PTY. LIMITED
+C0EC5 Alibaba (China) Co., Ltd.
+C0EC6 AuthGate B.V.
+C0EC7 Canyon Bicycles GmbH
+C0EC8 Codie LLC
+C0EC9 NeuroPace Inc
+C0ECA NexRev LLC
+C0ECB Zhong Shan City Richsound Electronic Industrial Ltd.
+C0ECC Shenzhen NEOECO Technology Co., Ltd.
+C0ECD Nature Inc.
+C0ECE Guangzhou Honor Microelectronic Co.,Ltd.
+C0ECF GGEC America, Inc.
+C0ED0 Gibson, Inc.
+C0ED1 VINYL MATT MEDIA LIMITED
+C0ED2 SHENZHEN BESTWAY ELECTRONICS CO.,LTD
+C0ED3 Lichens Innovation inc.
+C0ED4 Goerdyna Group Co., Ltd
+C0ED5 Relish Technologies Limited
+C0ED6 Quintessential Design, Inc.
+C0ED7 CS INSTRUMENTS GmbH & Co.KG
+C0ED8 DORAN MFG. LLC
+C0ED9 Overhead Door Corporation
+C0EDA Kodira GmbH
+C0EDB ShenZhen BoYiChuangXin
+C0EDC Shenzhen Zoqin Technology Co., Ltd.
+C0EDD Ceridwen Limited
+C0EDE Sony Honda Mobility Inc.
+C0EDF Dynaudio A/S
+C0EE0 MAERSK CONTAINER INDUSTRY A/S
+C0EE1 MA MICRO LIMITED
+C0EE2 shenzhen hongever technology Co,. Ltd
+C0EE3 TAMRON Co., Ltd.
+C0EE4 CAPTEMP, LDA
+C0EE5 Ambient Life Inc.
+C0EE6 NOCTRIX HEALTH, INC
+C0EE7 RICKARD AIR DIFFUSION (PTY) LTD
+C0EE8 SG Armaturen AS
+C0EE9 PIXEL TI IND. E COM PROD ELETRONICOS
+C0EEA Core Devices LLC
+C0EEB Fujita Electric Works, Ltd
+C0EEC Willow Laboratories, Inc.
+C0EED BBC Bircher AG
+C0EEE ELLEA INGEGNERIA SRL UNIPERSONALE
+C0EEF Q42 Internet B.V.
+C0EF0 Seaward Electronic
+C0EF1 Wuxi Does IOT Co., Ltd
+C0EF3 Monil AS
+C0EF5 LS ELECTRIC Co., Ltd.
+C0EF6 Shenzhen Cyber Innovation Technology Co., Ltd.
+C0EF7 Trackonomy Systems, Inc.
+C0EF8 IoT Solutions Malta Limited
+C0EF9 Aseptico, Inc.
+C0EFA Sensear Pty Ltd
+C0EFB BLUEPROVIDERZ LLC
+C0EFC Jano Life Inc.
+C0EFD PRIMES GmbH
+C0EFE Teledyne Instruments, Inc.
+C0EFF Healthcare Technology Limited
+C0F00 TRACERCO LIMITED
+C0F01 HAPPLABS SOFTWARE PRIVATE LIMITED
+C0F02 GE HEALTHCARE TECHNOLOGIES INC.
+C0F03 Olibra LLC
+C0F04 Lumen Labs (HK) Ltd
+C0F05 SHENZHEN GWSTAI TECHNOLOGY CO.,LTD
+C0F06 SHENZHEN POWEROAK NEWENER CO., LTD
+C0F07 Tech OVN Private Limited
+C0F08 Lezyne USA Inc.
+C0F09 ANC CHINA LIMITED
+C0F0A LION GROUP, INC.
+C0F0B Brightway Innovation Intelligent Technology (Suzhou) Co., Ltd.
+C0F0C Hitachi Industrial Equipment Systems Co.,Ltd.
+C0F0D Maennl Elektronik GmbH
+C0F0E IDEATRONIK Limited Liability Company
+C0F0F caive Inc.
+C0F10 ShenZhen Doctors of Intelligence & Technology Co.,Ltd
+C0F11 Deep and Steep LLC
+C0F12 Endur ID, Inc.
+C0F13 Freshape SA
+C0F14 PreEvnt, LLC
+C0F15 Oval Corporation
+C0F16 ADHD Friendly co.Ltd
+C0F17 RORENTECH Co., Ltd.
+C0F18 iKeyless, LLC
+C0F19 Shenzhen SuperSound Technology Co.,Ltd
+C0F1A FLO SCIENCES, LLC
+C0F1B PalatiumCare LLC
+C0F1C Edge Semiconductors Inc.
+C0F1D ZIMMERMANN PV-Steel Group GmbH & Co. KG
+C0F1E Yolni Inc.
+C0F1F Ninebot (Changzhou) Tech Co., Ltd.
+C0F20 Beijing Spring Creation Technology Co., Ltd.
+C0F21 Rokk Limited
+C0F22 ONESPACE TECHNOLOGIES (PTY) LTD
+C0F23 Yuquan Semiconductor (Xiamen) Co., Ltd.
+C0F24 Easy Measure Co., Ltd.
+C0F25 Sichuan Changhong Neonet Technologies Co.,Ltd.
+C0F26 Centromere Holding B.V.
+C0F27 Global Link Distribution Corp.
+C0F28 Amp Fit Israel LTD
+C0F29 Trezor Company s.r.o.
+C0F2A KELLER Druckmesstechnik AG
+C0F2B ElitEngineering LLC
+C0F2C Vision Group Inc.
+C0F2D ClipsClips LLC
+C0F2E BRITZ INTERNATIONAL CO.,LTD
+C0F2F ThingCo Limited
+C0F30 Opal Camera, Inc.
+C0F31 TECHNOLOGIES FOR FREERIDE s.r.o
+C0F32 FLINTEC UK LIMITED
+C0F33 TETNET
+C0F34 NINGBO SHARKWARD ELECTRONICS CO.,LTD
+C0F35 Audeze LLC
+C0F36 NODER Joint Stock Company
+C0F37 Schueco International KG
+C0F38 GILL INSTRUMENTS LIMITED
+C0F39 Seitron Spa
+C0F3A Southern Audio Services, Inc
+C0F3B SANWA NEWTEC CO.,LTD.
+C0F3C Mobile Technology Solutions LLC
+C0F3D Vitio Medical S.L.
+C0F3E Salyx Medical Inc.
+C0F3F Landig + Lava GmbH & Co. KG
+C0F40 Health Data Insight C.I.C.
+C0F41 BONX INC.
+C0F42 LINKEDCHIP TECHNOLOGY INC
+C0F43 12mm Health Technology (Hainan) Co., Ltd.
+C0F44 MAVERICK ENERGY SOLUTIONS INTERNATIONAL,INC
+C0F45 Tactica Defense LLC
+C0F46 Huizhou Meicanxin Electronics Technology Co.,Ltd
+C0F47 Lodestar Technology Inc.
+C0F49 IYO INC.
+C0F4A Mitsubishi Motors Corporation
+C0F4B desamisCo.,Ltd.
+C0F4C JL WORLD CORPORATION LIMITED
+C0F4D Qulinda AB
+C0F4E Ningbo Dooya Mechanic & Electronic Technology Co., Ltd
+C0F4F G-Vision GmbH
+C0F50 Lantern Innovations Incorporated
+C0F51 ebm-papst Mulfingen GmbH & Co. KGaA & Co. KG
+C0F52 Shenzhen Yunke Intelligent Co.Ltd
+C0F53 Fledt & Meiton Marin AB
+C0F54 ContiTech Deutschland GmbH
+C0F55 Sensoteq Ltd
+C0F56 Astute Access Group Limited
+C0F57 Silverlake Technologies
+C0F58 Shenzhen Guo-link Technology Co.,Ltd.
+C0F59 Silicon Vandals PTY LTD
+C0F5A Vibe Energy B.V.
+C0F5B shanghai fudan electronics group company Co. Ltd
+C0F5C Micro Technology Services, Inc.
+C0F5D Leapcraft ApS
+C0F5E WUXI WEIDA INTELLIGENT ELECTRONICS CO.,LTD.
+C0F5F ROBSON SRL
+C0F61 HyolimXE Co., Ltd.
+C0F62 Kehwin Technologies Co. Ltd.
+C0F63 WATTER, Inc.
+C0F64 SafeNow GmbH
+C0F65 CZV, Inc
+C0F66 BIGREDBEE, LLC
+C0F67 White Eagle Sonic Technologies, Inc.
+C0F68 Navico
+C0F69 Ancoe Industry Corporation
+C0F6A Roam Devices LLC
+C0F6B Skywalk Inc.
+C0F6C Biogents AG
+C0F6D MODRETRO, INC.
+C0F6E iSi Wearable Safety GmbH
+C0F6F onanoff limited
+C0F70 TECHFLITTER SOLUTIONS PRIVATE LIMITED
+C0F71 PIRITIZ LLC
+C0F72 FLORLINK, INC.
+C0F73 Keycafe Inc.
+C0F74 Sperry Labs LLC
+C0F75 Senseonics, Incorporated
+C0F76 simatec ag
+C0F77 CROSS BRAIN CO.,Ltd.
+C0F78 Also, Inc.
+C0F79 Walter Mueller Inc. for Industrial Electronics
+C0F7A SHENZHEN GUANG QI GUO CHUANG TECHNOLOGY CO.,LTD
+C0F7B SKYROAM, INC.
+C0F7C Polk Audio
+C0F7D eQ-3 AG
+C0F7E shenzhen Holyiot Technology Co.,Ltd
+C0F7F Badass eBikes GmbH
+C0F80 Hydro Electronic Devices, Inc.
+C0F81 IN Phase International lTD
+C0F82 Amon Co.Ltd.
+C0F83 Calpeda S.p.A.
+C0F84 KT Micro, Inc.
+C0F85 Hangzhou Sciener Smart Technology Co., Ltd.
+C0F86 Lakecrest Pty Ltd
+C0F87 Anacove Inc.
+C0F88 Kohler Ventures, Inc.
+C0F89 STOREIO TECHNOLOGIES LTD
+C0F8A Innogando S.L.
+C0F8B A.Y. McDonald Mfg. Co.
+C0F8C ROYAL PARTS CO.,LTD
+C0F8D JUREN CO., LTD.
+C0F8E Biceek Inc
+C0F8F SIGNUM INTELLIGENCE LTD
+C0F90 MOBI7 TECNOLOGIA EM MOBILIDADE S.A.
+C0F91 Valostra Digital Ventures LLP
+C0F92 Ethos Group, Inc.
+C0F93 Aktiebolaget Ebeco
+C0F94 IDX Company, Ltd.
+C0F95 Dongguang Huasoo Automation Technology Company Limited
+C0F96 SEIKOIST, INC
+C0F97 SPX Aids to Navigation Oy
+C0F98 Fitnexa Inc
+C0F99 DEZINE GROUP LLC
+C0F9A Eiritsu Electronics Industry Co., Ltd.
+C0F9B Hanshow Technology Co.,Ltd.
+C0F9C WePower Technologies LLC
+C0F9D IRTrans GmbH
+C0F9E Hibino Corporation
+C0F9F Seiko Future Creation Inc.
+C0FA0 DP IOT
+C0FA1 PALRED RETAIL PRIVATE LIMITED
+C0FA2 BIA NEUROSCIENCE INC.
+C0FA3 B.E.G. Brueck Electronic GmbH
+C0FA4 Nice Spa
+C0FA5 Avanos Medical, Inc.
+C0FA6 Ugreen Group Limited
+C0FA7 spheretek japan
+C0FA8 Senti Technologies Private Limited
+C0FA9 Ranch Systems, Inc.
+C0FAA Suzhou Fanxi Technology Co., Ltd.
+C0FAB Geo Radar AI Private Limited
+C0FAC Flitsmeister B.V.
+C0FAD The AI Toy Company
+C0FAE Capacite
+C0FAF Terasite Technologies
+C0FB0 General Resistance, LLC
+C0FB1 Avivomed Inc.
+C0FB2 PLAUD Inc.
+C0FB3 Hooked Society Oy Ltd
+C0FB4 StoneDevices
+C0FB5 Hangzhou Nano IC Technologies Co,. Ltd
+C0FB6 TQ-Systems GmbH
+C0FB7 Hapn Holdings, LLC
+C0FB8 SITERWELL ELECTRONICS CO.,LIMITED
+C0FB9 Shenzhen Mutual Technology Co., Ltd
+C0FBA Cosonic Intelligent Technologies Co., Ltd.
+C0FBB Rollease Acmeda, Inc.
+C0FBC ATANS TECHNOLOGY INC.
+C0FBD Locus Robotics Corp.
+C0FBE TaigaIoT
+C0FBF Tridentify AB
+C0FC0 Littlebird Connected Care, Inc.
+C0FC1 Air Automotive tracking Inc.
+C0FC2 ISSPRO, INC
+C0FC3 Shenzhen Jimi loT Co.,Ltd
+C0FC4 FulScience Automotive Electronics Co., Ltd.
+C0FC5 Hypershell Co., Ltd
+C0FC6 ASD Lighting PLC
+C0FC7 Pharox B.V.
+C0FC8 Eforthink Technology Co., Ltd.
+C0FC9 Zirbel Bike GmbH
+C0FCA Legato Audio, Inc.
+C0FCB Biocorp Production
+C0FCC Neurotherapeutics Ltd
+C0FCD Wimate Technology Solutions Pvt Ltd
+C0FCE NOJA Power
+C0FCF Nestlab AS
+C0FD0 Stark Future SL
+C0FD1 Auranova LLC
+C0FD2 Domteknika S.A
+C0FD3 YDIIT Co., Ltd
+C0FD4 QRITAGYA LLP
+C0FD5 Telemacy Ltd
+C0FD6 LIOTYS
+C0FD7 Hondata, Inc.
+C0FD8 SIVA Inotec Limited
+C0FD9 REMDEVICE S.R.L.
+C0FDA NIVELCO PROCESS CONTROL CO.
+C0FDC Beijing Hongsi Electronic Technology Co.,Ltd.
+C103A FOSS Analytical A/S
+C103D Blahaj Ltd
+C103E Nextorage Corporation
+C103F infyni
+C1040 Raspberry Pi
+C1041 Shenzhen Huasheng Jiaye Technology Co., Ltd
+C1042 Namara Water Technologies, Inc
+C1043 Shanghai Holychip Electronic Co., Ltd.
+C1044 Rotarex S.A.
+C1045 VOTRONIC Elektronik-Systeme GmbH
+C1046 EXELIO S.R.L.
+C1047 Yamaha Motor eBike Systems GmbH
+C1048 Ferrari s.p.a.
+C1049 Anhui Ubico Advanced Manufacture Co., Ltd.
+C104A Mueller-BBM Rail Technologies GmbH
+C104B Yoto Limited
+C104C LAUMAS Elettronica S.r.l.
+C104D BUND MEDIA PTY. LTD.
+C104E LSC Control Systems Pty Ltd
+C104F Safety Lighting Research Pty Ltd
+C1050 Hangzhou Sneuro Medical Co., Ltd.
+C1051 UnlimitedIRL LLC
+C1052 CHOZEN International CO., LTD.
+C1053 Sensorworx, Inc.
+C1054 Romcor Pty Ltd
+C1055 NewNet, Inc.
+C1056 CLM-Solutions
+C1057 RSA Security LLC
+C1058 Gravity (Shenzhen)Space Technology Co., Ltd
+C1059 Shenzhen Shuye Technology Co.,Ltd.
+C105A ArjoHuntleigh AB
+C105B Fairbanks Scales Inc.
+C105C YANMAR HOLDINGS CO., LTD.
+C105D Williams Sound, LLC
+C105E Zuuka Limited
+C105F Chip-pump Microelectronics
+C1060 TOMOE VALVE CO.,LTD
+C1061 VCS Vision Control Solutions GmbH
+C1062 Framason Audio S.A
+C1063 Field Line Automation Ltd
+C1064 Shearwater Research Inc.
+C1065 HIGH HIT ENTERPRISE CO., LTD.
+C1066 Algiz AS
+C1067 Shenzhen FHX Precision Hardware & Plastic Co., Ltd.
+C1068 Hotron Co., Ltd.
+C1069 Remoticom B.V.
+C106A OSKEY
+C106B GORDON MURRAY GROUP LIMITED
+C106C Global Electronics
+C106D Rokstar Holdings Limited
+C106E STRYDE LIMITED
+C106F Prosaris Solutions Ltd.
+C1070 TLV Co.,LTD.
+C1071 IZYBAT
+C1072 ALTESSA SOLUTIONS INC.
+C1073 Hong Kong Future lntelligent Technology Co., Limited
+C1074 CenTrak, Inc.
+C1075 TM-TECHNOLOGIES, JSC
+C1076 ALPHADIF
+C1077 Shenzhen Muyu Technology Co., Ltd.
+C1078 augment AI Inc.
+C1079 Digimax Innovative Products LTD.
+C107A CodaHD LLC
+C107B E.J. Brooks Company
+C107C Martin.Care GmbH
+C107D IMPACT-BZ LTD
+C107E Belford investment holdings pty ltd
+C107F Anton Paar ConsumerTec GmbH
+C1080 Knit Sound Company
+C1081 Australis Scientific Pty Ltd.
+C1082 AIR PRODUCTS AND CHEMICALS, INC.
+C1083 SYSTEM LOCO LTD
+C1084 24x8, LLC
+C1085 FUTURE INTELLIGENCE TECHNOLOGY SINGAPORE PTE. LTD.
+C1086 M3SH TECHNOLOGY INC.
+C1087 Matisse Interactif inc.
+C1088 Sesame AI, Inc.
+C1089 DEER MANAGEMENT SYSTEMS, LLC
+C108A Grayhill Inc.
+C108B PERUN TECH SP. Z O.O.
+C108C Tiny Displays Inc.
+C108D DEWINE Labs GmbH
+C108E Industrial Computing Limited
+C108F SkyCell AG
+C1090 NAGANO KEIKI CO., LTD.
+C1091 COSEL ELEKTRONIK OTOMASYON SISTEMLERI SANAYI VE TICARET LIMITED SIRKETI
+C1092 BXB DIGITAL PTY LIMITED
+C1093 Mindspire Limited
+C1094 Personal Products Co., Ltd.
+C1095 CardiaMetrics
+C1096 Aktv8 LLC
+C1097 Knox Associates, Inc.
+C1098 smart-TEC GmbH & Co. KG
+C1099 Selco GmbH
+C109A MONNIT CORPORATION
+C109B Tensoli GmbH
+C109C KIBLE
+C109D terumo
+C109E SHIBAURA ELECTRONICS CO., LTD.
+C109F Shenzhen Hali-Power Industrial Co., Ltd.
+C10A0 inContAlert GmbH
+C10A1 flexlog GmbH
+C10A2 Audio Research Corporation
+C10A3 BQT Solutions (NZ) Limited
+C10A4 RAPIDISE TECHNOLOGY PRIVATE LIMITED
+C10A5 Cebreo Medical A/S
+C10A6 Lightnovo ApS
+C10A7 Pedigree Technologies, LLC
+C10A8 Zhejiang Wanyou Intelligent Technology Co., Ltd.
+C10A9 Mallow
+C10AA Sigenergy Technology Co., Ltd.
+C10AB ObjectSpectrum, LLC
+C10AC ATsens Co.,Ltd.
+C10AD CoreHW Semiconductor Oy
+C10AE Raycon Inc.
+C10AF Hangzhou SDIC Microelectronics Inc.
+C10B0 VSC Synapse LLC
+C10B1 Senops Tracker, LLC
+C10B2 Shenzhen Xunzong Zhilian Technology Co., Ltd.
+C10B3 HOSEOTELNET Co., Ltd.
+C10B4 Solabs Technology (HK) Co., Limited
+C10B5 SpartanLync Technologies Corp.
+C10B6 SHENZHEN CHINA MICRO SEMICON CO.,LIMITED
+C10B7 Fosilicon Co., Ltd
+C10B8 Palarum LLC
+C10B9 CYNC Labs, Inc.
+C10BA Noble HiFi, LLC
+C10BB VERGESENSE INC
+C10BC Harley-Davidson Motor Company
+C10BD Variowell Development GmbH
+C10BE UNIVERSAL REMOTE CONTROL, INC.
+C10BF All Inspire Health, Inc.
+C10C0 Minda Corporation Ltd
+C10C1 Shenzhen ECO-NEWLEAF CO., LTD
+C10C2 SainStore Technology Co., Ltd.
+C10C3 TECH FASS s.r.o.
+C10C4 OPICA GmbH
+C10C5 Cardinal Scale Mfg
+C10C6 Piscisea Tech Inc
+C10C7 CHIYODA TECHNOL CORPORATION
+C10C8 mylife Diabetes Care AG
+C10C9 Tractian Technologies Inc.
+C10CA FairPhone B.V
+C10CB The90, Inc.
+C10CC Linde GmbH
+C10CD Kumho Tire
+C10CE Inito Health Inc.
+C10CF Tempur World, LLC
+C10D0 Band24, LLC
+C10D1 Acer Inc.
+C10D2 Hehku Company Oy
+C10D3 AGCO Corporation
+C10D4 Victor Hasselblad AB
+C10D5 IntelliDesign Pty Ltd
+C10D6 UltronSMART Inc.
+C10D7 Arashi Vision Inc.
+C10D8 Westfalen Aktiengesellschaft
+C10D9 Liebherr-Hausgeraete GmbH
+C10DA SKAIChips Co.,Ltd
+C10DB SZ Avinox Innovation Co., Ltd.
+C10DC Spectra Precision (Kaiserslautern) GmbH
+C10DD Triumph Designs Ltd
+C10DE Gastron Co.,Ltd
+C10DF Hawkeye Surgical Lighting LLC
+C10E0 Arnold & Richter Cine Technik GmbH & Co. Betriebs KG
+C10E1 Neurable, Inc
+C10E2 CAREHAWK INC.
+C10E3 Vybe Audio LLC
+C10E4 Smart Technologies ULC
+C10E5 Durin, inc.
+C10E6 KWANG YANG MOTOR CO., LTD.
+C10E7 Placenet Internet of Places S.L.
+C10E8 Liontron GmbH & Co. KG
+C10E9 Hankook Tire & Technology Co., Ltd.
+C10EA Guangdong Youhong Medical Technology Co.,Ltd
+C10EB Fontaine Fifth Wheel Company
+C10EC ZELP LTD
+C10ED BRITA SE
+C10EE Shanghai XYLink Limited Corporation
+C10EF Keto-Check Inc.
+C10F0 RFID N PRINT PTY LTD
+C10F1 Ralston Instruments, LLC
+C10F2 CHIGEE TECHNOLOGY CO., LTD.
+C10F3 EURODIMA GmbH & CoKG
+C10F4 SUPERARK LTD
+C10F5 Shenzhen DeepX Technology Co., Ltd.
+C10F6 Pressure Systems International, Inc.
+C10F7 HEX INNOVATE (UK) LIMITED
+C10F8 IONLINE INTERNET SERVICE PROVIDER
+C10F9 Even Realities Ltd.
+C10FA QPlay Ltd
+C10FB Hydratune Australia Pty Ltd
+C10FC CITECH CO.,LTD.
+C10FD Neurabody Inc.
+C10FE Daisen Electronic Industrial Co., Ltd.
+C10FF Sonus Faber spa
+C1100 miThings
+C1101 Nearfaces UG (haftungsbeschränkt)
+C1102 Temple Private Limited
+C1103 BRISANT SECURE LTD
+C1104 Daiichi Elektronik Sanayi ve Ticaret. A.S.
+C1105 Cirrus Design Corporation
+C1106 Flicfit inc.
+C1107 Optrel AG
+C1108 BEMER Int. AG
+C1109 Hamodaz Corporation
+C110A OnRace Motorsports
+C110B SIGMA CORPORATION
+C110C rescuetrack GmbH
+C110D ARETA AI INC.
+C110E Gigawit Electronics LTD
+C110F Nylint, LLC
+C1110 Hamaton Inc.,
+C1111 RAPSODO PTE. LTD.
+C1112 JustTec GmbH
+C1113 ONXMAPS, INC
+C1114 Metabowerke GmbH
+C1115 Thermia Aktiebolag
+C1116 ALLRA LIMITED
+C1117 Tive, Inc.
+C1118 Villeroy & Boch AG
+C1119 TSUKURUBAI, LIMITED LIABILITY COMPANY
+C111A BOKE Drivers Co., Ltd.
+C111B DIGITANIMAL S.L.
+C111C Techavtomatica
+C111D Commodore International Corporation
+C111E DS TAGS Group B.V.
+C111F iAppliance Inc.
+C1120 PI-CRYSTAL INC.
+C1121 ennos ag
+C1122 FUSE BLUEJAY LIMITED
+C1123 Hudl, Inc.
+C1124 DOLLAR JUDGE INC
+C1125 Wavarts Technologies, Co., Ltd
+C1126 Hakemann GmbH & Co. KG
+C1127 Permobil AB
+C1128 NIC IMPEX
+C1129 I.T.O. Vaarwegmarkering B.V.
+C112A Flowil International Lighting (Holding) B.V.
+C112B IXI Eyewear Oy
+C112C mees audio technology., co.ltd.
+C112D Aktiia SA
+C112E Oticon Medical AB
+C112F SECANDA Systems AG
+C1130 Pi Variables, Inc.
+C1131 Chirp Innovation, LLC
+C1132 Nicrew Technology Co., Limited
+C1133 THEKEEON Co., Ltd.
+C1134 Barksdale, Inc.
+C1135 Shenzhen GetD Technology Co.,Ltd.
+C1136 Loop
+C1137 Eberlein Innovations EOOD
+C1138 Crane Aerospace & Electronics
+C1139 NaturalCycles Nordic AB
+C113A Celadon, Inc.
+C113B ONiO AS
+C113C SOTI INC.
+C113D Venndelta Pty Ltd
+C113E Westinghouse Air Brake Technologies Corporation
+C113F Dreamarea Inc.
+C1140 WEGZWEI GmbH
+C1141 AXsensor AB (publ)
+C1142 Eight Sleep Inc.
+C1143 Shenzhen HJT Electronics Co., Ltd.
+C1144 GENXUNITED HOLDINGS INC.
+C1145 Hon Hai Precision Ind. Co., Ltd.
+C1146 Murray Blair Pty Ltd
+C1147 NESTLE PURINA PETCARE COMPANY
+C1148 Revelyst, Inc.
+C1149 ITOKI CORPORATION
+C114A ASIMUT SOFTWARE ApS
+C114B Triciti Coverage LLC
+C114C Acin Instrumenten B.V.
+C114D LightingSoft AG
+C114E AutoStoa LLC
+C114F Electronic Silk Road (Shenzhen) Tech Co., Ltd
+C1150 Kaz USA, Inc.
+U1800 GAP
+U1801 GATT
+U1802 Immediate Alert
+U1803 Link Loss
+U1804 Tx Power
+U1805 Current Time
+U1806 Reference Time Update
+U1807 Next DST Change
+U1808 Glucose
+U1809 Health Thermometer
+U180A Device Information
+U180D Heart Rate
+U180E Phone Alert Status
+U180F Battery
+U1810 Blood Pressure
+U1811 Alert Notification
+U1812 Human Interface Device
+U1813 Scan Parameters
+U1814 Running Speed and Cadence
+U1815 Automation IO
+U1816 Cycling Speed and Cadence
+U1818 Cycling Power
+U1819 Location and Navigation
+U181A Environmental Sensing
+U181B Body Composition
+U181C User Data
+U181D Weight Scale
+U181E Bond Management
+U181F Continuous Glucose Monitoring
+U1820 Internet Protocol Support
+U1821 Indoor Positioning
+U1822 Pulse Oximeter
+U1823 HTTP Proxy
+U1824 Transport Discovery
+U1825 Object Transfer
+U1826 Fitness Machine
+U1827 Mesh Provisioning
+U1828 Mesh Proxy
+U1829 Reconnection Configuration
+U183A Insulin Delivery
+U183B Binary Sensor
+U183C Emergency Configuration
+U183D Authorization Control
+U183E Physical Activity Monitor
+U183F Elapsed Time
+U1840 Generic Health Sensor
+U1843 Audio Input Control
+U1844 Volume Control
+U1845 Volume Offset Control
+U1846 Coordinated Set Identification
+U1847 Device Time
+U1848 Media Control
+U1849 Generic Media Control
+U184A Constant Tone Extension
+U184B Telephone Bearer
+U184C Generic Telephone Bearer
+U184D Microphone Control
+U184E Audio Stream Control
+U184F Broadcast Audio Scan
+U1850 Published Audio Capabilities
+U1851 Basic Audio Announcement
+U1852 Broadcast Audio Announcement
+U1853 Common Audio
+U1854 Hearing Access
+U1855 Telephony and Media Audio
+U1856 Public Broadcast Announcement
+U1857 Electronic Shelf Label
+U1858 Gaming Audio
+U1859 Mesh Proxy Solicitation
+U185A Industrial Measurement Device
+U185B Ranging
+U185C HID ISO
+U185D Cookware
+U185E Voice Assistant
+U185F Generic Voice Assistant
+U1860 Tire Pressure Monitoring System
+U2900 Characteristic Extended Properties
+U2901 Characteristic User Description
+U2902 Client Characteristic Configuration
+U2903 Server Characteristic Configuration
+U2904 Characteristic Presentation Format
+U2905 Characteristic Aggregate Format
+U2906 Valid Range
+U2907 External Report Reference
+U2908 Report Reference
+U2909 Number of Digitals
+U290A Value Trigger Setting
+U290B Environmental Sensing Configuration
+U290C Environmental Sensing Measurement
+U290D Environmental Sensing Trigger Setting
+U290E Time Trigger Setting
+U290F Complete BR-EDR Transport Block Data
+U2910 Observation Schedule
+U2911 Valid Range and Accuracy
+U2912 Measurement Description
+U2913 Manufacturer Limits
+U2914 Process Tolerances
+U2915 IMD Trigger Setting
+U2916 Cooking Sensor Info
+U2917 Cooking Trigger Setting
+U2A00 Device Name
+U2A01 Appearance
+U2A02 Peripheral Privacy Flag
+U2A03 Reconnection Address
+U2A04 Peripheral Preferred Connection Parameters
+U2A05 Service Changed
+U2A06 Alert Level
+U2A07 Tx Power Level
+U2A08 Date Time
+U2A09 Day of Week
+U2A0A Day Date Time
+U2A0C Exact Time 256
+U2A0D DST Offset
+U2A0E Time Zone
+U2A0F Local Time Information
+U2A11 Time with DST
+U2A12 Time Accuracy
+U2A13 Time Source
+U2A14 Reference Time Information
+U2A16 Time Update Control Point
+U2A17 Time Update State
+U2A18 Glucose Measurement
+U2A19 Battery Level
+U2A1C Temperature Measurement
+U2A1D Temperature Type
+U2A1E Intermediate Temperature
+U2A21 Measurement Interval
+U2A22 Boot Keyboard Input Report
+U2A23 System ID
+U2A24 Model Number String
+U2A25 Serial Number String
+U2A26 Firmware Revision String
+U2A27 Hardware Revision String
+U2A28 Software Revision String
+U2A29 Manufacturer Name String
+U2A2A IEEE 11073-20601 Regulatory Certification Data List
+U2A2B Current Time
+U2A2C Magnetic Declination
+U2A31 Scan Refresh
+U2A32 Boot Keyboard Output Report
+U2A33 Boot Mouse Input Report
+U2A34 Glucose Measurement Context
+U2A35 Blood Pressure Measurement
+U2A36 Intermediate Cuff Pressure
+U2A37 Heart Rate Measurement
+U2A38 Body Sensor Location
+U2A39 Heart Rate Control Point
+U2A3F Alert Status
+U2A40 Ringer Control Point
+U2A41 Ringer Setting
+U2A42 Alert Category ID Bit Mask
+U2A43 Alert Category ID
+U2A44 Alert Notification Control Point
+U2A45 Unread Alert Status
+U2A46 New Alert
+U2A47 Supported New Alert Category
+U2A48 Supported Unread Alert Category
+U2A49 Blood Pressure Feature
+U2A4A HID Information
+U2A4B Report Map
+U2A4C HID Control Point
+U2A4D Report
+U2A4E Protocol Mode
+U2A4F Scan Interval Window
+U2A50 PnP ID
+U2A51 Glucose Feature
+U2A52 Record Access Control Point
+U2A53 RSC Measurement
+U2A54 RSC Feature
+U2A55 SC Control Point
+U2A5A Aggregate
+U2A5B CSC Measurement
+U2A5C CSC Feature
+U2A5D Sensor Location
+U2A5E PLX Spot-Check Measurement
+U2A5F PLX Continuous Measurement
+U2A60 PLX Features
+U2A63 Cycling Power Measurement
+U2A64 Cycling Power Vector
+U2A65 Cycling Power Feature
+U2A66 Cycling Power Control Point
+U2A67 Location and Speed
+U2A68 Navigation
+U2A69 Position Quality
+U2A6A LN Feature
+U2A6B LN Control Point
+U2A6C Elevation
+U2A6D Pressure
+U2A6E Temperature
+U2A6F Humidity
+U2A70 True Wind Speed
+U2A71 True Wind Direction
+U2A72 Apparent Wind Speed
+U2A73 Apparent Wind Direction
+U2A74 Gust Factor
+U2A75 Pollen Concentration
+U2A76 UV Index
+U2A77 Irradiance
+U2A78 Rainfall
+U2A79 Wind Chill
+U2A7A Heat Index
+U2A7B Dew Point
+U2A7D Descriptor Value Changed
+U2A7E Aerobic Heart Rate Lower Limit
+U2A7F Aerobic Threshold
+U2A80 Age
+U2A81 Anaerobic Heart Rate Lower Limit
+U2A82 Anaerobic Heart Rate Upper Limit
+U2A83 Anaerobic Threshold
+U2A84 Aerobic Heart Rate Upper Limit
+U2A85 Date of Birth
+U2A86 Date of Threshold Assessment
+U2A87 Email Address
+U2A88 Fat Burn Heart Rate Lower Limit
+U2A89 Fat Burn Heart Rate Upper Limit
+U2A8A First Name
+U2A8B Five Zone Heart Rate Limits
+U2A8C Gender
+U2A8D Heart Rate Max
+U2A8E Height
+U2A8F Hip Circumference
+U2A90 Last Name
+U2A91 Maximum Recommended Heart Rate
+U2A92 Resting Heart Rate
+U2A93 Sport Type for Aerobic and Anaerobic Thresholds
+U2A94 Three Zone Heart Rate Limits
+U2A95 Two Zone Heart Rate Limits
+U2A96 VO2 Max
+U2A97 Waist Circumference
+U2A98 Weight
+U2A99 Database Change Increment
+U2A9A User Index
+U2A9B Body Composition Feature
+U2A9C Body Composition Measurement
+U2A9D Weight Measurement
+U2A9E Weight Scale Feature
+U2A9F User Control Point
+U2AA0 Magnetic Flux Density - 2D
+U2AA1 Magnetic Flux Density - 3D
+U2AA2 Language
+U2AA3 Barometric Pressure Trend
+U2AA4 Bond Management Control Point
+U2AA5 Bond Management Feature
+U2AA6 Central Address Resolution
+U2AA7 CGM Measurement
+U2AA8 CGM Feature
+U2AA9 CGM Status
+U2AAA CGM Session Start Time
+U2AAB CGM Session Run Time
+U2AAC CGM Specific Ops Control Point
+U2AAD Indoor Positioning Configuration
+U2AAE Latitude
+U2AAF Longitude
+U2AB0 Local North Coordinate
+U2AB1 Local East Coordinate
+U2AB2 Floor Number
+U2AB3 Altitude
+U2AB4 Uncertainty
+U2AB5 Location Name
+U2AB6 URI
+U2AB7 HTTP Headers
+U2AB8 HTTP Status Code
+U2AB9 HTTP Entity Body
+U2ABA HTTP Control Point
+U2ABB HTTPS Security
+U2ABC TDS Control Point
+U2ABD OTS Feature
+U2ABE Object Name
+U2ABF Object Type
+U2AC0 Object Size
+U2AC1 Object First-Created
+U2AC2 Object Last-Modified
+U2AC3 Object ID
+U2AC4 Object Properties
+U2AC5 Object Action Control Point
+U2AC6 Object List Control Point
+U2AC7 Object List Filter
+U2AC8 Object Changed
+U2AC9 Resolvable Private Address Only
+U2ACC Fitness Machine Feature
+U2ACD Treadmill Data
+U2ACE Cross Trainer Data
+U2ACF Step Climber Data
+U2AD0 Stair Climber Data
+U2AD1 Rower Data
+U2AD2 Indoor Bike Data
+U2AD3 Training Status
+U2AD4 Supported Speed Range
+U2AD5 Supported Inclination Range
+U2AD6 Supported Resistance Level Range
+U2AD7 Supported Heart Rate Range
+U2AD8 Supported Power Range
+U2AD9 Fitness Machine Control Point
+U2ADA Fitness Machine Status
+U2ADB Mesh Provisioning Data In
+U2ADC Mesh Provisioning Data Out
+U2ADD Mesh Proxy Data In
+U2ADE Mesh Proxy Data Out
+U2AE0 Average Current
+U2AE1 Average Voltage
+U2AE2 Boolean
+U2AE3 Chromatic Distance from Planckian
+U2AE4 Chromaticity Coordinates
+U2AE5 Chromaticity in CCT and Duv Values
+U2AE6 Chromaticity Tolerance
+U2AE7 CIE 13.3-1995 Color Rendering Index
+U2AE8 Coefficient
+U2AE9 Correlated Color Temperature
+U2AEA Count 16
+U2AEB Count 24
+U2AEC Country Code
+U2AED Date UTC
+U2AEE Electric Current
+U2AEF Electric Current Range
+U2AF0 Electric Current Specification
+U2AF1 Electric Current Statistics
+U2AF2 Energy
+U2AF3 Energy in a Period of Day
+U2AF4 Event Statistics
+U2AF5 Fixed String 16
+U2AF6 Fixed String 24
+U2AF7 Fixed String 36
+U2AF8 Fixed String 8
+U2AF9 Generic Level
+U2AFA Global Trade Item Number
+U2AFB Illuminance
+U2AFC Luminous Efficacy
+U2AFD Luminous Energy
+U2AFE Luminous Exposure
+U2AFF Luminous Flux
+U2B00 Luminous Flux Range
+U2B01 Luminous Intensity
+U2B02 Mass Flow
+U2B03 Perceived Lightness
+U2B04 Percentage 8
+U2B05 Power
+U2B06 Power Specification
+U2B07 Relative Runtime in a Current Range
+U2B08 Relative Runtime in a Generic Level Range
+U2B09 Relative Value in a Voltage Range
+U2B0A Relative Value in an Illuminance Range
+U2B0B Relative Value in a Period of Day
+U2B0C Relative Value in a Temperature Range
+U2B0D Temperature 8
+U2B0E Temperature 8 in a Period of Day
+U2B0F Temperature 8 Statistics
+U2B10 Temperature Range
+U2B11 Temperature Statistics
+U2B12 Time Decihour 8
+U2B13 Time Exponential 8
+U2B14 Time Hour 24
+U2B15 Time Millisecond 24
+U2B16 Time Second 16
+U2B17 Time Second 8
+U2B18 Voltage
+U2B19 Voltage Specification
+U2B1A Voltage Statistics
+U2B1B Volume Flow
+U2B1C Chromaticity Coordinate
+U2B1D RC Feature
+U2B1E RC Settings
+U2B1F Reconnection Configuration Control Point
+U2B20 IDD Status Changed
+U2B21 IDD Status
+U2B22 IDD Annunciation Status
+U2B23 IDD Features
+U2B24 IDD Status Reader Control Point
+U2B25 IDD Command Control Point
+U2B26 IDD Command Data
+U2B27 IDD Record Access Control Point
+U2B28 IDD History Data
+U2B29 Client Supported Features
+U2B2A Database Hash
+U2B2B BSS Control Point
+U2B2C BSS Response
+U2B2D Emergency ID
+U2B2E Emergency Text
+U2B2F ACS Status
+U2B30 ACS Data In
+U2B31 ACS Data Out Notify
+U2B32 ACS Data Out Indicate
+U2B33 ACS Control Point
+U2B34 Enhanced Blood Pressure Measurement
+U2B35 Enhanced Intermediate Cuff Pressure
+U2B36 Blood Pressure Record
+U2B37 Registered User
+U2B38 BR-EDR Handover Data
+U2B39 Bluetooth SIG Data
+U2B3A Server Supported Features
+U2B3B Physical Activity Monitor Features
+U2B3C General Activity Instantaneous Data
+U2B3D General Activity Summary Data
+U2B3E CardioRespiratory Activity Instantaneous Data
+U2B3F CardioRespiratory Activity Summary Data
+U2B40 Step Counter Activity Summary Data
+U2B41 Sleep Activity Instantaneous Data
+U2B42 Sleep Activity Summary Data
+U2B43 Physical Activity Monitor Control Point
+U2B44 Physical Activity Current Session
+U2B45 Physical Activity Session Descriptor
+U2B46 Preferred Units
+U2B47 High Resolution Height
+U2B48 Middle Name
+U2B49 Stride Length
+U2B4A Handedness
+U2B4B Device Wearing Position
+U2B4C Four Zone Heart Rate Limits
+U2B4D High Intensity Exercise Threshold
+U2B4E Activity Goal
+U2B4F Sedentary Interval Notification
+U2B50 Caloric Intake
+U2B51 TMAP Role
+U2B77 Audio Input State
+U2B78 Gain Settings Attribute
+U2B79 Audio Input Type
+U2B7A Audio Input Status
+U2B7B Audio Input Control Point
+U2B7C Audio Input Description
+U2B7D Volume State
+U2B7E Volume Control Point
+U2B7F Volume Flags
+U2B80 Volume Offset State
+U2B81 Audio Location
+U2B82 Volume Offset Control Point
+U2B83 Audio Output Description
+U2B84 Set Identity Resolving Key
+U2B85 Coordinated Set Size
+U2B86 Set Member Lock
+U2B87 Set Member Rank
+U2B88 Encrypted Data Key Material
+U2B89 Apparent Energy 32
+U2B8A Apparent Power
+U2B8B Live Health Observations
+U2B8C CO\\textsubscript{2} Concentration
+U2B8D Cosine of the Angle
+U2B8E Device Time Feature
+U2B8F Device Time Parameters
+U2B90 Device Time
+U2B91 Device Time Control Point
+U2B92 Time Change Log Data
+U2B93 Media Player Name
+U2B94 Media Player Icon Object ID
+U2B95 Media Player Icon URL
+U2B96 Track Changed
+U2B97 Track Title
+U2B98 Track Duration
+U2B99 Track Position
+U2B9A Playback Speed
+U2B9B Seeking Speed
+U2B9C Current Track Segments Object ID
+U2B9D Current Track Object ID
+U2B9E Next Track Object ID
+U2B9F Parent Group Object ID
+U2BA0 Current Group Object ID
+U2BA1 Playing Order
+U2BA2 Playing Orders Supported
+U2BA3 Media State
+U2BA4 Media Control Point
+U2BA5 Media Control Point Opcodes Supported
+U2BA6 Search Results Object ID
+U2BA7 Search Control Point
+U2BA8 Energy 32
+U2BAD Constant Tone Extension Enable
+U2BAE Advertising Constant Tone Extension Minimum Length
+U2BAF Advertising Constant Tone Extension Minimum Transmit Count
+U2BB0 Advertising Constant Tone Extension Transmit Duration
+U2BB1 Advertising Constant Tone Extension Interval
+U2BB2 Advertising Constant Tone Extension PHY
+U2BB3 Bearer Provider Name
+U2BB4 Bearer UCI
+U2BB5 Bearer Technology
+U2BB6 Bearer URI Schemes Supported List
+U2BB7 Bearer Signal Strength
+U2BB8 Bearer Signal Strength Reporting Interval
+U2BB9 Bearer List Current Calls
+U2BBA Content Control ID
+U2BBB Status Flags
+U2BBC Incoming Call Target Bearer URI
+U2BBD Call State
+U2BBE Call Control Point
+U2BBF Call Control Point Optional Opcodes
+U2BC0 Termination Reason
+U2BC1 Incoming Call
+U2BC2 Call Friendly Name
+U2BC3 Mute
+U2BC4 Sink ASE
+U2BC5 Source ASE
+U2BC6 ASE Control Point
+U2BC7 Broadcast Audio Scan Control Point
+U2BC8 Broadcast Receive State
+U2BC9 Sink PAC
+U2BCA Sink Audio Locations
+U2BCB Source PAC
+U2BCC Source Audio Locations
+U2BCD Available Audio Contexts
+U2BCE Supported Audio Contexts
+U2BCF Ammonia Concentration
+U2BD0 Carbon Monoxide Concentration
+U2BD1 Methane Concentration
+U2BD2 Nitrogen Dioxide Concentration
+U2BD3 Non-Methane Volatile Organic Compounds Concentration
+U2BD4 Ozone Concentration
+U2BD5 Particulate Matter - PM1 Concentration
+U2BD6 Particulate Matter - PM2.5 Concentration
+U2BD7 Particulate Matter - PM10 Concentration
+U2BD8 Sulfur Dioxide Concentration
+U2BD9 Sulfur Hexafluoride Concentration
+U2BDA Hearing Aid Features
+U2BDB Hearing Aid Preset Control Point
+U2BDC Active Preset Index
+U2BDD Stored Health Observations
+U2BDE Fixed String 64
+U2BDF High Temperature
+U2BE0 High Voltage
+U2BE1 Light Distribution
+U2BE2 Light Output
+U2BE3 Light Source Type
+U2BE4 Noise
+U2BE5 Relative Runtime in a Correlated Color Temperature Range
+U2BE6 Time Second 32
+U2BE7 VOC Concentration
+U2BE8 Voltage Frequency
+U2BE9 Battery Critical Status
+U2BEA Battery Health Status
+U2BEB Battery Health Information
+U2BEC Battery Information
+U2BED Battery Level Status
+U2BEE Battery Time Status
+U2BEF Estimated Service Date
+U2BF0 Battery Energy Status
+U2BF1 Observation Schedule Changed
+U2BF2 Elapsed Time
+U2BF3 Health Sensor Features
+U2BF4 GHS Control Point
+U2BF5 LE GATT Security Levels
+U2BF6 ESL Address
+U2BF7 AP Sync Key Material
+U2BF8 ESL Response Key Material
+U2BF9 ESL Current Absolute Time
+U2BFA ESL Display Information
+U2BFB ESL Image Information
+U2BFC ESL Sensor Information
+U2BFD ESL LED Information
+U2BFE ESL Control Point
+U2BFF UDI for Medical Devices
+U2C00 GMAP Role
+U2C01 UGG Features
+U2C02 UGT Features
+U2C03 BGS Features
+U2C04 BGR Features
+U2C05 Percentage 8 Steps
+U2C06 Acceleration
+U2C07 Force
+U2C08 Linear Position
+U2C09 Rotational Speed
+U2C0A Length
+U2C0B Torque
+U2C0C IMD Status
+U2C0D IMDS Descriptor Value Changed
+U2C0E First Use Date
+U2C0F Life Cycle Data
+U2C10 Work Cycle Data
+U2C11 Service Cycle Data
+U2C12 IMD Control
+U2C13 IMD Historical Data
+U2C14 RAS Features
+U2C15 Real-time Ranging Data
+U2C16 On-demand Ranging Data
+U2C17 RAS Control Point
+U2C18 Ranging Data Ready
+U2C19 Ranging Data Overwritten
+U2C1A Coordinated Set Name
+U2C1B Humidity 8
+U2C1C Illuminance 16
+U2C1D Acceleration - 3D
+U2C1E Precise Acceleration - 3D
+U2C1F Acceleration Detection Status
+U2C20 Door/Window Status
+U2C21 Pushbutton Status 8
+U2C22 Contact Status 8
+U2C23 HID ISO Properties
+U2C24 LE HID Operation Mode
+U2C25 Cookware Description
+U2C26 Recipe Control
+U2C27 Recipe Parameters
+U2C28 Cooking Step Status
+U2C29 Cooking Zone Capabilities
+U2C2A Cooking Zone Desired Cooking Conditions
+U2C2B Cooking Zone Actual Cooking Conditions
+U2C2C Cookware Sensor Data
+U2C2D Cookware Sensor Aggregate
+U2C2E Cooking Temperature
+U2C2F Cooking Zone Perceived Power
+U2C30 Kitchen Appliance Airflow
+U2C31 Voice Assistant Name
+U2C32 Voice Assistant UUID
+U2C33 Voice Assistant Service Control Point
+U2C34 Installed Location
+U2C35 Voice Assistant Session State
+U2C36 Voice Assistant Session Flag
+U2C37 Voice Assistant Supported Languages
+U2C38 Voice Assistant Supported Features
+U2C39 HID SCI Mode
+U2C3A HID SCI Information
+U2C3B Tire Pressure
+U2C3C Tire Temperature
+U2C3D Tire Acceleration
+U2C3E TPMS Properties
+U2C3F TPMS Duty Cycle
+U2C40 TPMS Position
+U2C41 TPMS Signing Key
+U2C42 Cookware Device ID
+UFC1B InVue Security Products Inc
+UFC1C DS TAGS Group B.V.
+UFC1D BKS GmbH
+UFC1E Atomis Inc.
+UFC1F Eight Sleep Inc.
+UFC20 PreStartGo Pty Ltd
+UFC21 Plejd AB
+UFC22 InPlay, Inc.
+UFC23 Helvar Oy Ab
+UFC24 Electronics and Telecommunications Research Institute
+UFC25 Trackonomy Systems, Inc.
+UFC26 Hudl, Inc.
+UFC27 Barking Labs Corp.
+UFC28 TechnoPartner Tecnologia Ltda.
+UFC29 Google LLC
+UFC2A Troo Corporation
+UFC2B Elder Technologies, Inc
+UFC2C Verkada Inc.
+UFC2D Arashi Vision Inc.
+UFC2E Arashi Vision Inc.
+UFC2F Arashi Vision Inc.
+UFC30 Arashi Vision Inc.
+UFC31 Ford Motor Company
+UFC32 InPlay, Inc.
+UFC34 Mitsubishi Electric Corporation
+UFC35 Metabowerke GmbH
+UFC36 PharmaSens AG
+UFC37 TANlock GmbH
+UFC38 SetPoint Medical
+UFC39 Harman International
+UFC3A C.O.B.O. SpA
+UFC3B BONX INC.
+UFC3C Eforthink Technology Co., Ltd.
+UFC3D Reelables, Inc.
+UFC3E Google LLC
+UFC3F Milwaukee Electric Tools
+UFC40 Yoto Limited
+UFC41 Yoto Limited
+UFC42 Atmosic Technologies, Inc.
+UFC43 Atmosic Technologies, Inc.
+UFC44 Block, Inc.
+UFC45 Mitsubishi Electric Corporation
+UFC46 Xiaomi
+UFC47 Shanghai Ingeek Technology Co., Ltd.
+UFC48 Michelin
+UFC49 Golioth, Inc.
+UFC4A Shenzhen Shokz Co.,Ltd.
+UFC4B WinMagic Inc.
+UFC4C HP Inc.
+UFC4D Lodestar Technology Inc.
+UFC4E Lodestar Technology Inc.
+UFC4F WaveRF, Corp.
+UFC50 Ant Group Co., Ltd.
+UFC51 Ant Group Co., Ltd.
+UFC52 LG Electronics Inc.
+UFC53 LEGIC Identsystems AG
+UFC54 Shenzhen Yinwang Intelligent Technologies Co., Ltd.
+UFC55 BYD Company Limited
+UFC56 Google LLC
+UFC57 Ambient Life Inc.
+UFC58 Shenzhen Minew Technologies Co., Ltd.
+UFC59 Ant Group Co., Ltd.
+UFC5A LAST LOCK INC.
+UFC5B Time Location Systems AS
+UFC5C PLASTIC RESEARCH AND DEVELOPMENT CORPORATION
+UFC5D GP Acoustics International Limited
+UFC5E KUBU SMART LIMITED
+UFC5F PI-CRYSTAL INC.
+UFC60 Ohme Operations UK Limited
+UFC61 QIKCONNEX LLC
+UFC62 SPRiNTUS GmbH
+UFC63 Volvo Technology AB
+UFC64 Volvo Technology AB
+UFC65 Robor Electronics B.V.
+UFC66 Xiaomi Inc.
+UFC67 Guangdong Hengqin Xingtong Technology Co.,ltd.
+UFC68 RIGH, INC.
+UFC69 Harman International
+UFC6A Sonos Inc
+UFC6B Sonos Inc
+UFC6C Powerstick.com
+UFC6D MOTIVE TECHNOLOGIES, INC.
+UFC6E stryker
+UFC6F NextSense, Inc.
+UFC70 MOTIVE TECHNOLOGIES, INC.
+UFC71 Hive-Zox International SA
+UFC72 iodyne, LLC
+UFC73 Google LLC
+UFC74 EMBEINT INC
+UFC75 Xiaomi Inc.
+UFC76 Weber-Stephen Products LLC
+UFC77 SING SUN TECHNOLOGY (INTERNATIONAL) LIMITED
+UFC78 DHL
+UFC79 LG Electronics Inc.
+UFC7A Outshiny India Private Limited
+UFC7B Testo SE & Co. KGaA
+UFC7C Motorola Mobility, LLC
+UFC7D MML US, Inc
+UFC7E Harman International
+UFC7F Southco
+UFC80 TELE System Communications Pte. Ltd.
+UFC81 Axon Enterprise, Inc.
+UFC82 Zwift, Inc.
+UFC83 iHealth Labs, Inc.
+UFC84 NINGBO FOTILE KITCHENWARE CO., LTD.
+UFC85 Zhejiang Huanfu Technology Co., LTD
+UFC86 Samsara Networks, Inc
+UFC87 Samsara Networks, Inc
+UFC88 CCC del Uruguay
+UFC89 Intel Corporation
+UFC8A Intel Corporation
+UFC8B Kaspersky Lab Middle East FZ-LLC
+UFC8C VusionGroup
+UFC8D Caire Inc.
+UFC8E Blue Iris Labs, Inc.
+UFC8F Bose Corporation
+UFC90 Wiliot LTD.
+UFC91 Samsung Electronics Co., Ltd.
+UFC92 Furuno Electric Co., Ltd.
+UFC93 Komatsu Ltd.
+UFC94 Apple Inc.
+UFC95 Hippo Camp Software Ltd.
+UFC96 LEGO System A/S
+UFC97 Japan Display Inc.
+UFC98 Ruuvi Innovations Ltd.
+UFC99 Badger Meter
+UFC9A Koppli AB
+UFC9B Merry Electronics (S) Pte Ltd
+UFC9D Lenovo (Singapore) Pte Ltd.
+UFC9E Dell Computer Corporation
+UFC9F Delta Development Team, Inc
+UFCA0 Apple Inc.
+UFCA1 PF SCHWEISSTECHNOLOGIE GMBH
+UFCA2 Meizu Technology Co., Ltd.
+UFCA3 Gunnebo Aktiebolag
+UFCA4 HP Inc.
+UFCA5 HAYWARD INDUSTRIES, INC.
+UFCA6 Hubble Network Inc.
+UFCA7 Hubble Network Inc.
+UFCA8 Medtronic Inc.
+UFCA9 Medtronic Inc.
+UFCAA Spintly, Inc.
+UFCAB IRISS INC.
+UFCAC IRISS INC.
+UFCAD Beijing 99help Safety Technology Co., Ltd
+UFCAE Imagine Marketing Limited
+UFCAF AltoBeam Inc.
+UFCB0 Ford Motor Company
+UFCB1 Google LLC
+UFCB2 Apple Inc.
+UFCB3 SWEEN
+UFCB4 OMRON HEALTHCARE Co., Ltd.
+UFCB5 OMRON HEALTHCARE Co., Ltd.
+UFCB6 OMRON HEALTHCARE Co., Ltd.
+UFCB7 T-Mobile USA
+UFCB8 Ribbiot, INC.
+UFCB9 Lumi United Technology Co., Ltd
+UFCBA BlueID GmbH
+UFCBB SharkNinja Operating LLC
+UFCBC Drowsy Digital, Inc.
+UFCBD Toshiba Corporation
+UFCBE Musen Connect, Inc.
+UFCBF ASSA ABLOY Opening Solutions Sweden AB
+UFCC0 Xiaomi Inc.
+UFCC1 TIMECODE SYSTEMS LIMITED
+UFCC2 Qualcomm Technologies, Inc.
+UFCC3 HP Inc.
+UFCC4 OMRON(DALIAN) CO,.LTD.
+UFCC5 OMRON(DALIAN) CO,.LTD.
+UFCC6 Wiliot LTD.
+UFCC7 PB INC.
+UFCC8 Allthenticate, Inc.
+UFCC9 SkyHawke Technologies
+UFCCA Cosmed s.r.l.
+UFCCB TOTO LTD.
+UFCCD Marshall Group AB
+UFCCE Luna Health, Inc.
+UFCCF Google LLC
+UFCD0 Laerdal Medical AS
+UFCD1 Shenzhen Benwei Media Co.,Ltd.
+UFCD2 Allterco Robotics ltd
+UFCD3 Fisher & Paykel Healthcare
+UFCD4 OMRON HEALTHCARE
+UFCD5 Nortek Security & Control
+UFCD6 SWISSINNO SOLUTIONS AG
+UFCD7 PowerPal Pty Ltd
+UFCD8 Appex Factory S.L.
+UFCD9 Huso, INC
+UFCDA Draeger
+UFCDB aconno GmbH
+UFCDC Amazon.com Services, LLC
+UFCDD Mobilaris AB
+UFCDE ARCTOP, INC.
+UFCDF NIO USA, Inc.
+UFCE0 Akciju sabiedriba \"SAF TEHNIKA\"
+UFCE1 Sony Group Corporation
+UFCE2 Baracoda Daily Healthtech
+UFCE3 Smith & Nephew Medical Limited
+UFCE4 Samsara Networks, Inc
+UFCE5 Samsara Networks, Inc
+UFCE6 Guard RFID Solutions Inc.
+UFCE7 TKH Security B.V.
+UFCE8 ITT Industries
+UFCE9 MindRhythm, Inc.
+UFCEA Chess Wise B.V.
+UFCEB Avi-On
+UFCEC Griffwerk GmbH
+UFCED Workaround Gmbh
+UFCEE Velentium, LLC
+UFCEF Divesoft s.r.o.
+UFCF0 Security Enhancement Systems, LLC
+UFCF1 Google LLC
+UFCF2 Bitwards Oy
+UFCF3 Armatura LLC
+UFCF4 Allegion
+UFCF5 Trident Communication Technology, LLC
+UFCF6 The Linux Foundation
+UFCF7 Honor Device Co., Ltd.
+UFCF8 Honor Device Co., Ltd.
+UFCF9 Leupold & Stevens, Inc.
+UFCFA Leupold & Stevens, Inc.
+UFCFB Shenzhen Benwei Media Co., Ltd.
+UFCFC Barrot Technology Co.,Ltd.
+UFCFD Barrot Technology Co.,Ltd.
+UFCFE Sonova Consumer Hearing GmbH
+UFCFF 701x
+UFD00 FUTEK Advanced Sensor Technology, Inc.
+UFD01 Sanvita Medical Corporation
+UFD02 LEGO System A/S
+UFD03 Quuppa Oy
+UFD04 Shure Inc.
+UFD05 Qualcomm Technologies, Inc.
+UFD06 RACE-AI LLC
+UFD07 Swedlock AB
+UFD08 Bull Group Incorporated Company
+UFD09 Cousins and Sears LLC
+UFD0A Luminostics, Inc.
+UFD0B Luminostics, Inc.
+UFD0C OSM HK Limited
+UFD0D Blecon Ltd
+UFD0E HerdDogg, Inc
+UFD0F AEON MOTOR CO.,LTD.
+UFD10 AEON MOTOR CO.,LTD.
+UFD11 AEON MOTOR CO.,LTD.
+UFD12 AEON MOTOR CO.,LTD.
+UFD13 BRG Sports, Inc.
+UFD14 BRG Sports, Inc.
+UFD15 Panasonic Corporation
+UFD16 Sensitech, Inc.
+UFD17 LEGIC Identsystems AG
+UFD18 LEGIC Identsystems AG
+UFD19 Smith & Nephew Medical Limited
+UFD1A CSIRO
+UFD1B Helios Sports, Inc.
+UFD1C Brady Worldwide Inc.
+UFD1D Samsung Electronics Co., Ltd
+UFD1E Plume Design Inc.
+UFD1F 3M
+UFD20 GN Hearing A/S
+UFD21 Huawei Technologies Co., Ltd.
+UFD22 Huawei Technologies Co., Ltd.
+UFD23 DOM Sicherheitstechnik GmbH & Co. KG
+UFD24 GD Midea Air-Conditioning Equipment Co., Ltd.
+UFD25 GD Midea Air-Conditioning Equipment Co., Ltd.
+UFD26 Novo Nordisk A/S
+UFD27 Integrated Illumination Systems, Inc.
+UFD28 Julius Blum GmbH
+UFD29 Asahi Kasei Corporation
+UFD2A Sony Corporation
+UFD2B The Access Technologies
+UFD2C The Access Technologies
+UFD2D Xiaomi Inc.
+UFD2E Bitstrata Systems Inc.
+UFD2F Bitstrata Systems Inc.
+UFD30 Sesam Solutions BV
+UFD31 LG Electronics Inc.
+UFD32 Gemalto Holding BV
+UFD33 DashLogic, Inc.
+UFD34 Aerosens LLC.
+UFD35 Transsion Holdings Limited
+UFD36 Google LLC
+UFD37 TireCheck GmbH
+UFD38 Danfoss A/S
+UFD39 PREDIKTAS
+UFD3A Verkada Inc.
+UFD3B Verkada Inc.
+UFD3C Redline Communications Inc.
+UFD3D Woan Technology (Shenzhen) Co., Ltd.
+UFD3E Pure Watercraft, inc.
+UFD3F Cognosos, Inc
+UFD40 Beflex Inc.
+UFD41 Amazon Lab126
+UFD42 Globe (Jiangsu) Co.,Ltd
+UFD43 Apple Inc.
+UFD44 Apple Inc.
+UFD45 GB Solution co.,Ltd
+UFD46 Lemco IKE
+UFD47 Liberty Global Inc.
+UFD48 Geberit International AG
+UFD49 Panasonic Corporation
+UFD4A Sigma Elektro GmbH
+UFD4B Samsung Electronics Co., Ltd.
+UFD4C Adolf Wuerth GmbH & Co KG
+UFD4D 70mai Co.,Ltd.
+UFD4E 70mai Co.,Ltd.
+UFD4F SONITOR TECHNOLOGIES AS
+UFD50 Hangzhou Tuya Information  Technology Co., Ltd
+UFD51 UTC Fire and Security
+UFD52 UTC Fire and Security
+UFD53 PCI Private Limited
+UFD54 Qingdao Haier Technology Co., Ltd.
+UFD55 Braveheart Wireless, Inc.
+UFD56 Resmed Ltd
+UFD57 Volvo Car Corporation
+UFD58 Volvo Car Corporation
+UFD59 Samsung Electronics Co., Ltd.
+UFD5A Samsung Electronics Co., Ltd.
+UFD5B V2SOFT INC.
+UFD5C React Mobile
+UFD5D maxon motor ltd.
+UFD5E Tapkey GmbH
+UFD5F Meta Platforms Technologies, LLC
+UFD60 Sercomm Corporation
+UFD61 Arendi AG
+UFD62 Google LLC
+UFD63 Google LLC
+UFD64 INRIA
+UFD65 Razer Inc.
+UFD66 Zebra Technologies Corporation
+UFD67 Montblanc Simplo GmbH
+UFD68 Ubique Innovation AG
+UFD69 Samsung Electronics Co., Ltd
+UFD6A Emerson
+UFD6B rapitag GmbH
+UFD6C Samsung Electronics Co., Ltd.
+UFD6D Sigma Elektro GmbH
+UFD6E Polidea sp. z o.o.
+UFD6F Apple, Inc.
+UFD70 GuangDong Oppo Mobile Telecommunications Corp., Ltd
+UFD71 GN Hearing A/S
+UFD72 Logitech International SA
+UFD73 BRControls Products BV
+UFD74 BRControls Products BV
+UFD75 Insulet Corporation
+UFD76 Insulet Corporation
+UFD77 Withings
+UFD78 Withings
+UFD79 Withings
+UFD7A Withings
+UFD7B WYZE LABS, INC.
+UFD7C Toshiba Information Systems(Japan) Corporation
+UFD7D Center for Advanced Research Wernher Von Braun
+UFD7E Samsung Electronics Co., Ltd.
+UFD7F Husqvarna AB
+UFD80 Phindex Technologies, Inc
+UFD81 CANDY HOUSE, Inc.
+UFD82 Sony Corporation
+UFD83 iNFORM Technology GmbH
+UFD84 Tile, Inc.
+UFD85 Husqvarna AB
+UFD86 Abbott
+UFD87 Google LLC
+UFD88 Urbanminded LTD
+UFD89 Urbanminded LTD
+UFD8A Signify Netherlands B.V.
+UFD8B Jigowatts Inc.
+UFD8C Google LLC
+UFD8D quip NYC Inc.
+UFD8E Motorola Solutions
+UFD90 Guangzhou SuperSound Information Technology Co.,Ltd
+UFD91 Groove X, Inc.
+UFD92 Qualcomm Technologies International, Ltd. (QTIL)
+UFD93 Bayerische Motoren Werke AG
+UFD94 Hewlett Packard Enterprise
+UFD95 Rigado
+UFD96 Google LLC
+UFD97 June Life, Inc.
+UFD98 Disney Worldwide Services, Inc.
+UFD99 ABB Oy
+UFD9A Huawei Technologies Co., Ltd.
+UFD9B Huawei Technologies Co., Ltd.
+UFD9C Huawei Technologies Co., Ltd.
+UFD9D Gastec Corporation
+UFD9E The Coca-Cola Company
+UFD9F VitalTech Affiliates LLC
+UFDA0 Secugen Corporation
+UFDA1 Groove X, Inc
+UFDA2 Groove X, Inc
+UFDA3 Inseego Corp.
+UFDA4 Inseego Corp.
+UFDA5 Neurostim OAB, Inc.
+UFDA6 WWZN Information Technology Company Limited
+UFDA7 WWZN Information Technology Company Limited
+UFDA8 PSA Peugeot Citroën
+UFDA9 Rhombus Systems, Inc.
+UFDAA Xiaomi Inc.
+UFDAB Xiaomi Inc.
+UFDAC Tentacle Sync GmbH
+UFDAD Houwa System Design, k.k.
+UFDAE Houwa System Design, k.k.
+UFDAF Wiliot LTD
+UFDB0 Oura Health Ltd
+UFDB1 Oura Health Ltd
+UFDB2 Portable Multimedia Ltd
+UFDB3 Audiodo AB
+UFDB4 HP Inc
+UFDB5 ECSG
+UFDB6 GWA Hygiene GmbH
+UFDB7 LivaNova USA Inc.
+UFDB8 LivaNova USA Inc.
+UFDBB Profoto
+UFDBC Emerson
+UFDBD Clover Network, Inc.
+UFDBE California Things Inc.
+UFDBF California Things Inc.
+UFDC0 Hunter Douglas
+UFDC1 Hunter Douglas
+UFDC2 Baidu Online Network Technology (Beijing) Co., Ltd
+UFDC3 Baidu Online Network Technology (Beijing) Co., Ltd
+UFDC4 Simavita (Aust) Pty Ltd
+UFDC5 Automatic Labs
+UFDC6 Eli Lilly and Company
+UFDC7 Eli Lilly and Company
+UFDC8 Hach – Danaher
+UFDC9 Busch-Jaeger Elektro GmbH
+UFDCA Fortin Electronic Systems
+UFDCB Meggitt SA
+UFDCC Shoof Technologies
+UFDCD Qingping Technology (Beijing) Co., Ltd.
+UFDCE SENNHEISER electronic GmbH & Co. KG
+UFDCF Nalu Medical, Inc
+UFDD0 Huawei Technologies Co., Ltd
+UFDD1 Huawei Technologies Co., Ltd
+UFDD2 Bose Corporation
+UFDD3 FUBA Automotive Electronics GmbH
+UFDD4 LX Solutions Pty Limited
+UFDD5 Brompton Bicycle Ltd
+UFDD6 Ministry of Supply
+UFDD7 Copeland Cold Chain LP
+UFDD8 Jiangsu Teranovo Tech Co., Ltd.
+UFDD9 Jiangsu Teranovo Tech Co., Ltd.
+UFDDA MHCS
+UFDDB Samsung Electronics Co., Ltd.
+UFDDC 4iiii Innovations Inc.
+UFDDD Arch Systems Inc
+UFDDE Noodle Technology Inc.
+UFDDF Harman International
+UFDE0 John Deere
+UFDE1 Fortin Electronic Systems
+UFDE2 Google LLC
+UFDE3 Abbott Diabetes Care
+UFDE4 JUUL Labs, Inc.
+UFDE5 SMK Corporation
+UFDE6 Intelletto Technologies Inc
+UFDE7 SECOM Co., LTD
+UFDE8 Robert Bosch GmbH
+UFDE9 Spacesaver Corporation
+UFDEA SeeScan, Inc
+UFDEB Syntronix Corporation
+UFDEC Mannkind Corporation
+UFDED Pole Star
+UFDEE Huawei Technologies Co., Ltd.
+UFDEF ART AND PROGRAM, INC.
+UFDF0 Google LLC
+UFDF1 LAMPLIGHT Co.,Ltd
+UFDF2 AMICCOM Electronics Corporation
+UFDF3 Amersports
+UFDF4 O. E. M. Controls, Inc.
+UFDF5 Milwaukee Electric Tools
+UFDF6 AIAIAI ApS
+UFDF7 HP Inc.
+UFDF8 Onvocal
+UFDF9 INIA
+UFDFA Tandem Diabetes Care
+UFDFB Tandem Diabetes Care
+UFDFC Optrel AG
+UFDFD RecursiveSoft Inc.
+UFDFE ADHERIUM(NZ) LIMITED
+UFDFF OSRAM GmbH
+UFE00 Amazon.com Services, Inc.
+UFE01 Duracell U.S. Operations Inc.
+UFE02 Robert Bosch GmbH
+UFE03 Amazon.com Services, Inc.
+UFE04 Motorola Solutions, Inc.
+UFE05 CORE Transport Technologies NZ Limited
+UFE06 Qualcomm Technologies, Inc.
+UFE07 Sonos, Inc.
+UFE08 Microsoft
+UFE09 Pillsy, Inc.
+UFE0A ruwido austria gmbh
+UFE0B ruwido austria gmbh
+UFE0C Procter & Gamble
+UFE0D Procter & Gamble
+UFE0E Setec Pty Ltd
+UFE0F Signify Netherlands B.V. (formerly Philips Lighting B.V.)
+UFE10 LAPIS Technology Co., Ltd.
+UFE11 GMC-I Messtechnik GmbH
+UFE12 M-Way Solutions GmbH
+UFE13 Apple Inc.
+UFE14 Flextronics International USA Inc.
+UFE15 Amazon.com Services, Inc..
+UFE16 Footmarks, Inc.
+UFE17 Telit Wireless Solutions GmbH
+UFE18 Runtime, Inc.
+UFE19 Google LLC
+UFE1A Tyto Life LLC
+UFE1B Tyto Life LLC
+UFE1C NetMedia, Inc.
+UFE1D Illuminati Instrument Corporation
+UFE1E LAMPLIGHT Co., Ltd.
+UFE1F Garmin International, Inc.
+UFE20 Emerson
+UFE21 Bose Corporation
+UFE22 Zoll Medical Corporation
+UFE23 Zoll Medical Corporation
+UFE24 August Home Inc
+UFE25 Apple, Inc.
+UFE26 Google LLC
+UFE27 Google LLC
+UFE28 Ayla Networks
+UFE29 Gibson Innovations
+UFE2A DaisyWorks, Inc.
+UFE2B ITT Industries
+UFE2C Google LLC
+UFE2D LAMPLIGHT Co., Ltd.
+UFE2E ERi,Inc.
+UFE2F CRESCO Wireless, Inc
+UFE30 Volkswagen AG
+UFE31 Volkswagen AG
+UFE32 Pro-Mark, Inc.
+UFE33 CHIPOLO d.o.o.
+UFE34 SmallLoop LLC
+UFE35 HUAWEI Technologies Co., Ltd
+UFE36 HUAWEI Technologies Co., Ltd
+UFE39 TTS Tooltechnic Systems AG & Co. KG
+UFE3A TTS Tooltechnic Systems AG & Co. KG
+UFE3B Dolby Laboratories
+UFE3C alibaba
+UFE3D BD Medical
+UFE3E BD Medical
+UFE3F Friday Labs Limited
+UFE40 Inugo Systems Limited
+UFE41 Inugo Systems Limited
+UFE42 Nets A/S
+UFE43 Andreas Stihl AG & Co. KG
+UFE44 SK Telecom
+UFE45 Snapchat Inc
+UFE46 B&O Play A/S
+UFE47 General Motors
+UFE48 General Motors
+UFE49 SenionLab AB
+UFE4A OMRON HEALTHCARE Co., Ltd.
+UFE4B Signify Netherlands B.V. (formerly Philips Lighting B.V.)
+UFE4C Volkswagen AG
+UFE4D Casambi Technologies Oy
+UFE4E NTT docomo
+UFE4F Molekule, Inc.
+UFE50 Google LLC
+UFE51 SRAM
+UFE52 SetPoint Medical
+UFE53 3M
+UFE54 Motiv, Inc.
+UFE55 Google LLC
+UFE56 Google LLC
+UFE57 Dotted Labs
+UFE58 Nordic Semiconductor ASA
+UFE59 Nordic Semiconductor ASA
+UFE5A Cronologics Corporation
+UFE5B GT-tronics HK Ltd
+UFE5C million hunters GmbH
+UFE5D Grundfos A/S
+UFE5E Plastc Corporation
+UFE5F Eyefi, Inc.
+UFE60 Lierda Science & Technology Group Co., Ltd.
+UFE61 Logitech International SA
+UFE62 Indagem Tech LLC
+UFE63 Connected Yard, Inc.
+UFE64 Siemens AG
+UFE65 CHIPOLO d.o.o.
+UFE66 Intel Corporation
+UFE67 Lab Sensor Solutions
+UFE68 Capsle Technologies Inc.
+UFE69 Capsle Technologies Inc.
+UFE6A Kontakt Micro-Location Sp. z o.o.
+UFE6B TASER International, Inc.
+UFE6C TASER International, Inc.
+UFE6D The University of Tokyo
+UFE6E The University of Tokyo
+UFE6F LINE Corporation
+UFE70 Beijing Jingdong Century Trading Co., Ltd.
+UFE71 Plume Design Inc
+UFE72 Abbott Medical (formerly St. Jude Medical, Inc.)
+UFE73 Abbott Medical (formerly St. Jude Medical, Inc.)
+UFE74 unwire
+UFE75 TangoMe
+UFE76 TangoMe
+UFE77 Hewlett-Packard Company
+UFE78 Hewlett-Packard Company
+UFE79 Zebra Technologies
+UFE7A Bragi GmbH
+UFE7B Orion Labs, Inc.
+UFE7C Telit Wireless Solutions (Formerly Stollmann E+V GmbH)
+UFE7D Aterica Health Inc.
+UFE7E Awear Solutions Ltd
+UFE7F Doppler Lab
+UFE80 Doppler Lab
+UFE81 Medtronic Inc.
+UFE82 Medtronic Inc.
+UFE83 Blue Bite
+UFE84 RF Digital Corp
+UFE85 RF Digital Corp
+UFE86 HUAWEI Technologies Co., Ltd
+UFE87 Qingdao Yeelink Information Technology Co., Ltd. ( 青岛亿联客信息技术有限公司 )
+UFE88 SALTO SYSTEMS S.L.
+UFE89 B&O Play A/S
+UFE8A Apple, Inc.
+UFE8B Apple, Inc.
+UFE8C TRON Forum
+UFE8D Interaxon Inc.
+UFE8E ARM Ltd
+UFE8F CSR
+UFE90 JUMA
+UFE91 Shanghai Imilab Technology Co.,Ltd
+UFE92 Jarden Safety & Security
+UFE93 OttoQ In
+UFE94 OttoQ In
+UFE95 Xiaomi Inc.
+UFE96 Tesla Motors Inc.
+UFE97 Tesla Motors Inc.
+UFE98 Currant Inc
+UFE99 Currant Inc
+UFE9A Estimote
+UFE9B Samsara Networks, Inc
+UFE9C GSI Laboratories, Inc.
+UFE9D Mobiquity Networks Inc
+UFE9E Renesas Design Netherlands B.V.
+UFE9F Google LLC
+UFEA0 Google LLC
+UFEA3 ITT Industries
+UFEA4 Paxton Access Ltd
+UFEA5 GoPro, Inc.
+UFEA6 GoPro, Inc.
+UFEA7 UTC Fire and Security
+UFEA8 Savant Systems LLC
+UFEA9 Savant Systems LLC
+UFEAA Google LLC
+UFEAB Nokia
+UFEAC Nokia
+UFEAD Nokia
+UFEAE Nokia
+UFEAF Nest Labs Inc
+UFEB0 Nest Labs Inc
+UFEB1 Electronics Tomorrow Limited
+UFEB2 Microsoft Corporation
+UFEB3 Taobao
+UFEB4 WiSilica Inc.
+UFEB5 WiSilica Inc.
+UFEB6 Vencer Co., Ltd
+UFEB7 Meta Platforms, Inc.
+UFEB8 Meta Platforms, Inc.
+UFEB9 LG Electronics
+UFEBA Tencent Holdings Limited
+UFEBB adafruit industries
+UFEBC Dexcom Inc
+UFEBD Clover Network, Inc
+UFEBE Bose Corporation
+UFEBF Nod, Inc.
+UFEC0 KDDI Corporation
+UFEC1 KDDI Corporation
+UFEC2 Blue Spark Technologies, Inc.
+UFEC3 360fly, Inc.
+UFEC4 PLUS Location Systems
+UFEC5 Realtek Semiconductor Corp.
+UFEC6 Kocomojo, LLC
+UFEC7 Apple, Inc.
+UFEC8 Apple, Inc.
+UFEC9 Apple, Inc.
+UFECA Apple, Inc.
+UFECB Apple, Inc.
+UFECC Apple, Inc.
+UFECD Apple, Inc.
+UFECE Apple, Inc.
+UFECF Apple, Inc.
+UFED0 Apple, Inc.
+UFED1 Apple, Inc.
+UFED2 Apple, Inc.
+UFED3 Apple, Inc.
+UFED4 Apple, Inc.
+UFED5 Plantronics Inc.
+UFED6 Broadcom
+UFED7 Broadcom
+UFED8 Google LLC
+UFED9 Pebble Technology Corporation
+UFEDA ISSC Technologies Corp.
+UFEDB Perka, Inc.
+UFEDC Jawbone
+UFEDD Jawbone
+UFEDE Coin, Inc.
+UFEE0 Anhui Huami Information Technology Co., Ltd.
+UFEE1 Anhui Huami Information Technology Co., Ltd.
+UFEE2 Anki, Inc.
+UFEE3 Anki, Inc.
+UFEE4 Nordic Semiconductor ASA
+UFEE5 Nordic Semiconductor ASA
+UFEE6 Silvair, Inc.
+UFEE7 Tencent Holdings Limited.
+UFEE8 Quintic Corp.
+UFEE9 Quintic Corp.
+UFEEA Swirl Networks, Inc.
+UFEEB Swirl Networks, Inc.
+UFEEC Tile, Inc.
+UFEED Tile, Inc.
+UFEEE Polar Electro Oy
+UFEEF Polar Electro Oy
+UFEF0 Intel
+UFEF1 CSR
+UFEF2 CSR
+UFEF3 Google LLC
+UFEF4 Google LLC
+UFEF5 Dialog Semiconductor GmbH
+UFEF6 Wicentric, Inc.
+UFEF7 Aplix Corporation
+UFEF8 Aplix Corporation
+UFEF9 PayPal, Inc.
+UFEFA PayPal, Inc.
+UFEFB Telit Wireless Solutions (Formerly Stollmann E+V GmbH)
+UFEFC Gimbal, Inc.
+UFEFD Gimbal, Inc.
+UFEFE GN Hearing A/S
+UFEFF GN Netcom

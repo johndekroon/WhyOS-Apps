@@ -1,0 +1,12 @@
+#!/bin/sh
+# AirPlay from the menu: Shairport Sync under the badge's name (Settings >
+# General > Name, else "WhyBadge"), until Ctrl-C or the logo key.
+d=${0%/*}
+name=$(setting get name 2>/dev/null)
+[ -n "$name" ] || name=WhyBadge
+echo "AirPlay speaker \"$name\""
+echo
+echo "Choose it as the output on a Mac, iPhone or iPad in"
+echo "the same Wi-Fi network. Ctrl-C stops."
+echo
+exec "$d/shairport-sync" -c "$d/shairport-sync.conf" -a "$name" "$@"

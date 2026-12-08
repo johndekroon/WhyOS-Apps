@@ -1,0 +1,123 @@
+{
+  "name": "BLEak",
+  "description": "Bluetooth LE devices near the badge - what they send and their GATT services",
+  "repository_url": "https://github.com/johndekroon/WhyOS-Apps",
+  "categories": [
+    "hardware"
+  ],
+  "version": "1.0.0",
+  "icon": {
+    "16x16": "icon16.png",
+    "32x32": "icon32.png",
+    "64x64": "icon64.png"
+  },
+  "author": "WhyOS contributors",
+  "license_type": "MIT AND OFL-1.1 AND BSD-3-Clause AND LGPL-2.1-or-later AND LicenseRef-Bluetooth-SIG-Assigned-Numbers",
+  "license_file": "bleak.txt",
+  "application": [
+    {
+      "targets": [
+        "why2025-whyos"
+      ],
+      "type": "whyos",
+      "revision": 1,
+      "executable": "bleak",
+      "external_only": true,
+      "assets": []
+    }
+  ],
+  "whyos": {
+    "id": "bleak",
+    "summary": "Bluetooth LE devices near the badge: what they send, their GATT services",
+    "description": "Shows the Bluetooth LE devices near the badge in a list that updates live: a name (its own,\none read over GATT, or one derived from the advert in grey), tags (TRACKER, BEACON, SENSOR,\nCONN), the address and its type, the vendor, the signal and when it was last heard. Typing\nfilters the list; the square key's options filter and sort it and start a recording.\n\nEnter opens a device in three tabs: Overview, Data (every advert field decoded; the adverts of\ncommon devices, such as trackers, BTHome, Ruuvi, Xiaomi, Govee, Eddystone and Auracast, in\nwords) and Raw. Hunt follows one device's signal, with a tick that speeds up as it gets\ncloser. Watch this device gives an alert when it comes back. A connectable device can be\nconnected to: its GATT services and characteristics are read, written and followed, and BLEak\npairs with it on request (Just Works, a passkey or a number to compare) and keeps the keys on\nthe badge. Identify reads the names of the unnamed devices around. A device that changes its\nprivate address is followed to the new one when everything points that way.\n\nEvery HCI packet is kept in memory (the newest 8192) and shown live, decoded layer by layer;\nthe diamond key explains a packet and its fields. Recordings go to the card as pcapng for\nWireshark, CSV and JSON lines.\n\nBluetooth must be on in Settings. BLEak holds the Bluetooth controller while it runs, so not\nbeside another program that uses it, such as the beacon; the Bluetooth broadcast pauses while\nBLEak is in front, and the logo key, which pauses BLEak, frees the controller. It hears\nadverts only, not connections between other devices, and does not scan while it is connected.\nThe list keeps at most 512 addresses: the one not heard for longest goes.",
+    "source": "https://github.com/johndekroon/WhyOS-Apps/tree/main/apps/bleak/source",
+    "changelog": "First version in the store.",
+    "type": "app",
+    "category": "hardware",
+    "tags": [
+      "bluetooth",
+      "ble",
+      "scanner",
+      "gatt",
+      "tracker",
+      "pcapng",
+      "wireshark"
+    ],
+    "permissions": [
+      "bluetooth"
+    ],
+    "requires": {
+      "os_api": 1,
+      "memory_kb": 2500,
+      "features": [
+        "bluetooth",
+        "display",
+        "keyboard"
+      ]
+    },
+    "storage": {
+      "config": {
+        "max_kb": 32
+      },
+      "data": {
+        "max_mb": 0
+      }
+    },
+    "bundled": [
+      {
+        "name": "uClibc-ng",
+        "version": "1.0.57",
+        "license": "LGPL-2.1-or-later",
+        "source": "https://downloads.uclibc-ng.org/releases/1.0.57/",
+        "license_file": "uClibc-ng.txt"
+      },
+      {
+        "name": "WhyOS SDK and libwb (the screens' drawing library)",
+        "version": "5de569d",
+        "license": "MIT",
+        "source": "https://github.com/johndekroon/WhyOS-Apps/tree/main/apps/bleak/source/sdk",
+        "license_file": "whyos-sdk.txt"
+      },
+      {
+        "name": "bsound (the badge's game sound)",
+        "version": "WhyOS 5de569d",
+        "license": "MIT",
+        "source": "https://github.com/johndekroon/WhyOS-Apps/tree/main/apps/bleak/source/sound",
+        "license_file": "bsound.txt"
+      },
+      {
+        "name": "tinyalsa",
+        "version": "2.0.0",
+        "license": "BSD-3-Clause",
+        "source": "https://github.com/tinyalsa/tinyalsa/archive/v2.0.0/tinyalsa-2.0.0.tar.gz",
+        "license_file": "tinyalsa.txt"
+      },
+      {
+        "name": "Bluetooth SIG Assigned Numbers (names in ids.txt)",
+        "version": "2026-11-19",
+        "license": "LicenseRef-Bluetooth-SIG-Assigned-Numbers",
+        "source": "https://bitbucket.org/bluetooth-SIG/public/src/main/assigned_numbers/",
+        "license_file": "bluetooth-sig.txt"
+      },
+      {
+        "name": "JetBrains Mono (font)",
+        "version": "2.211",
+        "license": "OFL-1.1",
+        "source": "https://github.com/JetBrains/JetBrainsMono",
+        "license_file": "jetbrains-mono.txt"
+      },
+      {
+        "name": "Space Grotesk (font)",
+        "version": "2.000",
+        "license": "OFL-1.1",
+        "source": "https://github.com/floriankarsten/space-grotesk",
+        "license_file": "space-grotesk.txt"
+      }
+    ],
+    "format": 2,
+    "launch": {
+      "info": "Bluetooth LE devices nearby",
+      "icon": "bluetooth"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+# AirPlay (WhyOS sdapps/airplay): Shairport Sync as a receiver, in the
+# menu's terminal window, and raopsend, which sysui runs from this app's
+# directory (/mnt/sd/badge/apps/airplay/raopsend) for AirPlay as the sound
+# output. So the id stays "airplay" and raopsend stays at the top.
+format = 1
+id = "airplay"
+name = "AirPlay"
+version = "1.0.0"
+build = 1
+summary = "The badge as an AirPlay speaker, and AirPlay speakers as its output"
+description = """
+While the app runs, Macs, iPhones and iPads in the same network see the
+badge as an AirPlay speaker under its name (Settings > General > Name,
+else WhyBadge), and what they play comes out of the badge's speaker. It is
+Shairport Sync, AirPlay 1 only: a sender that speaks only AirPlay 2 does
+not see it. One sender at a time (a second one waits), and the sound plays
+2 s after the sender's. The app shows its name in a terminal window;
+Ctrl+C stops it, and the logo key pauses it, which stops the sound.
+
+The package also brings raopsend, which plays the badge's own sound on an
+AirPlay speaker. With the app installed, the Sound panel (Logo+S) lists
+the AirPlay speakers in the network as outputs, and Settings > Sound has
+Find AirPlay speakers. raopsend speaks AirPlay 1, and AirPlay 2 to
+speakers that are open to everyone on the network (a Sonos); a speaker
+that shows a code (an Apple TV) asks for it once. The sound arrives about
+1.5 s late, and raopsend takes about 520 KB of memory while AirPlay is the
+output.
+
+The badge's speaker connector is empty on most badges: without a speaker
+soldered on, the badge as a receiver plays nothing you can hear."""
+author = "Shairport Sync authors, badge port"
+license = "MIT AND BSD-3-Clause AND LGPL-2.1-or-later AND (Apache-2.0 OR GPL-2.0-or-later) AND (BSD-2-Clause OR CC0-1.0)"
+license_file = "airplay.txt"
+homepage = "https://github.com/mikebrady/shairport-sync"
+source = "https://github.com/johndekroon/WhyOS-Apps/tree/main/apps/airplay/source"
+upstream_version = "4.3.7"
+changelog = "First version in the store."
+
+type = "app"
+category = "other"
+tags = ["airplay", "speaker", "audio", "music", "shairport"]
+permissions = ["network"]
+install_location = "sd"
+
+[launch]
+exec = "start"
+info = "speaker for your Mac or iPhone"
+icon = "wifi"
+terminal = "close"
+stack_kb = 128
+
+[requires]
+os_api = 1
+memory_kb = 3500          # estimate, not measured: the 0.5 MB program, about ten threads of 128 KB, and 512 packets of buffer (1.4 MB)
+features = ["wifi", "audio"]
+
+[[bundled]]
+name = "Shairport Sync (with tinysvcmdns and the ALAC decoder)"
+version = "4.3.7"
+license = "MIT AND BSD-3-Clause"
+source = "https://github.com/mikebrady/shairport-sync/archive/4.3.7/shairport-sync-4.3.7.tar.gz"
+license_file = "shairport-sync.txt"
+
+[[bundled]]
+name = "libconfig"
+version = "1.7.3"
+license = "LGPL-2.1-or-later"
+source = "https://github.com/hyperrealm/libconfig/releases/download/v1.7.3/libconfig-1.7.3.tar.gz"
+license_file = "libconfig.txt"
+
+[[bundled]]
+name = "popt"
+version = "1.19"
+license = "MIT"
+source = "http://ftp.rpm.org/popt/releases/popt-1.x/popt-1.19.tar.gz"
+license_file = "popt.txt"
+
+[[bundled]]
+name = "Mbed TLS"
+version = "3.6.6"
+license = "Apache-2.0 OR GPL-2.0-or-later"
+source = "https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.6"
+license_file = "mbedtls.txt"
+
+[[bundled]]
+name = "Monocypher (in raopsend)"
+version = "4.0.2"
+license = "BSD-2-Clause OR CC0-1.0"
+source = "https://monocypher.org/download/monocypher-4.0.2.tar.gz"
+license_file = "monocypher.txt"
+
+[[bundled]]
+name = "tinyalsa"
+version = "2.0.0"
+license = "BSD-3-Clause"
+source = "https://github.com/tinyalsa/tinyalsa/archive/v2.0.0/tinyalsa-2.0.0.tar.gz"
+license_file = "tinyalsa.txt"
+
+[[bundled]]
+name = "uClibc-ng"
+version = "1.0.57"
+license = "LGPL-2.1-or-later"
+source = "https://downloads.uclibc-ng.org/releases/1.0.57/"
+license_file = "uClibc-ng.txt"
