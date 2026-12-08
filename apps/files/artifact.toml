@@ -1,4 +1,4 @@
 # The prebuilt files/ archive (docs/repository.md §1.1), written by tools/import-sdapp.py
 path = "files.tar.gz"
-sha256 = "b0aed36df3feec3b2863ace6b269d7a7cea6b98faf5fd9ab74d5fd174f22359a"
-built_from = "this repository's files/build.sh with WhyOS libwb at 62fb3a2, 2026-11-12"
+sha256 = "dc9db3d98532b6a1883c1895fa673614f4ed74af2888e199fea09ac35dba1a96"
+built_from = "this repository's files/build/build.sh with WhyOS libwb at 72c1ca1, 2026-12-08"
