@@ -710,7 +710,7 @@
      "assets": [],
      "executable": "hideous",
      "external_only": true,
-     "revision": 8,
+     "revision": 9,
      "targets": [
       "why2025-whyos"
      ],
@@ -731,7 +731,7 @@
    "license_type": "MIT AND OFL-1.1 AND LGPL-2.1-or-later",
    "name": "HIDeous",
    "repository_url": "https://github.com/johndekroon/WhyOS-Apps",
-   "version": "1.2.1",
+   "version": "1.2.2",
    "whyos": {
     "bundled": [
      {
@@ -757,8 +757,8 @@
      }
     ],
     "category": "utilities",
-    "changelog": "Typing on Windows: letters next to a change between capitals and small letters no longer come out in the wrong case. Shift, Ctrl and Alt now change in a report of their own, never in the one a key goes down in.",
-    "description": "The badge as a USB keyboard and mouse for a computer. Save texts you\ntype often, such as an address, a long command or a login sequence,\nand let the badge type them.\n\nTyping a text:\n- Connect the computer to the badge's bottom USB-C port, and unplug the\n  side port: while it is connected, the computer does not see the badge.\n- Click where the text should go, choose the text in the list and press\n  Enter. Esc stops the typing.\n\nMaking a text: the triangle adds one, the cross edits it, and the\nsquare has the other options (type, edit, move, delete). A text has a\nname for the list and up to 1000 bytes. In the editor:\n- Shift+Enter starts a new line, Tab types a tab.\n- Shift with Esc, Backspace or an arrow puts in that key.\n- Ctrl or Alt with a key puts in that shortcut, such as Ctrl+C.\n- The square puts in any other key or shortcut, such as F5, Win+R or\n  Ctrl+Alt+Delete.\n- The triangle puts in a pause of half a second, for example to let a\n  window open after Win+R. Press it again for a longer pause.\n\nKeyboard layout: the badge sends keys, not letters, so set the\ncomputer's layout in the settings (cloud key): US, US International or\nUS on a Mac. With other layouts, such as German or French, some\ncharacters come out wrong. Accented letters and the euro sign work with\nthe last two, but you can only add them by editing snippets.txt over\nSSH.\n\nKeyboard and mouse: open the first row of the list. Every key goes to\nthe computer as you press and release it, so shortcuts work as on any\nkeyboard. The triangle switches between two modes:\n- Mouse mode: the arrows move the pointer (tap for one pixel, hold to\n  go faster), Ctrl is the left button (hold it to drag), Alt the right\n  one, Fn+Ctrl the middle one, Fn+Up/Down scrolls and Esc goes back to\n  the list. The other keys type.\n- Keyboard mode: every key types, Esc and the arrows too. Ctrl+Alt+\n  Delete is Ctrl, Alt, Fn and Backspace; Alt+F4 is Alt, Fn and the\n  circle.\nIn both, the square is the Windows key (Cmd on a Mac), the cross is\nEsc, Fn+Backspace is Delete, Fn with a symbol key is F1-F6 and Fn with\n1 to = is F1-F12. Keep awake (the square on that row) nudges the\npointer every 30 seconds while the app is open, so the computer does\nnot lock or show you as away. The mouse needs WhyOS from 2026-10-20 or\nlater.\n\nThe texts are stored as plain text on the badge, so do not save\npasswords in them.",
+    "changelog": "A Medium typing speed between Fast and Slow (settings, cloud key): every key pressed and let go, about three times as fast as Slow. Try it when letters come out wrong at Fast, as on some Windows computers.",
+    "description": "The badge as a USB keyboard and mouse for a computer. Save texts you\ntype often, such as an address, a long command or a login sequence,\nand let the badge type them.\n\nTyping a text:\n- Connect the computer to the badge's bottom USB-C port, and unplug the\n  side port: while it is connected, the computer does not see the badge.\n- Click where the text should go, choose the text in the list and press\n  Enter. Esc stops the typing.\n\nMaking a text: the triangle adds one, the cross edits it, and the\nsquare has the other options (type, edit, move, delete). A text has a\nname for the list and up to 1000 bytes. In the editor:\n- Shift+Enter starts a new line, Tab types a tab.\n- Shift with Esc, Backspace or an arrow puts in that key.\n- Ctrl or Alt with a key puts in that shortcut, such as Ctrl+C.\n- The square puts in any other key or shortcut, such as F5, Win+R or\n  Ctrl+Alt+Delete.\n- The triangle puts in a pause of half a second, for example to let a\n  window open after Win+R. Press it again for a longer pause.\n\nKeyboard layout: the badge sends keys, not letters, so set the\ncomputer's layout in the settings (cloud key): US, US International or\nUS on a Mac. If letters come out wrong, set the typing speed to Medium,\nor Slow for remote desktops. With other layouts, such as German or French, some\ncharacters come out wrong. Accented letters and the euro sign work with\nthe last two, but you can only add them by editing snippets.txt over\nSSH.\n\nKeyboard and mouse: open the first row of the list. Every key goes to\nthe computer as you press and release it, so shortcuts work as on any\nkeyboard. The triangle switches between two modes:\n- Mouse mode: the arrows move the pointer (tap for one pixel, hold to\n  go faster), Ctrl is the left button (hold it to drag), Alt the right\n  one, Fn+Ctrl the middle one, Fn+Up/Down scrolls and Esc goes back to\n  the list. The other keys type.\n- Keyboard mode: every key types, Esc and the arrows too. Ctrl+Alt+\n  Delete is Ctrl, Alt, Fn and Backspace; Alt+F4 is Alt, Fn and the\n  circle.\nIn both, the square is the Windows key (Cmd on a Mac), the cross is\nEsc, Fn+Backspace is Delete, Fn with a symbol key is F1-F6 and Fn with\n1 to = is F1-F12. Keep awake (the square on that row) nudges the\npointer every 30 seconds while the app is open, so the computer does\nnot lock or show you as away. The mouse needs WhyOS from 2026-10-20 or\nlater.\n\nThe texts are stored as plain text on the badge, so do not save\npasswords in them.",
     "format": 2,
     "id": "hideous",
     "launch": {
@@ -766,10 +766,10 @@
      "info": "type texts; keyboard and mouse"
     },
     "package": {
-     "installed_size": 389275,
-     "sha256": "87f210272c34f690a7cac5e8c118430d89ad19825154c4239c246914bfc3adaf",
-     "size": 179433,
-     "url": "https://raw.githubusercontent.com/johndekroon/WhyOS-Apps/main/dist/v1/packages/hideous-1.2.1.wpk"
+     "installed_size": 389375,
+     "sha256": "8f2b23759d13b80d10346abe5d802b3214517f736072398bf6aff1ff0df7d14f",
+     "size": 179510,
+     "url": "https://raw.githubusercontent.com/johndekroon/WhyOS-Apps/main/dist/v1/packages/hideous-1.2.2.wpk"
     },
     "permissions": [
      "hid"

@@ -216,7 +216,7 @@ def main():
     check("US skips", s["notice"], "Typed 2 characters; skipped 4 the layout cannot type")
     check("US keys", us_text(a.presses()), "'a")
     s = a.run("\\5\\n\\d\\n\\e", shot="settings")
-    check("layout saved", a.file("settings"), "layout=1\nslow=0\nmouse=1\n")
+    check("layout saved", a.file("settings"), "layout=1\nspeed=0\nmouse=1\n")
     s = a.run("\\d\\n")
     check("intl notice", s["notice"], "Typed 6 characters")
     check("intl: no key down with a modifier change", mixed(a.hid), [])
@@ -228,7 +228,7 @@ def main():
         (0, 0x34), (0, 0x2c), (0, 0x04),	# ' space a
     ])
     s = a.run("\\5\\n\\d\\d\\n\\e")
-    check("mac saved", a.file("settings"), "layout=2\nslow=0\nmouse=1\n")
+    check("mac saved", a.file("settings"), "layout=2\nspeed=0\nmouse=1\n")
     a.run("\\d\\n")
     check("mac: no key down with a modifier change", mixed(a.hid), [])
     check("mac keys", a.presses(), [
@@ -238,12 +238,20 @@ def main():
         (0x06, 0x1f),				# Option-Shift-2
         (0, 0x34), (0, 0x04),			# ' a
     ])
-    s = a.run("\\5\\d\\n\\d\\n\\e")
-    check("slow saved", a.file("settings"), "layout=2\nslow=1\nmouse=1\n")
+    # Medium and Slow: every key pressed and let go, a modifier on its own
+    # (they differ only in the wait after each report, which the host skips)
     a.file("snippets.txt", "x\tHi\n")
-    a.run("\\d\\n")
-    check("slow reports", [l[:2] + l[4:6] for l in open(a.hid).read().split() if len(l) == 16],
-          ["0200", "020b", "0200", "0000", "000c", "0000", "0000"])
+    for keys, name, saved in (("\\5\\d\\n\\d\\n\\e", "medium", "1"), ("\\5\\d\\n\\d\\d\\n\\e", "slow", "2")):
+        s = a.run(keys, shot="speed" if name == "medium" else None)
+        check(name + " saved", a.file("settings"), "layout=2\nspeed=%s\nmouse=1\n" % saved)
+        a.run("\\d\\n")
+        check(name + " reports", [l[:2] + l[4:6] for l in open(a.hid).read().split() if len(l) == 16],
+              ["0200", "020b", "0200", "0000", "000c", "0000", "0000"])
+    a.file("settings", "layout=2\nslow=1\nmouse=1\n")
+    s = a.run("\\5\\d\\n")
+    check("a settings file from before Medium: slow=1 is Slow", s["screen"], "settings speed")
+    a.run("\\5\\d\\n\\n\\e")
+    check("its next save", a.file("settings"), "layout=2\nspeed=2\nmouse=1\n")
 
     # the editor
     b = App(exe, shots)

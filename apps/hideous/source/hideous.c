@@ -113,6 +113,7 @@
 #define TEXT_MAX	1000		/* bytes in a text */
 #define LOG_MAX		20
 #define SLOW_US		15000		/* after each report, at the slow speed */
+#define MEDIUM_US	4000		/* and at medium */
 
 struct snip { char name[NM_MAX + 1], text[TEXT_MAX + 1]; };
 
@@ -124,11 +125,12 @@ enum { POP_NONE, POP_HELP, POP_MENU, POP_DELETE, POP_LAYOUT, POP_SPEED, POP_TYPI
        POP_KEY };
 enum { LAY_US, LAY_INTL, LAY_MAC, N_LAY };
 enum { NOTE_OK, NOTE_WARN, NOTE_BAD };
+enum { SP_FAST, SP_MEDIUM, SP_SLOW };
 enum { M_TYPE, M_EDIT, M_UP, M_DOWN, M_DELETE, M_MOUSE, M_KEYBOARD, M_AWAKE };
 
 static const char *const lay_names[N_LAY] = { "US", "US International", "US on a Mac" };
 static const char *const lay_subs[N_LAY] = { "no accents", "dead keys", "Option for accents" };
-static const char *const speed_names[2] = { "Fast", "Slow" };
+static const char *const speed_names[3] = { "Fast", "Medium", "Slow" };
 static const char *const mspeed_names[3] = { "Slow", "Normal", "Fast" };
 
 static struct {
@@ -138,7 +140,7 @@ static struct {
 	int kmods;			/* Insert key: the modifiers chosen */
 	int menu[6], n_menu;		/* the square key's items (M_...) */
 	int set_focus;			/* the settings' row */
-	int layout, slow, mspeed;
+	int layout, speed, mspeed;	/* speed: SP_... */
 	int computer;			/* usbd: a computer has configured the keyboard */
 	char notice[120];
 	int note;			/* NOTE_... */
@@ -711,8 +713,10 @@ static void load_settings(void)
 		return;
 	if ((p = strstr(b, "layout=")) && p[7] >= '0' && p[7] < '0' + N_LAY)
 		C.layout = p[7] - '0';
-	if ((p = strstr(b, "slow=")))
-		C.slow = p[5] == '1';
+	if ((p = strstr(b, "speed=")) && p[6] >= '0' && p[6] <= '2')
+		C.speed = p[6] - '0';
+	else if ((p = strstr(b, "slow=")))	/* before Medium: Fast or Slow */
+		C.speed = p[5] == '1' ? SP_SLOW : SP_FAST;
 	if ((p = strstr(b, "mouse=")) && p[6] >= '0' && p[6] <= '2')
 		C.mspeed = p[6] - '0';
 }
@@ -722,7 +726,7 @@ static void save_settings(void)
 	char b[48] = "layout=";
 
 	cat_int(b, C.layout);
-	cat(cat(b, "\nslow="), C.slow ? "1\n" : "0\n");
+	cat(cat_int(cat(b, "\nspeed="), C.speed), "\n");
 	cat_int(cat(b, "mouse="), C.mspeed);
 	cat(b, "\n");
 	write_file(set_path, b, (int)strlen(b));
@@ -1428,14 +1432,14 @@ static void draw_settings(void)
 	static const struct wb_icon *const ics[3] = { &r_keyboard, &r_bolt, &r_usb };
 	static const char *const notes[3] = {
 		"The keyboard layout the computer uses: otherwise symbols come out wrong.",
-		"Slow is for remote desktops and virtual machines that drop keys.",
+		"Medium if letters come out wrong; Slow for remote desktops.",
 		"How fast the pointer goes when an arrow is held down.",
 	};
 	int y = WB_ROWS_TOP;
 
 	header("HIDEOUS \xe2\x80\xba", "Settings");
 	for (int i = 0; i < 3; i++, y += ROW_H + 12 + 24 + 20) {
-		const char *v = i == 2 ? mspeed_names[C.mspeed] : i ? speed_names[C.slow] : lay_names[C.layout];
+		const char *v = i == 2 ? mspeed_names[C.mspeed] : i ? speed_names[C.speed] : lay_names[C.layout];
 
 		wb_row(X0, y, XW, ROW_H, ics[i], labels[i], 0, v, WB_ROW_OPEN, 0, C.set_focus == i);
 		text(&f_ui16, X0 + 6, y + ROW_H + 12, notes[i], WB_COLOR_TEXT_MID, 0);
@@ -1611,10 +1615,11 @@ static void draw_pop(void)
 			   0, 0, pick, 2);
 		break;
 	case POP_SPEED:
-		it[0].label = speed_names[0];
-		it[1].label = speed_names[1];
-		it[1].sub = "for remote desktops";
-		menu_popup("SETTINGS", "Typing speed", "2 options", it, 0, 2, C.pf, C.slow, 0, 0, pick, 2);
+		for (int i = 0; i < 3; i++)
+			it[i].label = speed_names[i];
+		it[1].sub = "each key pressed and let go";
+		it[2].sub = "for remote desktops";
+		menu_popup("SETTINGS", "Typing speed", "3 options", it, 0, 3, C.pf, C.speed, 0, 0, pick, 2);
 		break;
 	case POP_MSPEED:
 		for (int i = 0; i < 3; i++)
@@ -1835,8 +1840,8 @@ static int hid_rep(unsigned char mods, unsigned char key)
 	if (hid_out(rep, 1000))
 		return -1;
 #ifndef SN_HOST
-	if (C.slow)
-		usleep(SLOW_US);
+	if (C.speed != SP_FAST)
+		usleep(C.speed == SP_SLOW ? SLOW_US : MEDIUM_US);
 #endif
 	return 0;
 }
@@ -1851,11 +1856,12 @@ static unsigned char held_key, held_mods;	/* what the last report holds down (Fa
  * lets go of everything first and puts the new modifiers down on their
  * own ("He": Shift, Shift+h, nothing, e). The same key twice ("ll",
  * Option+e then e) gets a report between with only the modifiers held.
- * Slow: pressed and let go, a modifier going down first, on its own.
+ * Medium and Slow: pressed and let go, a modifier going down first, on
+ * its own, with a wait after every report (hid_rep).
  */
 static int tap(const struct tap *t)
 {
-	if (!C.slow && !t->apart) {
+	if (C.speed == SP_FAST && !t->apart) {
 		if (held_mods != t->mods) {
 			if (held_key && hid_rep(0, 0))
 				return -1;
@@ -2633,7 +2639,7 @@ static int keypop_key(int code)
 static int pop_key(int code)
 {
 	int n = C.pop == POP_MENU || C.pop == POP_HIDMENU ? C.n_menu :
-		C.pop == POP_LAYOUT ? N_LAY : C.pop == POP_MSPEED ? 3 : 2, pick = C.pf;
+		C.pop == POP_LAYOUT ? N_LAY : C.pop == POP_MSPEED || C.pop == POP_SPEED ? 3 : 2, pick = C.pf;
 
 	if (C.pop == POP_KEY)
 		return keypop_key(code);
@@ -2692,7 +2698,7 @@ static int pop_key(int code)
 		save_settings();
 		break;
 	case POP_SPEED:
-		C.slow = pick;
+		C.speed = pick;
 		C.pop = POP_NONE;
 		save_settings();
 		break;
@@ -2745,7 +2751,7 @@ static int key(int code)
 			C.set_focus++;
 		else if (code == KEY_ENTER) {
 			C.pop = C.set_focus == 2 ? POP_MSPEED : C.set_focus ? POP_SPEED : POP_LAYOUT;
-			C.pf = C.set_focus == 2 ? C.mspeed : C.set_focus ? C.slow : C.layout;
+			C.pf = C.set_focus == 2 ? C.mspeed : C.set_focus ? C.speed : C.layout;
 		}
 		return 3;
 	case SC_HID:		/* what hid_key() leaves: Esc in mouse mode */

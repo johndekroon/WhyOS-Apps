@@ -2,8 +2,8 @@
 format = 1
 id = "hideous"
 name = "HIDeous"
-version = "1.2.1"
-build = 8
+version = "1.2.2"
+build = 9
 summary = "HIDeous lets you control your computer using pre-recorded input from your badge."
 description = """
 The badge as a USB keyboard and mouse for a computer. Save texts you
@@ -29,7 +29,8 @@ name for the list and up to 1000 bytes. In the editor:
 
 Keyboard layout: the badge sends keys, not letters, so set the
 computer's layout in the settings (cloud key): US, US International or
-US on a Mac. With other layouts, such as German or French, some
+US on a Mac. If letters come out wrong, set the typing speed to Medium,
+or Slow for remote desktops. With other layouts, such as German or French, some
 characters come out wrong. Accented letters and the euro sign work with
 the last two, but you can only add them by editing snippets.txt over
 SSH.
@@ -58,7 +59,7 @@ license = "MIT AND OFL-1.1 AND LGPL-2.1-or-later"
 license_file = "hideous.txt"
 homepage = "https://github.com/johndekroon/WhyOS-Apps"
 source = "https://github.com/johndekroon/WhyOS-Apps/tree/main/apps/hideous/source"
-changelog = "Typing on Windows: letters next to a change between capitals and small letters no longer come out in the wrong case. Shift, Ctrl and Alt now change in a report of their own, never in the one a key goes down in."
+changelog = "A Medium typing speed between Fast and Slow (settings, cloud key): every key pressed and let go, about three times as fast as Slow. Try it when letters come out wrong at Fast, as on some Windows computers."
 
 type = "app"
 category = "utilities"
