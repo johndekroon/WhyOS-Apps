@@ -1841,28 +1841,38 @@ static int hid_rep(unsigned char mods, unsigned char key)
 	return 0;
 }
 
-static unsigned char held_key;	/* what the last report holds down (Fast) */
+static unsigned char held_key, held_mods;	/* what the last report holds down (Fast) */
 
 /*
- * One key. Fast: one report, the key (with its modifiers) taking the place
- * of the last one; a computer reads that as the last key let go and this
- * one pressed, modifiers first. Only the same key twice ("ll", Option+e
- * then e) needs a report with nothing held between. Slow: pressed and let
- * go, a modifier going down first, on its own.
+ * One key. Fast: one report, the key taking the place of the last one; a
+ * computer reads that as the last key let go and this one pressed. The
+ * modifiers never change in the report a key goes down in: Windows may
+ * take Shift let go and e pressed together as E. So a change of modifiers
+ * lets go of everything first and puts the new modifiers down on their
+ * own ("He": Shift, Shift+h, nothing, e). The same key twice ("ll",
+ * Option+e then e) gets a report between with only the modifiers held.
+ * Slow: pressed and let go, a modifier going down first, on its own.
  */
 static int tap(const struct tap *t)
 {
 	if (!C.slow && !t->apart) {
-		if (held_key == t->key && hid_rep(0, 0))
+		if (held_mods != t->mods) {
+			if (held_key && hid_rep(0, 0))
+				return -1;
+			if (t->mods && hid_rep(t->mods, 0))
+				return -1;
+		} else if (held_key == t->key && hid_rep(t->mods, 0)) {
 			return -1;
+		}
 		held_key = t->key;
+		held_mods = t->mods;
 		return hid_rep(t->mods, t->key);
 	}
 	if (t->mods && hid_rep(t->mods, 0))
 		return -1;
 	if (hid_rep(t->mods, t->key) || hid_rep(t->mods, 0))
 		return -1;
-	held_key = 0;
+	held_key = held_mods = 0;
 	return t->mods ? hid_rep(0, 0) : 0;
 }
 
@@ -2270,7 +2280,7 @@ static void type_snip(int i)
 	label_of(i, C.typing, sizeof(C.typing));
 	C.total = cp_count(s);
 	C.typed = 0;
-	held_key = 0;
+	held_key = held_mods = 0;
 	C.pop = POP_TYPING;
 	wb_rec_invalidate();	/* drawn whole: typing_progress() keeps the panel */
 	present();
@@ -2284,7 +2294,7 @@ static void type_snip(int i)
 				failed = 1;
 				break;
 			}
-			held_key = 0;
+			held_key = held_mods = 0;
 #ifdef SN_HOST
 			if (hid_fd >= 0)
 				send_out(hid_fd, "wait\n", 5);

@@ -2,7 +2,7 @@
 
 HIDeous is our own program, written for the badge. The files are copied
 from WhyOS `sdapps/hideous/`, `patches/buildroot/overlay-src/`
-and `libwb/` at commit `2ad512d`:
+and `libwb/` at commit `f59465e`:
 
 | File | What |
 |---|---|

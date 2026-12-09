@@ -278,18 +278,18 @@
    "author": "WhyOS-Apps contributors",
    "category": "tools",
    "commands": [],
-   "details_sha256": "c4a560756edfd0679899b0965200c948fbea26b13ba591c4cec4adc594d6caa3",
+   "details_sha256": "34947d6dc214e6f34d5fcedaadfb4b90bf85cddad086837731ba28e99a4da992",
    "id": "hideous",
    "install_location": "sd",
    "latest": {
-    "build": 7,
+    "build": 8,
     "package": {
-     "installed_size": 389211,
-     "sha256": "774c58309ce141bb21fc77bdf618c271a8f14919b13cd860a203dac7dcb24bd7",
-     "size": 179422,
-     "url": "https://raw.githubusercontent.com/johndekroon/WhyOS-Apps/main/dist/v1/packages/hideous-1.2.0.wpk"
+     "installed_size": 389275,
+     "sha256": "87f210272c34f690a7cac5e8c118430d89ad19825154c4239c246914bfc3adaf",
+     "size": 179433,
+     "url": "https://raw.githubusercontent.com/johndekroon/WhyOS-Apps/main/dist/v1/packages/hideous-1.2.1.wpk"
     },
-    "version": "1.2.0"
+    "version": "1.2.1"
    },
    "menu_icon": "keyboard",
    "name": "HIDeous",
@@ -311,7 +311,7 @@
    ],
    "terminal": false,
    "type": "app",
-   "updated": "2026-12-08"
+   "updated": "2026-12-09"
   },
   {
    "author": "badge port",
@@ -914,7 +914,7 @@
  "base_url": "https://raw.githubusercontent.com/johndekroon/WhyOS-Apps/main/dist/v1/",
  "categories_sha256": "008a1abc805e1472c954a04b31694e3d93f070cab3d860fd6e1ec99abf98aa59",
  "format": 1,
- "generated": "2026-12-08T16:00:30Z",
- "serial": 57,
+ "generated": "2026-12-09T09:34:48Z",
+ "serial": 58,
  "source": "whyos"
 }

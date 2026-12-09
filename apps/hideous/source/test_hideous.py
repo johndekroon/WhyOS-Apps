@@ -49,6 +49,20 @@ def mouse(hid):
     return out
 
 
+def mixed(hid):
+    """Reports in which a key goes down while the modifiers change: Windows may
+    read those in the wrong order (Shift let go and e pressed as E)."""
+    out, pm, pk = [], 0, 0
+    for line in open(hid).read().split():
+        if len(line) != 16:
+            continue
+        mods, key = int(line[0:2], 16), int(line[4:6], 16)
+        if key and key != pk and mods != pm:
+            out.append(line[:2] + line[4:6])
+        pm, pk = mods, key
+    return out
+
+
 def us_text(ps):
     return "".join(US[k][1 if m & 0x22 else 0] for m, k in ps)
 
@@ -181,13 +195,16 @@ def main():
     s = a.run("\\d\\n")
     check("loaded with CRLF", len(s["snips"]), 1)
     check("all of ASCII", us_text(a.presses()), every)
-    # Fast: one report per key, a release only between the same key twice
-    a.file("snippets.txt", "x\tHello\n")
+    check("all of ASCII: no key down with a modifier change", mixed(a.hid), [])
+    # Fast: one report per key; a change of modifiers on its own, the same
+    # key twice with only the modifiers between
+    a.file("snippets.txt", "x\tHello LL\n")
     a.run("\\d\\n")
     reports = [l for l in open(a.hid).read().split() if len(l) == 16]
     check("fast reports", [l[:2] + l[4:6] for l in reports],
-          ["020b", "0008", "000f", "0000", "000f", "0012", "0000"])
-    check("fast text", us_text(a.presses()), "Hello")
+          ["0200", "020b", "0000", "0008", "000f", "0000", "000f", "0012", "002c",
+           "0000", "0200", "020f", "0200", "020f", "0000"])
+    check("fast text", us_text(a.presses()), "Hello LL")
     a.file("snippets.txt", "#c\r\n\t" + every.replace("\\", "\\\\") + "\r\n")
     s = a.run("\\d\\n", computer=False, shot="nocomputer")
     check("no computer", s["notice"], "No computer: connect one to the bottom USB-C port (J8)")
@@ -202,6 +219,7 @@ def main():
     check("layout saved", a.file("settings"), "layout=1\nslow=0\nmouse=1\n")
     s = a.run("\\d\\n")
     check("intl notice", s["notice"], "Typed 6 characters")
+    check("intl: no key down with a modifier change", mixed(a.hid), [])
     check("intl keys", a.presses(), [
         (0, 0x34), (0, 0x08),			# ' e
         (0x02, 0x34), (0, 0x08),		# " e
@@ -212,6 +230,7 @@ def main():
     s = a.run("\\5\\n\\d\\d\\n\\e")
     check("mac saved", a.file("settings"), "layout=2\nslow=0\nmouse=1\n")
     a.run("\\d\\n")
+    check("mac: no key down with a modifier change", mixed(a.hid), [])
     check("mac keys", a.presses(), [
         (0x04, 0x08), (0, 0x08),		# Option-e e
         (0x04, 0x18), (0, 0x08),		# Option-u e

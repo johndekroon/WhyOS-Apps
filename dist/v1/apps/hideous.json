@@ -74,6 +74,19 @@
  "type": "app",
  "versions": [
   {
+   "build": 8,
+   "changelog": "Typing on Windows: letters next to a change between capitals and small letters no longer come out in the wrong case. Shift, Ctrl and Alt now change in a report of their own, never in the one a key goes down in.",
+   "package": {
+    "installed_size": 389275,
+    "sha256": "87f210272c34f690a7cac5e8c118430d89ad19825154c4239c246914bfc3adaf",
+    "size": 179433,
+    "url": "https://raw.githubusercontent.com/johndekroon/WhyOS-Apps/main/dist/v1/packages/hideous-1.2.1.wpk"
+   },
+   "published": "2026-12-09T09:34:47Z",
+   "source_archive": "https://raw.githubusercontent.com/johndekroon/WhyOS-Apps/main/dist/v1/sources/hideous-1.2.1-source.tar.gz",
+   "version": "1.2.1"
+  },
+  {
    "build": 7,
    "changelog": "Keyboard and mouse: the badge is now a full keyboard for the computer as well as its mouse, with a mouse mode and a keyboard mode (the triangle switches). The square is the Windows key, the cross Esc, and Fn gives Delete and F1-F12, so Ctrl+Alt+Delete and Alt+F4 work. In mouse mode Ctrl and Alt are the buttons.",
    "package": {
