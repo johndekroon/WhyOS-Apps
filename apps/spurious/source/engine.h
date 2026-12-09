@@ -27,6 +27,7 @@ struct eng_cfg {
 	int fix_gain;		/* the band: fix the lowest automatic gain of the tunings (D10) */
 	int dc;			/* the C6 suppresses the centre spike */
 	int run_ms;		/* each SPEC run */
+	int catch_iq;		/* an I/Q burst after every run (the burst catcher) */
 };
 
 struct engine {
@@ -52,6 +53,7 @@ struct engine {
 	int bl[2], bl_sent[2];		/* backlights: wanted and told */
 	int want_iq;
 	int iq_tries;			/* the burst asked again after it was lost or damaged */
+	int iq_rate;			/* the burst's sample rate, in Hz */
 	/* parser */
 	int expect;			/* what the reply in flight is */
 	int run_mhz, run_rate, run_bins;	/* the SPEC run in flight */

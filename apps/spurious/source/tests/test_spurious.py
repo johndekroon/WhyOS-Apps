@@ -6,6 +6,7 @@ screen: unit/test_logic.c. On the badge: Tools/usb/hil/test_hil_spurious.py.
 
     python3 -m pytest -q sdapps/spurious/tests
 """
+import json
 import os
 import re
 import struct
@@ -24,7 +25,7 @@ import whyos_testing  # noqa: E402
 from whyos_testing import App  # noqa: E402
 import fakesdr  # noqa: E402
 
-SOURCES = [os.path.join(APP, f) for f in ("spurious.c", "view.c", "engine.c", "store.c")]
+SOURCES = [os.path.join(APP, f) for f in ("spurious.c", "view.c", "engine.c", "store.c", "iqview.c")]
 DATA = "/mnt/sd/badge/appdata/spurious"
 SHOTS = os.environ.get("SHOTS")
 VOID = (0x0A, 0x0A, 0x14)
@@ -82,9 +83,9 @@ def listening(app):
 
 def test_logic(tmp_path):
     out = whyos_testing.unit(os.path.join(HERE, "unit", "test_logic.c"),
-                             [os.path.join(APP, f) for f in ("view.c", "engine.c", "store.c")], tmp_path,
-                             flags=())
-    assert out.strip().endswith("0 of 13 failed"), out
+                             [os.path.join(APP, f) for f in ("view.c", "engine.c", "store.c", "iqview.c")], tmp_path,
+                             flags=("-lm",))    # the test makes its bursts with libm; the app does not
+    assert out.strip().endswith("0 of 19 failed"), out
 
 
 def test_name_and_icon():
@@ -118,7 +119,8 @@ def test_asks_first_with_cancel_focused(tmp_path, radio):
     assert "▲" not in dict(s["keybar"]) and "#2" not in dict(s["keybar"]), s["keybar"]
     shot(app, "radio-off")
     app.press("■")
-    assert [l.split("\t")[0] for l in app.screen["popup"]["items"]] == ["Recordings…"], app.screen["popup"]
+    items = [l.split("\t")[0] for l in app.screen["popup"]["items"]]
+    assert items == ["Recordings…", "I/Q bursts…"], app.screen["popup"]
     app.press("Esc", "Enter")                 # Enter asks again
     assert app.screen["popup"]["title"] == "Wi-Fi, Bluetooth and LoRa go off"
     app.press("Enter")
@@ -167,12 +169,20 @@ def test_zoom_and_tune(tmp_path, radio):
     assert "FREQ 2437" in cmds, cmds
     assert any(c.startswith("SPEC 300 ") for c in cmds), cmds
     shot(app, "live-40")
+    app.press("Up", "Up", "Up")         # 20, 10, 5 MHz: from 10 MHz at 16 MS/s (rate code 6)
+    app.advance(2)
+    assert any(c.startswith("SPEC 300 1 1 1 6 ") for c in commands(radio[1], app))
+    shot(app, "live-5")
+    app.press("Up")                     # 5 MHz is the narrowest
+    app.press("Down", "Down")           # 20 MHz: 40 MS/s again
+    app.advance(2)
+    assert commands(radio[1], app)[-1].startswith("SPEC 300 1 1 1 1 "), commands(radio[1], app)[-3:]
     app.press("■")
     s = app.screen
     assert s["popup"]["kind"] == "menu"
     labels = s["popup"]["items"]
-    assert labels == ["Tune to…", "Go to a channel…", "Recordings…", "Save screenshot", "Save I/Q burst",
-                      "Clear the waterfall"]
+    assert labels == ["Tune to…", "Go to a channel…", "Recordings…", "I/Q bursts…", "Save screenshot",
+                      "Save I/Q burst", "Catch bursts", "Clear the waterfall"]
     app.press("Enter")                  # Tune to…
     s = app.screen
     assert s["popup"]["kind"] == "text" and s["popup"]["title"] == "Tune to"
@@ -221,7 +231,8 @@ def test_settings_reach_the_radio(tmp_path, radio):
     assert s["title"] == "Settings"
     labels = [r["label"] for r in s["rows"]]
     assert labels == ["Gain", "Manual gain step", "Resolution", "Smoothing", "Waterfall", "Channel markers",
-                      "Peak line", "Suppress the center spike", "Ask before the radio goes off"]
+                      "Peak line", "Suppress the center spike", "Catch threshold",
+                      "Ask before the radio goes off"]
     live_check(app)
 
 
@@ -261,6 +272,12 @@ def test_record_list_and_play(tmp_path, radio):
     assert len(files) == 1
     size = os.path.getsize(os.path.join(rec_dir, files[0]))
     assert size > 64 + 10 * 648 and (size - 64) % 648 == 0
+    # every spectrum, not the waterfall's rows: the fake C6 sends 40 a second
+    with open(os.path.join(rec_dir, files[0]), "rb") as f:
+        body = f.read()[64:]
+    ms = [struct.unpack("<I", body[i:i + 4])[0] for i in range(0, len(body), 648)]
+    gaps = sorted(b - a for a, b in zip(ms, ms[1:]))
+    assert gaps[len(gaps) // 2] < 60, gaps
     app.press("■", "Down", "Down", "Enter")   # Recordings…
     s = app.screen
     assert s["title"] == "Recordings" and s["title_right"] == "1 recording"
@@ -300,7 +317,7 @@ def test_no_radio_service(tmp_path):
 
 def test_iq_burst(tmp_path, radio):
     app = listening(spurious(tmp_path, radio[0]))
-    app.press("■", "Down", "Down", "Down", "Down", "Enter")
+    app.press("■", *["Down"] * 5, "Enter")      # Save I/Q burst
     app.advance(2)
     assert "CAP16 16380 1" in commands(radio[1], app)
     iq = app.path(DATA + "/iq")
@@ -310,6 +327,23 @@ def test_iq_burst(tmp_path, radio):
     with open(os.path.join(iq, names[1])) as f:
         meta = f.read()
     assert '"core:datatype": "ci8"' in meta and '"core:sample_rate": 40000000' in meta
+    # valid JSON, and it names its samples: SigMF readers (inspectrum) look for a .sigmf-data otherwise
+    assert json.loads(meta)["global"]["core:dataset"] == names[0]
+    live_check(app)
+
+
+def test_iq_burst_follows_the_zoom(tmp_path, radio):
+    """Zoomed to 10 MHz the radio samples at 16 MS/s, and so does the burst."""
+    app = listening(spurious(tmp_path, radio[0]))
+    app.press("Up", "Up", "Up")         # 40, 20, 10 MHz
+    app.advance(2)
+    app.press("■", *["Down"] * 5, "Enter")      # Save I/Q burst
+    app.advance(2)
+    assert "CAP16 16380 6" in commands(radio[1], app)
+    iq = app.path(DATA + "/iq")
+    meta = [n for n in os.listdir(iq) if n.endswith(".sigmf-meta")]
+    with open(os.path.join(iq, meta[0])) as f:
+        assert '"core:sample_rate": 16000000' in f.read()
     live_check(app)
 
 
@@ -317,7 +351,7 @@ def test_iq_burst_lost_once_is_asked_again(tmp_path, radio, monkeypatch):
     """A burst cut short on the line (an overrun on the badge's UART) is asked again and saved."""
     monkeypatch.setattr(fakesdr, "CUT_CAPTURES", 1)
     app = listening(spurious(tmp_path, radio[0]))
-    app.press("■", "Down", "Down", "Down", "Down", "Enter")
+    app.press("■", *["Down"] * 5, "Enter")      # Save I/Q burst
     app.advance(6)
     assert commands(radio[1], app).count("CAP16 16380 1") == 2
     assert any(l.startswith("Lost on the line, going on after: CAP16") for l in app.screen["log"])
@@ -329,7 +363,7 @@ def test_iq_burst_lost_once_is_asked_again(tmp_path, radio, monkeypatch):
 def test_iq_burst_lost_three_times_says_so(tmp_path, radio, monkeypatch):
     monkeypatch.setattr(fakesdr, "CUT_CAPTURES", 3)
     app = listening(spurious(tmp_path, radio[0]))
-    app.press("■", "Down", "Down", "Down", "Down", "Enter")
+    app.press("■", *["Down"] * 5, "Enter")      # Save I/Q burst
     app.advance(12)
     assert commands(radio[1], app).count("CAP16 16380 1") == 3
     assert "The I/Q burst did not come whole three times" in app.screen["log"]   # and the message
@@ -339,7 +373,7 @@ def test_iq_burst_lost_three_times_says_so(tmp_path, radio, monkeypatch):
 
 def test_screenshot(tmp_path, radio):
     app = listening(spurious(tmp_path, radio[0]))
-    app.press("■", "Down", "Down", "Down", "Enter")
+    app.press("■", *["Down"] * 4, "Enter")      # Save screenshot
     app.advance(1)
     d = app.path(DATA + "/snapshots")
     names = sorted(os.listdir(d))
@@ -398,3 +432,126 @@ def test_playback_keys_draw_in_bands_as_whole(tmp_path):
     app.press("▲", "Fn+Left", "Up", "Right", "Right")
     assert app.screen["title"] == "Recording"
     app.check()
+
+
+# ---- I/Q bursts: the catcher, the list, the burst over time ----------------------------------
+
+def test_catch_bursts(tmp_path, radio, monkeypatch):
+    """Catching: a short run, then a burst, again and again; only bursts with a signal in them are
+    kept, with where it is as their SigMF annotation; the menu stops it."""
+    monkeypatch.setattr(fakesdr, "BURSTS", True)
+    app = listening(spurious(tmp_path, radio[0]))
+    app.press("■", *["Down"] * 6)
+    assert app.screen["popup"]["items"][6] == "Catch bursts"
+    app.press("Enter")
+    app.advance(3)
+    s = app.screen
+    cmds = commands(radio[1], app)
+    asked = cmds.count("CAP16 16380 1")
+    assert asked >= 4 and any(c.startswith("SPEC 100 ") for c in cmds), cmds[-12:]
+    caught = [l for l in s["log"] if l.startswith("Burst caught: ")]
+    assert caught and "dB over the noise" in caught[0], s["log"]
+    shot(app, "catching")
+    iq = app.path(DATA + "/iq")
+    metas = sorted(n for n in os.listdir(iq) if n.endswith(".sigmf-meta"))
+    # every other burst has one: about half kept, and only those
+    assert len(caught) == len(metas) and abs(len(metas) - asked // 2) <= 1, (len(metas), asked)
+    with open(os.path.join(iq, metas[0])) as f:
+        ann = json.loads(f.read())["annotations"][0]
+    # the fake's burst: from 5460 for 2047 samples; found to the 64-sample block
+    assert abs(ann["core:sample_start"] - 5460) < 64 and abs(ann["core:sample_count"] - 2047) < 128, ann
+    app.press("■")
+    assert app.screen["popup"]["items"][6] == "Stop catching"
+    app.press(*["Down"] * 6, "Enter")
+    assert "Catching stopped" in app.screen["log"]
+    n = commands(radio[1], app).count("CAP16 16380 1")
+    app.advance(3)
+    assert commands(radio[1], app).count("CAP16 16380 1") == n
+    live_check(app)
+
+
+def test_catching_stops_at_25(tmp_path, radio, monkeypatch):
+    monkeypatch.setattr(fakesdr, "BURSTS", True)
+    app = listening(spurious(tmp_path, radio[0]))
+    app.press("■", *["Down"] * 6, "Enter")
+    app.advance(12)
+    s = app.screen
+    assert len([l for l in s["log"] if l.startswith("Burst caught: ")]) == 25, s["log"][-5:]
+    n = commands(radio[1], app).count("CAP16 16380 1")
+    app.advance(2)
+    assert commands(radio[1], app).count("CAP16 16380 1") == n
+    app.press("■")
+    assert app.screen["popup"]["items"][6] == "Catch bursts"
+    live_check(app)
+
+
+def iq_files(n=16380, rate=16000000, mhz=2426, a=6000, b=7000, khz=1000, annotate=True):
+    """A burst as the app saves it: noise of +-3, a tone of 60 from a to b at khz off the centre."""
+    import math
+    import random
+    rng = random.Random(2)
+    cs8 = bytearray()
+    for s in range(n):
+        i, q = rng.randint(-3, 3), rng.randint(-3, 3)
+        if a <= s < b:
+            ph = 2 * math.pi * khz * 1000 * s / rate
+            i += int(60 * math.cos(ph))
+            q += int(60 * math.sin(ph))
+        cs8 += struct.pack("bb", i, q)
+    meta = {"global": {"core:datatype": "ci8", "core:sample_rate": rate, "core:dataset": "x.cs8",
+                       "core:version": "1.0.0"},
+            "captures": [{"core:sample_start": 0, "core:frequency": mhz * 1000000}],
+            "annotations": [{"core:sample_start": a, "core:sample_count": b - a}] if annotate else []}
+    return bytes(cs8), json.dumps(meta, indent=2).encode()
+
+
+def test_burst_list_and_view(tmp_path):
+    """Without the radio: Options › I/Q bursts lists the bursts, Enter shows one over time, on its
+    burst, zoomable; the triangle changes the FFT; Delete removes both files."""
+    cs8, meta = iq_files()
+    files = {DATA + "/iq/20261209-004305.cs8": cs8, DATA + "/iq/20261209-004305.sigmf-meta": meta}
+    app = spurious(tmp_path, str(tmp_path / "none.sock"), files=files)
+    app.press("Enter")                  # Cancel: the radio stays off
+    app.press("■")
+    assert app.screen["popup"]["items"] == ["Recordings…", "I/Q bursts…"]
+    app.press("Down", "Enter")
+    s = app.screen
+    assert s["title"] == "I/Q bursts" and s["title_right"] == "1 burst"
+    assert s["rows"][0]["label"] == "9 Dec, 00:43:05"
+    assert s["rows"][0]["sub"] == "2 426 MHz · 16 MS/s · 1.02 ms · burst 62.5 µs", s["rows"][0]
+    app.press("Enter")
+    s = app.screen
+    assert s["title"] == "Burst" and s["eyebrow"] == "I/Q BURST › 9 DEC, 00:43:05"
+    assert dict(s["keybar"])["#2"] == "fft 128" and dict(s["keybar"])["#3"] == "burst"
+    shot(app, "burst")
+    px = app.pixels
+    # the burst in the middle, its tone 1 MHz over the centre: 7/16 of the way down the spectrogram
+    on = whyos_testing.sbsim.pixel(px, 64 + 316, 376 + 7 * 276 // 16)
+    off = whyos_testing.sbsim.pixel(px, 64 + 316, 376 + 40)
+    assert sum(on) > 500 and sum(off) < 200, (on, off)
+    app.press("▲")
+    assert dict(app.screen["keybar"])["#2"] == "fft 256"
+    app.press("Up", "Up", "Down", "Left", "Right", "Enter", "✕")
+    assert app.screen["title"] == "Burst"
+    app.press("■", "Enter")             # Delete
+    s = app.screen
+    assert s["popup"]["title"] == "Delete this burst?"
+    app.press("Down", "Enter")
+    s = app.screen
+    assert s["title"] == "I/Q bursts" and not s["rows"], s
+    assert not os.listdir(app.path(DATA + "/iq"))
+    live_check(app)
+
+
+def test_files_opens_a_burst(tmp_path):
+    cs8, meta = iq_files(rate=40000000, mhz=2442, annotate=False)
+    path = DATA + "/iq/bench.cs8"
+    app = App(SOURCES, "spurious", tmp_path, files={path: cs8, DATA + "/iq/bench.sigmf-meta": meta},
+              env={"PERMISSIONS": "sdr"})
+    app.args = [path]
+    s = app.screen
+    assert s["title"] == "Burst" and s["popup"] is None and s["eyebrow"] == "I/Q BURST › BENCH"
+    assert s["keybar"][-1] == ["Esc", "close"]
+    app.press("✕")                      # found without an annotation: the view goes to it
+    app.press("Esc")
+    assert app.closed

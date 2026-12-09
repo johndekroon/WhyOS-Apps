@@ -4,7 +4,7 @@
 #include <limits.h>
 #include <string.h>
 
-static const int span_khz[SPAN_N] = { BAND_HI_KHZ - BAND_LO_KHZ, 40000, 20000 };
+static const int span_khz[SPAN_N] = { BAND_HI_KHZ - BAND_LO_KHZ, 40000, 20000, 10000, 5000 };
 /* the band's tunings: their middles (+-15 MHz) overlap a little */
 static const int band_mhz[BAND_TUNINGS] = { 2414, 2442, 2470 };
 
@@ -27,6 +27,11 @@ int view_tunings(const struct view *v, int mhz[BAND_TUNINGS])
 	}
 	mhz[0] = v->center_mhz;
 	return 1;
+}
+
+int view_rate_hz(const struct view *v)
+{
+	return span_khz[v->span] < 16000 ? 16000000 : 40000000;
 }
 
 int view_usable_khz(const struct view *v, int rate_hz)
@@ -252,7 +257,9 @@ char *view_mhz_text(int khz, char *buf, int size, int decimals)
 	}
 	if (decimals) {
 		p = add(p, end, ".");
-		add(p, end, (const char[]){ '0' + (khz % 1000) / 100, 0 });
+		p = add(p, end, (const char[]){ '0' + (khz % 1000) / 100, 0 });
+		if (decimals > 1)
+			add(p, end, (const char[]){ '0' + (khz % 100) / 10, 0 });
 	}
 	return buf;
 }

@@ -370,6 +370,10 @@ static void on_line(struct engine *e, const char *line)
 			e->expect = EX_NONE;
 			e->runs++;
 			e->lost = 0;
+			if (e->cfg.catch_iq && !e->want_iq) {
+				e->want_iq = 1;
+				e->iq_tries = 0;
+			}
 			if (to_int(line + 7, 0))	/* the status */
 				say(e, "A run ended early: ", line);
 		}
@@ -470,7 +474,7 @@ void eng_feed(struct engine *e, const uint8_t *p, int n, uint32_t now_ms)
 					if (eng_crc32(0, e->iq, e->iq_n * 2) == e->data_crc) {
 						if (e->iq_done)
 							e->iq_done(e->ctx, e->iq, e->iq_n, e->freq_mhz,
-								   eng_rate_hz(1), e->gain_seen);
+								   e->iq_rate, e->gain_seen);
 					} else {
 						say(e, "An I/Q burst came damaged", 0);
 						iq_again(e);
@@ -561,7 +565,9 @@ static void next_command(struct engine *e, uint32_t now_ms)
 		e->want_iq = 0;
 		memcpy(cmd, "CAP16 ", 6);
 		p = add_int(cmd + 6, ENG_IQ_SAMPLES);
-		memcpy(p, " 1", 3);
+		*p++ = ' ';
+		add_int(p, c->rate_code);
+		e->iq_rate = eng_rate_hz(c->rate_code);
 		ask(e, cmd, EX_DATA_HEAD, now_ms);
 		return;
 	}

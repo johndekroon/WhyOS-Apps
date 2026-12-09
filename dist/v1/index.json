@@ -795,6 +795,49 @@
    "updated": "2026-11-10"
   },
   {
+   "author": "WhyOS-Apps contributors",
+   "category": "hardware",
+   "commands": [],
+   "details_sha256": "2e84124078c90fe9a9cb14fd21360b3f758b9ca2a9e90fa95bd0c2bb47b2116b",
+   "id": "spurious",
+   "install_location": "sd",
+   "latest": {
+    "build": 1,
+    "package": {
+     "installed_size": 460611,
+     "sha256": "90638282a01ee62e1de41d67f0851728b480aa94af9f06cc1fbed9da5ec303fc",
+     "size": 220849,
+     "url": "https://raw.githubusercontent.com/johndekroon/WhyOS-Apps/main/dist/v1/packages/spurious-1.0.0.wpk"
+    },
+    "version": "1.0.0"
+   },
+   "menu_icon": "bottle",
+   "name": "SDRunk",
+   "requires": {
+    "features": [
+     "display",
+     "keyboard"
+    ],
+    "memory_kb": 2300,
+    "os_api": 1
+   },
+   "summary": "The 2.4 GHz band as a spectrum and a waterfall, from the badge's own radio",
+   "tags": [
+    "sdr",
+    "spectrum",
+    "waterfall",
+    "radio",
+    "wifi",
+    "bluetooth",
+    "zigbee",
+    "iq",
+    "sigmf"
+   ],
+   "terminal": false,
+   "type": "app",
+   "updated": "2026-12-09"
+  },
+  {
    "author": "WhyOS-Apps",
    "category": "store",
    "commands": [
@@ -914,7 +957,7 @@
  "base_url": "https://raw.githubusercontent.com/johndekroon/WhyOS-Apps/main/dist/v1/",
  "categories_sha256": "008a1abc805e1472c954a04b31694e3d93f070cab3d860fd6e1ec99abf98aa59",
  "format": 1,
- "generated": "2026-12-09T09:43:50Z",
- "serial": 59,
+ "generated": "2026-12-09T11:40:04Z",
+ "serial": 60,
  "source": "whyos"
 }

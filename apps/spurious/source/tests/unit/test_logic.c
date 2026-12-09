@@ -7,6 +7,8 @@
 #include "../../view.h"
 #include "../../engine.h"
 #include "../../store.h"
+#include "../../iqview.h"
+#include <math.h>
 
 static struct view v;
 
@@ -79,6 +81,34 @@ CHECK_TEST(coarse_bins_fill_every_column)
 	view_frame(&v, 2440, 40000000, 256, b, 0);
 	for (int c = 0; c < VIEW_COLS; c++)
 		CHECK(v.live[c] >= 0);
+}
+
+CHECK_TEST(narrow_spans_sample_slower)
+{
+	static uint8_t b[1024];
+	int lo, hi;
+	char t[16];
+
+	view_init(&v);
+	CHECK_EQ(view_rate_hz(&v), 40000000);
+	v.span = SPAN_20;
+	CHECK_EQ(view_rate_hz(&v), 40000000);
+	v.span = SPAN_5;	/* 5 MHz of a 16 MS/s capture: 15.6 kHz bins, 7.9 kHz columns */
+	v.center_mhz = 2426;
+	view_reset(&v);
+	CHECK_EQ(view_rate_hz(&v), 16000000);
+	view_range(&v, &lo, &hi);
+	CHECK_EQ(lo, 2423500);
+	CHECK_EQ(hi, 2428500);
+	/* a 1 MHz wide signal at the centre covers a fifth of the plot, no more */
+	spectrum(b, 1024, 16000, 50, -500, 500, 90);
+	view_frame(&v, 2426, 16000000, 1024, b, 0);
+	for (int c = 0; c < VIEW_COLS; c++)
+		CHECK(v.live[c] >= 0);
+	CHECK_EQ(v.latest[view_col(&v, 2426200)], 90);
+	CHECK_EQ(v.latest[view_col(&v, 2426600)], 50);
+	CHECK_EQ(v.latest[view_col(&v, 2425400)], 50);
+	CHECK_EQ_STR(view_mhz_text(2426250, t, sizeof(t), 2), "2 426.25");
 }
 
 CHECK_TEST(the_band_uses_each_tunings_middle)
@@ -342,6 +372,171 @@ CHECK_TEST(recording_round_trip)
 	CHECK_EQ_STR(list[0].name, "kitchen oven");
 	CHECK_EQ(rec_list(dir, list, 4), 1);
 	CHECK_EQ_STR(list[0].name, "kitchen oven");
+}
+
+/* ---- an I/Q burst over time --------------------------------------------------- */
+
+static int8_t iqb[2 * IQ_MAX_SAMPLES];
+static struct iqview iv;
+
+/* noise of +-3, and a tone of amplitude amp at khz from sample a to b (b <= a: none) */
+static void burst(int n, int rate, int khz, int amp, int a, int b)
+{
+	unsigned r = 1;
+
+	for (int s = 0; s < n; s++) {
+		double i, q;
+
+		r = r * 1103515245 + 12345;
+		i = (int)(r >> 16) % 7 - 3;
+		r = r * 1103515245 + 12345;
+		q = (int)(r >> 16) % 7 - 3;
+		if (s >= a && s < b) {
+			double ph = 2 * M_PI * khz * 1000.0 * s / rate;
+
+			i += amp * cos(ph);
+			q += amp * sin(ph);
+		}
+		iqb[2 * s] = (int8_t)lrint(i);
+		iqb[2 * s + 1] = (int8_t)lrint(q);
+	}
+}
+
+CHECK_TEST(a_burst_is_found_where_it_is)
+{
+	int at, len, over;
+
+	burst(16380, 16000000, 1500, 60, 6000, 7000);
+	CHECK_EQ(iq_find(iqb, 16380, 10, &at, &len, &over), 1);
+	/* to the block: 64 samples */
+	CHECK(at <= 6000 && at > 6000 - IQ_BLOCK);
+	CHECK(at + len >= 7000 && at + len < 7000 + IQ_BLOCK);
+	CHECK(over > 200);	/* 20 dB and more over noise of +-3 */
+	/* none in noise, none in a tone all the way through, none under a threshold too high */
+	burst(16380, 16000000, 0, 0, 0, 0);
+	CHECK_EQ(iq_find(iqb, 16380, 6, &at, &len, &over), 0);
+	burst(16380, 16000000, 1500, 60, 0, 16380);
+	CHECK_EQ(iq_find(iqb, 16380, 6, &at, &len, &over), 0);
+	burst(16380, 16000000, 1500, 6, 6000, 7000);
+	CHECK_EQ(iq_find(iqb, 16380, 20, &at, &len, &over), 0);
+}
+
+CHECK_TEST(the_burst_view_opens_on_the_burst)
+{
+	int c;
+
+	burst(16380, 16000000, 1500, 60, 6000, 7000);
+	memset(&iv, 0, sizeof(iv));
+	iq_open(&iv, iqb, 16380, 16000000, 10);
+	CHECK(iv.burst_len > 0);
+	CHECK_EQ(iv.fft, 128);
+	CHECK_EQ(iv.marker, iv.burst_start);
+	/* zoomed in, the burst inside, at least half of what is shown */
+	CHECK(iv.zoom > 0);
+	CHECK(iv.t0 <= iv.burst_start && iv.t0 + iq_span(&iv) >= iv.burst_start + iv.burst_len);
+	CHECK(iq_span(&iv) >= 2 * iv.burst_len && iq_span(&iv) < 4 * iv.burst_len + 2 * IQ_BLOCK);
+	iq_compute(&iv);
+	c = iq_col(&iv, 6500);
+	CHECK(c >= 0 && c < VIEW_COLS);
+	CHECK_EQ(iq_peak_khz(&iv, c), 1500);	/* 125 kHz bins: 1500 is one */
+	CHECK(iv.env[c] > iv.env[iq_col(&iv, iv.t0 + 10)] + 30);
+	/* the spectrogram: bright on its row, dark far from it */
+	{
+		int row = (8000 - 1500) * IQ_ROWS / 16000;
+
+		CHECK(iv.img[row][c] > iv.floor + 40);
+		CHECK(iv.img[20][c] < iv.floor + 20);
+	}
+	CHECK_EQ(iq_tenths_us(&iv, 16000), 10000);	/* 1 ms */
+}
+
+CHECK_TEST(full_scale_is_0_dbfs)
+{
+	burst(16380, 16000000, -3000, 124, 0, 16380);
+	memset(&iv, 0, sizeof(iv));
+	iq_open(&iv, iqb, 16380, 16000000, 10);
+	iq_compute(&iv);
+	CHECK_EQ(iq_peak_khz(&iv, 300), -3000);
+	/* a tone of 124 (+-3 noise): -0.2 dB, so a code under 0 dBFS */
+	CHECK(iv.env[300] >= VIEW_FS_CODE - 2 && iv.env[300] <= VIEW_FS_CODE + 1);
+	{
+		int m = 0;
+
+		for (int r = 0; r < IQ_ROWS; r++)
+			if (iv.img[r][300] > m)
+				m = iv.img[r][300];
+		CHECK(m >= VIEW_FS_CODE - 2 && m <= VIEW_FS_CODE);
+	}
+}
+
+CHECK_TEST(burst_view_zoom_and_marker)
+{
+	burst(16380, 40000000, 0, 0, 0, 0);
+	memset(&iv, 0, sizeof(iv));
+	iq_open(&iv, iqb, 16380, 40000000, 10);
+	CHECK_EQ(iv.burst_len, 0);
+	CHECK_EQ(iv.zoom, 0);
+	CHECK_EQ(iq_span(&iv), 16380);
+	CHECK_EQ(iq_zoom_max(&iv), 5);	/* 16380 >> 5 = 511, >> 6 = 255: under IQ_SPAN_MIN */
+	iv.marker = 16300;	/* centred, the view would run past the end */
+	iq_zoom(&iv, 9);
+	CHECK_EQ(iv.zoom, 5);
+	CHECK_EQ(iv.t0 + iq_span(&iv), 16380);	/* at the end, not past it */
+	iq_move(&iv, 10000);
+	CHECK_EQ(iv.marker, 16379);
+	iq_move(&iv, -VIEW_COLS * 3);	/* the view follows the marker */
+	CHECK(iv.marker >= iv.t0 && iv.marker < iv.t0 + iq_span(&iv));
+	iq_zoom(&iv, -9);
+	CHECK_EQ(iv.zoom, 0);
+	CHECK_EQ(iv.t0, 0);
+}
+
+CHECK_TEST(bursts_on_the_card)
+{
+	char dir[256], base[300], meta[320];
+	static uint8_t raw[2 * 2000];
+	struct iq_info list[4];
+	static int8_t back[2 * 2000];
+	int fd, n;
+
+	snprintf(dir, sizeof(dir), "%s/spurious-iq-XXXXXX", getenv("TMPDIR") ? getenv("TMPDIR") : "/tmp");
+	CHECK(mkdtemp(dir) != 0);
+	for (int i = 0; i < 2000; i++) {
+		raw[2 * i] = (uint8_t)(i & 127);
+		raw[2 * i + 1] = (uint8_t)(-(int8_t)(i & 63));	/* the C6's -Q */
+	}
+	snprintf(base, sizeof(base), "%s/20261209-004305", dir);
+	CHECK_EQ(iq_write(base, raw, 2000, 16000000, 2426, 40, 1765237385, 320, 448), 0);
+	snprintf(base, sizeof(base), "%s/20261209-004305-2", dir);
+	CHECK_EQ(iq_write(base, raw, 1000, 40000000, 2442, 40, 1765237385, 0, 0), 0);
+	CHECK_EQ(iq_list(dir, list, 4), 2);
+	/* the same second: the later name first */
+	CHECK_EQ_STR(list[0].name, "20261209-004305-2");
+	CHECK_EQ(list[0].mark_len, 0);
+	CHECK_EQ(list[0].samples, 1000);
+	CHECK_EQ(list[1].rate_hz, 16000000);
+	CHECK_EQ(list[1].mhz, 2426);
+	CHECK_EQ(list[1].mark_start, 320);
+	CHECK_EQ(list[1].mark_len, 448);
+	CHECK_EQ(iq_read(&list[1], back, 2000), 2000);
+	CHECK_EQ(back[2 * 100], 100);
+	CHECK_EQ(back[2 * 100 + 1], 100 & 63);	/* Q the right way round in the file */
+	/* the annotation is SigMF's */
+	snprintf(meta, sizeof(meta), "%s/20261209-004305.sigmf-meta", dir);
+	fd = open(meta, O_RDONLY);
+	CHECK(fd >= 0);
+	{
+		static char json[2048];
+
+		n = read(fd, json, sizeof(json) - 1);
+		close(fd);
+		json[n > 0 ? n : 0] = 0;
+		CHECK(strstr(json, "\"annotations\": [\n    {\n      \"core:sample_start\": 320,\n"
+				   "      \"core:sample_count\": 448,") != 0);
+	}
+	CHECK_EQ(iq_delete(&list[1]), 0);
+	CHECK(access(meta, F_OK) != 0);
+	CHECK_EQ(iq_list(dir, list, 4), 1);
 }
 
 CHECK_MAIN

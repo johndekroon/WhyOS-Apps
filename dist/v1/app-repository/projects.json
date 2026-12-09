@@ -2396,6 +2396,123 @@
    "application": [
     {
      "assets": [],
+     "executable": "spurious",
+     "external_only": true,
+     "revision": 1,
+     "targets": [
+      "why2025-whyos"
+     ],
+     "type": "whyos"
+    }
+   ],
+   "author": "WhyOS-Apps contributors",
+   "categories": [
+    "hardware"
+   ],
+   "description": "The 2.4 GHz band as a spectrum and a waterfall from the badges own radio",
+   "icon": {
+    "16x16": "icon16.png",
+    "32x32": "icon32.png",
+    "64x64": "icon64.png"
+   },
+   "license_file": "spurious.txt",
+   "license_type": "MIT AND OFL-1.1 AND LGPL-2.1-or-later",
+   "name": "SDRunk",
+   "repository_url": "https://github.com/johndekroon/WhyOS-Apps",
+   "version": "1.0.0",
+   "whyos": {
+    "bundled": [
+     {
+      "license": "LGPL-2.1-or-later",
+      "license_file": "uClibc-ng.txt",
+      "name": "uClibc-ng",
+      "source": "https://downloads.uclibc-ng.org/releases/1.0.57/",
+      "version": "1.0.57"
+     },
+     {
+      "license": "OFL-1.1",
+      "license_file": "jetbrains-mono.txt",
+      "name": "JetBrains Mono (font)",
+      "source": "https://github.com/JetBrains/JetBrainsMono",
+      "version": "2.211"
+     },
+     {
+      "license": "OFL-1.1",
+      "license_file": "space-grotesk.txt",
+      "name": "Space Grotesk (font)",
+      "source": "https://github.com/floriankarsten/space-grotesk",
+      "version": "2.000"
+     }
+    ],
+    "category": "hardware",
+    "changelog": "First version in the store.",
+    "description": "SDRunk shows what is on the air around 2.4 GHz: Wi-Fi networks,\nBluetooth, Zigbee, a microwave oven. At the top the spectrum (now), below\nit the waterfall (the last half minute, newest on top); a marker reads\nthe frequency, the level and the channel. It receives with the badge's\nown radio chip, the ESP32-C6, which runs an SDR firmware instead of\nWi-Fi while the app listens. It only receives: no sound, no decoding, no\nsending. The chip hands over short bursts and their spectra, not a\ncontinuous stream; a burst of raw I/Q can be kept and looked at over\ntime, down to the microsecond.\n\nWhile it listens, Wi-Fi, Bluetooth, LoRa and Zigbee are off: an SSH\nsession over Wi-Fi drops, and MeshCore and a Bluetooth broadcast stop.\nStarting asks first (a setting leaves the question out), and the radio\ntakes a few seconds to start. Closing the app, or pausing it with the\nlogo key, gives the radio back, and Wi-Fi returns after a few seconds\n(up to about 15 in tests); going back to the app asks again.\n\nKeys: Left and Right move the marker (held: faster). Up and Down zoom:\nthe whole band (2400 to 2484 MHz), 40, 20, 10 or 5 MHz around the\nmarker; at 10 and 5 MHz the chip samples at 16 MS/s for 2.5 times finer\nbins. Enter centres on the marker, the triangle holds the view or goes\non, the cross records or stops. The square has the options: Tune to\n(1900 to 2850 MHz), Go to a channel (Wi-Fi 1 to 13, Bluetooth 37 to 39,\nZigbee 11 to 26; type to filter), Recordings, I/Q bursts, Save\nscreenshot, Save I/Q burst, Catch bursts and Clear the waterfall.\n\nA recording keeps every spectrum (about 30 a second) and plays back on\nthe same screen without the radio, with pause and 5 s back or on (Fn\nwith Left and Right). A recording can be renamed, deleted or exported\nas CSV. Save screenshot writes the screen as PNG and the spectrum as\nCSV. Save I/Q burst writes 16,380 samples at the view's sample rate as\nsigned bytes with a SigMF description, which tools such as inspectrum\nand URH read.\n\nThe Burst screen shows one burst over time: the power, with the part\nthat stands out from the noise marked, and a spectrogram below it. Up\nand Down zoom in time down to 256 samples, the triangle changes the\nFFT's size (32 to 512), the cross jumps to the burst. Catch bursts keeps\nthe spectrum live and saves the bursts in which a signal stands out\nfrom the noise by the Catch threshold, up to 25. Files opens a\nrecording (.spur) or a burst (.cs8) with the app. Everything goes to\nthe SD card, in badge/appdata/spurious; without a card nothing is saved.\n\nLevels are dBFS: relative, not calibrated to a power. Settings: the\ngain (automatic or a fixed step), the resolution (256 to 2048 bins),\nsmoothing, the waterfall's length (10 s, 30 s or 2 min), channel\nmarkers, the peak line, suppressing the centre spike, the Catch\nthreshold (6 to 20 dB), and asking before the radio goes off.\n\nIt needs a WhyOS image of December 2026 or later: one with the SDR\nfirmware on the radio chip and the service that lends the chip to the\napp.",
+    "format": 2,
+    "id": "spurious",
+    "launch": {
+     "args": "%f",
+     "icon": "bottle",
+     "info": "2.4 GHz spectrum and waterfall",
+     "opens": [
+      "spur",
+      "cs8"
+     ]
+    },
+    "package": {
+     "installed_size": 460611,
+     "sha256": "90638282a01ee62e1de41d67f0851728b480aa94af9f06cc1fbed9da5ec303fc",
+     "size": 220849,
+     "url": "https://raw.githubusercontent.com/johndekroon/WhyOS-Apps/main/dist/v1/packages/spurious-1.0.0.wpk"
+    },
+    "permissions": [
+     "sdr"
+    ],
+    "requires": {
+     "features": [
+      "display",
+      "keyboard"
+     ],
+     "memory_kb": 2300,
+     "os_api": 1
+    },
+    "source": "https://github.com/johndekroon/WhyOS-Apps/tree/main/apps/spurious/source",
+    "storage": {
+     "data": {
+      "folders": [
+       "recordings",
+       "snapshots",
+       "iq"
+      ],
+      "max_mb": 0,
+      "user_folders": [
+       "recordings",
+       "snapshots",
+       "iq"
+      ]
+     }
+    },
+    "summary": "The 2.4 GHz band as a spectrum and a waterfall, from the badge's own radio",
+    "tags": [
+     "sdr",
+     "spectrum",
+     "waterfall",
+     "radio",
+     "wifi",
+     "bluetooth",
+     "zigbee",
+     "iq",
+     "sigmf"
+    ],
+    "type": "app"
+   }
+  },
+  "slug": "spurious"
+ },
+ {
+  "project": {
+   "application": [
+    {
+     "assets": [],
      "executable": "store",
      "internal_only": true,
      "revision": 19,

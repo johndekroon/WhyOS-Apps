@@ -4,7 +4,8 @@
  * (.spur), their CSV, a screenshot (PNG and the spectrum as CSV) and an
  * I/Q burst (.cs8 with a SigMF description). No stdio, no drawing.
  *
- * A .spur file: a 64-byte header, then a row per waterfall row:
+ * A .spur file: a 64-byte header, then a row per spectrum (each row
+ * carries its own time, so any rate plays back as it came):
  *   header  "SPUR1\n\0\0", u32 columns, u32 start (Unix time), u32 rows,
  *           u32 duration (ms), i32 lo, i32 hi (kHz, the first row's), 0s
  *   row     u32 ms since the start, i32 lo, i32 hi (kHz), u8 gain step
@@ -66,9 +67,30 @@ char *rec_stamp(uint32_t unix_time, char *buf, int size);
 /* An RGB565 picture as a PNG (uncompressed deflate): 0 or -1. */
 int png_write(const char *path, const uint16_t *pix, int w, int h, int stride);
 /* An I/Q burst: I and -Q signed bytes from the C6, written as I and Q
- * (.cs8) with a SigMF description (.sigmf-meta) beside it. */
+ * (.cs8) with a SigMF description (.sigmf-meta) beside it; a burst found
+ * in it (mark_len > 0, in samples) is the description's annotation. */
 int iq_write(const char *base, const uint8_t *iq, int samples, int rate_hz, int mhz, int gain,
-	     uint32_t unix_time);
+	     uint32_t unix_time, int mark_start, int mark_len);
+
+/* An I/Q burst on the card: the .cs8, and what its .sigmf-meta says. */
+#define IQ_MAX_LIST	64
+
+struct iq_info {
+	char path[200];		/* the .cs8 */
+	char name[48];		/* without .cs8 */
+	uint32_t start;		/* when it was saved */
+	int samples, rate_hz, mhz;
+	int mark_start, mark_len;	/* the first annotation; 0 long: none */
+	long bytes;		/* both files */
+};
+
+/* The bursts in dir, newest first; how many. */
+int iq_list(const char *dir, struct iq_info *out, int max);
+int iq_info_of(const char *cs8_path, struct iq_info *i);
+/* Its samples (I, Q) into buf, at most max: how many, or -1. */
+int iq_read(const struct iq_info *i, int8_t *buf, int max);
+/* Both files: 0 or -1. */
+int iq_delete(const struct iq_info *i);
 
 /* text helpers, without stdio */
 char *s_add(char *p, char *end, const char *s);

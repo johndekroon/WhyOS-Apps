@@ -490,9 +490,10 @@ int png_write(const char *path, const uint16_t *pix, int w, int h, int stride)
 
 /* ---- an I/Q burst ----------------------------------------------------------- */
 
-int iq_write(const char *base, const uint8_t *iq, int samples, int rate_hz, int mhz, int gain, uint32_t t)
+int iq_write(const char *base, const uint8_t *iq, int samples, int rate_hz, int mhz, int gain, uint32_t t,
+	     int mark_start, int mark_len)
 {
-	char path[220], *p, *end = path + sizeof(path), json[640];
+	char path[220], *p, *end = path + sizeof(path), json[900];
 	static uint8_t out[16380 * 2];
 	time_t tt = t;
 	struct tm tm;
@@ -518,6 +519,10 @@ int iq_write(const char *base, const uint8_t *iq, int samples, int rate_hz, int 
 	end = json + sizeof(json);
 	p = s_add(p, end, "{\n  \"global\": {\n    \"core:datatype\": \"ci8\",\n    \"core:sample_rate\": ");
 	p = s_int(p, end, rate_hz);
+	/* the samples are in the .cs8 beside it, not a .sigmf-data: SigMF's "non-conforming dataset" */
+	p = s_add(p, end, ",\n    \"core:dataset\": \"");
+	p = s_add(p, end, strrchr(base, '/') ? strrchr(base, '/') + 1 : base);
+	p = s_add(p, end, ".cs8\"");
 	p = s_add(p, end, ",\n    \"core:version\": \"1.0.0\",\n    \"core:hw\": \"ESP32-C6 on the WHY2025 badge, ESP-SDR\",\n"
 			  "    \"core:recorder\": \"SDRunk\",\n    \"core:description\": \"One burst; the gain is the radio's step ");
 	p = s_int(p, end, gain);
@@ -536,7 +541,16 @@ int iq_write(const char *base, const uint8_t *iq, int samples, int rate_hz, int 
 	p = s_two(p, end, tm.tm_min);
 	p = s_add(p, end, ":");
 	p = s_two(p, end, tm.tm_sec);
-	p = s_add(p, end, "Z\"\n    }\n  ],\n  \"annotations\": []\n}\n");
+	p = s_add(p, end, "Z\"\n    }\n  ],\n  \"annotations\": [");
+	if (mark_len > 0) {
+		p = s_add(p, end, "\n    {\n      \"core:sample_start\": ");
+		p = s_int(p, end, mark_start);
+		p = s_add(p, end, ",\n      \"core:sample_count\": ");
+		p = s_int(p, end, mark_len);
+		p = s_add(p, end, ",\n      \"core:label\": \"burst\",\n"
+				  "      \"core:comment\": \"Where SDRunk found the signal over the noise\"\n    }\n  ");
+	}
+	p = s_add(p, end, "]\n}\n");
 	s_add(path + strlen(base), path + sizeof(path), ".sigmf-meta");
 	fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	if (fd < 0)
@@ -545,4 +559,137 @@ int iq_write(const char *base, const uint8_t *iq, int samples, int rate_hz, int 
 	fsync(fd);
 	close(fd);
 	return ret;
+}
+
+/* the number after "key": in a SigMF description, or -1 */
+static long long meta_num(const char *json, const char *key)
+{
+	const char *p = strstr(json, key);
+	long long v = 0;
+
+	if (!p)
+		return -1;
+	p += strlen(key);
+	while (*p == '"' || *p == ':' || *p == ' ')
+		p++;
+	if (*p < '0' || *p > '9')
+		return -1;
+	while (*p >= '0' && *p <= '9')
+		v = v * 10 + (*p++ - '0');
+	return v;
+}
+
+int iq_info_of(const char *cs8, struct iq_info *i)
+{
+	char meta[220], json[2048], *dot;
+	const char *base = strrchr(cs8, '/'), *ann;
+	struct stat st;
+	long long v;
+	int fd, n;
+
+	if (stat(cs8, &st) || !S_ISREG(st.st_mode))
+		return -1;
+	memset(i, 0, sizeof(*i));
+	s_add(i->path, i->path + sizeof(i->path), cs8);
+	s_add(i->name, i->name + sizeof(i->name), base ? base + 1 : cs8);
+	dot = strrchr(i->name, '.');
+	if (dot)
+		*dot = 0;
+	i->start = (uint32_t)st.st_mtime;
+	i->samples = (int)(st.st_size / 2);
+	i->bytes = st.st_size;
+	i->rate_hz = 40000000;	/* without a description: the radio's usual rate */
+	s_add(meta, meta + sizeof(meta), cs8);
+	dot = strrchr(meta, '.');
+	if (!dot)
+		return 0;
+	s_add(dot, meta + sizeof(meta), ".sigmf-meta");
+	fd = open(meta, O_RDONLY);
+	if (fd < 0)
+		return 0;
+	n = read(fd, json, sizeof(json) - 1);
+	fstat(fd, &st);
+	close(fd);
+	if (n <= 0)
+		return 0;
+	json[n] = 0;
+	i->bytes += st.st_size;
+	if ((v = meta_num(json, "\"core:sample_rate\"")) > 0)
+		i->rate_hz = (int)v;
+	if ((v = meta_num(json, "\"core:frequency\"")) > 0)
+		i->mhz = (int)(v / 1000000);
+	ann = strstr(json, "\"annotations\"");
+	if (ann && (v = meta_num(ann, "\"core:sample_count\"")) > 0) {
+		i->mark_len = (int)v;
+		v = meta_num(ann, "\"core:sample_start\"");
+		i->mark_start = v > 0 ? (int)v : 0;
+	}
+	return 0;
+}
+
+int iq_list(const char *dir, struct iq_info *out, int max)
+{
+	DIR *d = opendir(dir);
+	struct dirent *de;
+	int n = 0;
+
+	if (!d)
+		return 0;
+	while ((de = readdir(d)) && n < max) {
+		char path[200], *p = path, *end = path + sizeof(path);
+		size_t l = strlen(de->d_name);
+
+		if (l < 5 || strcmp(de->d_name + l - 4, ".cs8"))
+			continue;
+		p = s_add(p, end, dir);
+		p = s_add(p, end, "/");
+		s_add(p, end, de->d_name);
+		if (!iq_info_of(path, &out[n]))
+			n++;
+	}
+	closedir(d);
+	/* newest first; the same second by name */
+	for (int a = 1; a < n; a++)
+		for (int b = a; b > 0 && (out[b].start > out[b - 1].start ||
+					  (out[b].start == out[b - 1].start && strcmp(out[b].name, out[b - 1].name) > 0));
+		     b--) {
+			struct iq_info t = out[b];
+
+			out[b] = out[b - 1];
+			out[b - 1] = t;
+		}
+	return n;
+}
+
+int iq_read(const struct iq_info *i, int8_t *buf, int max)
+{
+	int fd = open(i->path, O_RDONLY);
+	long want = (long)max * 2, got = 0;
+
+	if (fd < 0)
+		return -1;
+	while (got < want) {
+		ssize_t r = read(fd, (char *)buf + got, want - got);
+
+		if (r < 0 && errno == EINTR)
+			continue;
+		if (r <= 0)
+			break;
+		got += r;
+	}
+	close(fd);
+	return (int)(got / 2);
+}
+
+int iq_delete(const struct iq_info *i)
+{
+	char meta[220], *dot;
+
+	s_add(meta, meta + sizeof(meta), i->path);
+	dot = strrchr(meta, '.');
+	if (dot) {
+		s_add(dot, meta + sizeof(meta), ".sigmf-meta");
+		unlink(meta);
+	}
+	return unlink(i->path);
 }

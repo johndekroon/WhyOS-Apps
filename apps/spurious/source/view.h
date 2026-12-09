@@ -17,8 +17,8 @@
 #define VIEW_FS_CODE	169
 #define VIEW_SMOOTH_MAX	8
 
-/* the band view (three tunings), 40 MHz, 20 MHz */
-enum { SPAN_BAND, SPAN_40, SPAN_20, SPAN_N };
+/* the band view (three tunings), 40 and 20 MHz at 40 MS/s, 10 and 5 MHz at 16 MS/s */
+enum { SPAN_BAND, SPAN_40, SPAN_20, SPAN_10, SPAN_5, SPAN_N };
 enum { MARKS_WIFI, MARKS_BLE, MARKS_ZIGBEE, MARKS_NONE };
 
 #define BAND_LO_KHZ	2400000
@@ -55,6 +55,8 @@ struct view {
 void view_range(const struct view *v, int *lo_khz, int *hi_khz);
 /* The tunings this span needs, their centres in MHz; returns how many. */
 int view_tunings(const struct view *v, int mhz[BAND_TUNINGS]);
+/* The sample rate a span is captured at, in Hz: 16 MS/s when it fits, for finer bins. */
+int view_rate_hz(const struct view *v);
 /* How far from its centre a tuning's bins are used, in kHz. */
 int view_usable_khz(const struct view *v, int rate_hz);
 
@@ -101,5 +103,5 @@ static inline const uint8_t *view_row(const struct view *v, int r)
 	return v->wf[(v->wf_head - r + VIEW_ROWS) % VIEW_ROWS];
 }
 
-/* "2 437.0" (MHz with a space between thousands) */
+/* "2 437.0" (MHz with a space between thousands; decimals 0, 1 or 2) */
 char *view_mhz_text(int khz, char *buf, int size, int decimals);

@@ -29,6 +29,11 @@ RATES = {0: 80000000, 1: 40000000, 6: 16000000}
 # bytes: the next CUT_CAPTURES of them, counted down (the app's tests).
 CUT_CAPTURES = 0
 
+# True: 16-bit captures are noise of +-3, and every other one has a burst in
+# it, a tone 1 MHz above the LO from a third of the way for an eighth of it
+# (the app's burst catcher). False: a tone all the way through.
+BURSTS = False
+
 
 class FakeC6:
     def __init__(self, fd, sdrd=False, log=None, answer=True, frame_hz=40.0):
@@ -50,6 +55,7 @@ class FakeC6:
         self.inbuf = b""
         self.stop = False
         self.rng = random.Random(1)
+        self.captures = 0
 
     def note(self, line):
         self.commands.append(line)
@@ -128,7 +134,17 @@ class FakeC6:
             return
         f = 1.0e6  # a tone 1 MHz above the LO
         data = bytearray()
-        if bits == 16:
+        if bits == 16 and BURSTS:
+            self.captures += 1
+            a, b = (n // 3, n // 3 + n // 8) if self.captures % 2 == 0 else (0, 0)
+            for i in range(n):
+                ii, qq = self.rng.randint(-3, 3), self.rng.randint(-3, 3)
+                if a <= i < b:
+                    ph = 2 * math.pi * f * i / hz
+                    ii += int(60 * math.cos(ph))
+                    qq += int(60 * math.sin(ph))
+                data += struct.pack("bb", ii, -qq)
+        elif bits == 16:
             for i in range(n):
                 ph = 2 * math.pi * f * i / hz
                 data += struct.pack("bb", int(60 * math.cos(ph)), -int(60 * math.sin(ph)))

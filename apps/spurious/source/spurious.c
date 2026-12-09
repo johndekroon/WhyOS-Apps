@@ -14,6 +14,7 @@
 #include <time.h>
 #include <unistd.h>
 #include "engine.h"
+#include "iqview.h"
 #include "store.h"
 #include "view.h"
 
@@ -48,12 +49,16 @@ static uint32_t pms_at;		/* the app's clock when prow came */
 static uint32_t pcur_ms;	/* prow's time in the recording */
 static int pzoom, pz0;		/* 0 1 2: all, half, a quarter of the recorded columns from pz0 */
 
+/* the burst catcher: a burst after every short run, kept when one stands out */
+static int catching, caught, tried, iq_manual;
+#define CATCH_MAX	25
+
 static uint16_t lut[512];	/* a level's colour in the waterfall, by its height over the floor (+256) */
 
 static char a_hold[8] = "hold", a_rec[8] = "rec", a_play[8] = "pause";
 static char eyebrow_text[48], tune_value[24], rec_count[8];
 
-static wos_screen spectrum_screen, play_screen, list_screen, channels_screen;
+static wos_screen spectrum_screen, play_screen, list_screen, channels_screen, iqlist_screen, burst_screen;
 static void start_radio(void);
 static void configure(void);
 static void ask_first(void);
@@ -88,6 +93,8 @@ static wos_setting settings[] = {
 	{ "peak", "Peak line", "The highest level since the start", WOS_SWITCH, "1" },
 	{ "dc", "Suppress the center spike", "Also hides a signal exactly at the center", WOS_SWITCH, "1",
 	  .changed = changed },
+	{ "catch", "Catch threshold", "How far a burst must stand out from the noise", WOS_CHOICE, "10",
+	  "6=6 dB|10=10 dB|15=15 dB|20=20 dB" },
 	{ "ask", "Ask before the radio goes off", "Wi-Fi, Bluetooth and LoRa", WOS_SWITCH, "1" },
 	{ 0 }
 };
@@ -98,6 +105,11 @@ static int marks_kind(void)
 
 	return !strcmp(m, "ble") ? MARKS_BLE : !strcmp(m, "zigbee") ? MARKS_ZIGBEE :
 	       !strcmp(m, "none") ? MARKS_NONE : MARKS_WIFI;
+}
+
+static int catch_db(void)
+{
+	return (int)wos_get_int("catch", 10);
 }
 
 static int manual_gain(void)
@@ -115,12 +127,14 @@ static void configure(void)
 	live.wf_ms = (wf < 10 ? 10 : wf) * 1000;
 	live.dc_hidden = (int)wos_get_int("dc", 1);
 	c.n_tunings = view_tunings(&live, c.mhz);
-	c.rate_code = 1;		/* 40 MS/s: 40 MHz a tuning */
+	c.rate_code = view_rate_hz(&live) == 16000000 ? 6 : 1;	/* 40 MS/s: 40 MHz a tuning; 16 for finer bins */
 	c.bins = wos_get_int("bins", 1024);
 	c.gain = manual_gain();
 	c.fix_gain = live.span == SPAN_BAND;
 	c.dc = live.dc_hidden;
-	c.run_ms = live.span == SPAN_BAND ? 150 : 300;
+	/* catching: short runs, a burst after each */
+	c.run_ms = catching ? 100 : live.span == SPAN_BAND ? 150 : 300;
+	c.catch_iq = catching;
 	eng_configure(&eng, &c);
 }
 
@@ -220,13 +234,14 @@ static void paint_header(const struct frame *f)
 	uint32_t pc;
 	int x, w, col = frame_col(f, f->marker_khz), t;
 	int show = f->is_play || mode == M_LIVE;
+	int dec = f->hi - f->lo > 12000 ? 1 : 2;	/* 10 kHz when a column is a few */
 
 	eyebrow(24, 56, eyebrow_text);
 	/* the frequency in a box of fixed width, right-aligned: what is beside it
 	 * stays put as the digits change (B1) */
-	w = text_w(&f_ui28b, "2 484.0 MHz", 0);
+	w = text_w(&f_ui28b, dec > 1 ? "2 484.00 MHz" : "2 484.0 MHz", 0);
 	if (show) {
-		view_mhz_text(f->marker_khz, freq, sizeof(freq), 1);
+		view_mhz_text(f->marker_khz, freq, sizeof(freq), dec);
 		p = freq + strlen(freq);
 		s_add(p, freq + sizeof(freq), " MHz");
 	} else {
@@ -257,6 +272,9 @@ static void paint_header(const struct frame *f)
 	} else if (rec.fd >= 0) {
 		strcpy(pill, "REC");
 		pc = WB_COLOR_ERROR;
+	} else if (catching) {
+		strcpy(pill, "CATCH");
+		pc = WB_COLOR_YELLOW;
 	} else if (holding) {
 		strcpy(pill, "HOLD");
 		pc = WB_COLOR_PINK;
@@ -289,6 +307,11 @@ static void paint_header(const struct frame *f)
 		p = s_int(right, end, at / 60000);
 		p = s_add(p, end, ":");
 		s_add(p, end, (char[]){ '0' + at / 10000 % 6, '0' + at / 1000 % 10, 0 });
+		text_right(&f_mono18, x - 12, 70, right, WB_COLOR_TEXT_MID);
+	} else if (mode == M_LIVE && catching) {
+		p = s_int(right, end, caught);
+		p = s_add(p, end, " caught of ");
+		s_int(p, end, tried);
 		text_right(&f_mono18, x - 12, 70, right, WB_COLOR_TEXT_MID);
 	} else if (mode == M_LIVE) {
 		int g = manual_gain();
@@ -344,8 +367,9 @@ static void paint_plot(const struct frame *f)
 		text_right(&f_mono14, 56, y + 5 - 15, l, WB_COLOR_PLACEHOLDER);
 	}
 	fill(PX0, AXIS_Y, VIEW_COLS, 1, 0x4F4F5F);
-	/* MHz along the axis: every 20 (the band), 10 (40 MHz) or 5 (20 MHz and less) */
-	step = (f->hi - f->lo) > 60000 ? 20000 : (f->hi - f->lo) > 25000 ? 10000 : 5000;
+	/* MHz along the axis: every 20 (the band), 10 (40 MHz), 5 (20 MHz), 2 (10 MHz) or 1 (5 MHz and less) */
+	step = (f->hi - f->lo) > 60000 ? 20000 : (f->hi - f->lo) > 25000 ? 10000 : (f->hi - f->lo) > 12000 ? 5000 :
+	       (f->hi - f->lo) > 6000 ? 2000 : 1000;
 	for (khz = (f->lo + step - 1) / step * step; khz <= f->hi; khz += step) {
 		int x = PX0 + frame_col(f, khz);
 
@@ -523,11 +547,32 @@ static void paint_play(int x, int y, int w, int h)
 
 /* ---- the radio ------------------------------------------------------------ */
 
+static void rec_stop(int quiet);
+
+/* A recording keeps every spectrum (about 30 a second), not only the
+ * waterfall's rows: the columns this one did not reach as they were last. */
+static void rec_add(uint32_t now)
+{
+	int lo, hi;
+
+	view_range(&live, &lo, &hi);
+	if (rec_row(&rec, now - rec_t0, lo, hi,
+		    manual_gain() >= 0 ? manual_gain() : eng.fixed_gain >= 0 && live.span == SPAN_BAND ?
+		    eng.fixed_gain : -1, live.latest)) {
+		rec_stop(1);
+		wos_message("The card is full: the recording stopped.");
+	}
+}
+
 static void on_frame(void *ctx, int mhz, int rate, int n, const uint8_t *bins, int gain)
 {
+	uint32_t now = (uint32_t)wos_ms();
+
 	(void)ctx;
 	gain_now = gain;
-	view_frame(&live, mhz, rate, n, bins, (uint32_t)wos_ms());
+	view_frame(&live, mhz, rate, n, bins, now);
+	if (rec.fd >= 0)
+		rec_add(now);
 }
 
 static void say_saved(const char *what, const char *where)
@@ -554,28 +599,84 @@ static const char *data_dir(const char *sub, char *buf, int size)
 	return access(buf, W_OK) ? 0 : buf;
 }
 
+static void catch_stop(const char *why)
+{
+	catching = 0;
+	configure();
+	if (why)
+		wos_message(why);
+}
+
+/* A burst from the radio: saved when it was asked for, and when the
+ * catcher finds one standing out in it; where it stands out goes into its
+ * description. */
 static void on_iq(void *ctx, const uint8_t *iq, int samples, int mhz, int rate, int gain)
 {
-	char dir[200], base[240], stamp[24], *p;
+	static int8_t fixed[2 * IQ_MAX_SAMPLES];
+	char dir[200], base[240], stamp[24], line[96], *p, *q;
+	int manual = iq_manual || !catching, found, at = 0, len = 0, over = 0, n = 2;
+	long us;
 
 	(void)ctx;
+	iq_manual = 0;
 	if (!iq) {
-		wos_message("The I/Q burst came damaged; try again.");
+		if (manual)
+			wos_message("The I/Q burst came damaged; try again.");
 		return;
 	}
+	if (samples > IQ_MAX_SAMPLES)
+		samples = IQ_MAX_SAMPLES;
+	for (int i = 0; i < samples; i++) {	/* the C6 sends -Q */
+		fixed[2 * i] = (int8_t)iq[2 * i];
+		fixed[2 * i + 1] = (int8_t)(iq[2 * i + 1] == 0x80 ? 127 : -(int8_t)iq[2 * i + 1]);
+	}
+	found = iq_find(fixed, samples, catch_db(), &at, &len, &over);
+	if (!manual) {
+		tried++;
+		if (!found)
+			return;
+	}
 	if (!data_dir("iq", dir, sizeof(dir))) {
+		if (!manual)
+			catch_stop(0);
 		wos_message("Saving needs the SD card.");
 		return;
 	}
+	/* bursts of the same second: -2, -3 */
 	p = s_add(base, base + sizeof(base), dir);
 	p = s_add(p, base + sizeof(base), "/");
-	s_add(p, base + sizeof(base), rec_stamp(time(0), stamp, sizeof(stamp)));
-	if (iq_write(base, iq, samples, rate, mhz, gain, time(0))) {
+	p = q = s_add(p, base + sizeof(base), rec_stamp(time(0), stamp, sizeof(stamp)));
+	for (;;) {
+		s_add(q, base + sizeof(base), ".cs8");
+		if (access(base, F_OK) || n >= 100)
+			break;
+		q = s_add(p, base + sizeof(base), "-");
+		q = s_int(q, base + sizeof(base), n++);
+	}
+	*q = 0;
+	if (iq_write(base, iq, samples, rate, mhz, gain, time(0), found ? at : 0, found ? len : 0)) {
+		if (!manual)
+			catch_stop(0);
 		wos_message("The card did not take the burst.");
 		return;
 	}
-	say_saved("I/Q burst saved", base);
-	wos_message("I/Q burst saved");
+	if (manual) {
+		say_saved("I/Q burst saved", base);
+		wos_message("I/Q burst saved");
+		return;
+	}
+	caught++;
+	us = (long)((long long)len * 1000000 / rate);
+	p = s_add(line, line + sizeof(line), "Burst caught: ");
+	p = s_add(p, line + sizeof(line), strrchr(base, '/') + 1);
+	p = s_add(p, line + sizeof(line), ", ");
+	p = s_tenths(p, line + sizeof(line), over);
+	p = s_add(p, line + sizeof(line), " dB over the noise, ");
+	p = s_int(p, line + sizeof(line), us);
+	s_add(p, line + sizeof(line), " µs");
+	wos_log(line);
+	if (caught >= CATCH_MAX)
+		catch_stop("25 bursts caught: Options › I/Q bursts shows them.");
 }
 
 static void on_state(void *ctx)
@@ -768,17 +869,7 @@ static void app_tick(void)
 		bl_at = now;
 		backlights();
 	}
-	if (view_tick(&live, now) && rec.fd >= 0) {
-		int lo, hi;
-
-		view_range(&live, &lo, &hi);
-		if (rec_row(&rec, now - rec_t0, lo, hi,
-			    manual_gain() >= 0 ? manual_gain() : eng.fixed_gain >= 0 && live.span == SPAN_BAND ?
-			    eng.fixed_gain : -1, view_row(&live, 0))) {
-			rec_stop(1);
-			wos_message("The card is full: the recording stopped.");
-		}
-	}
+	view_tick(&live, now);
 	if (holding)
 		frozen.marker_khz = live.marker_khz;
 	if (eng.fixed_gain != fixed_seen) {	/* the band's gain is fixed now: what came before was at others */
@@ -839,7 +930,7 @@ static int key_live(int code, int ch)
 			frozen.marker_khz = live.marker_khz;
 		return 1;
 	case WOS_KEY_UP:	/* in, around the marker */
-		if (live.span < SPAN_20 && mode == M_LIVE)
+		if (live.span < SPAN_N - 1 && mode == M_LIVE)
 			retune(live.span + 1, live.marker_khz / 1000);
 		return 1;
 	case WOS_KEY_DOWN:
@@ -957,8 +1048,34 @@ static void save_iq(int arg)
 		wos_message("The radio is not listening.");
 		return;
 	}
+	iq_manual = 1;
 	eng_ask_iq(&eng);
 	wos_message("Fetching an I/Q burst…");
+}
+
+static void catch_toggle(int arg)
+{
+	char dir[200];
+
+	(void)arg;
+	if (catching) {
+		catch_stop(0);
+		wos_log("Catching stopped");
+		return;
+	}
+	if (mode != M_LIVE) {
+		wos_message("The radio is not listening.");
+		return;
+	}
+	if (!data_dir("iq", dir, sizeof(dir))) {
+		wos_message("Catching needs the SD card.");
+		return;
+	}
+	catching = 1;
+	caught = tried = 0;
+	configure();
+	eng_ask_iq(&eng);
+	wos_log("Catching bursts");
 }
 
 static void clear_wf(int arg)
@@ -971,13 +1088,18 @@ static void clear_wf(int arg)
 
 static void open_channels(int arg);
 static void open_recordings(int arg);
+static void open_bursts(int arg);
+static char catch_value[16], iq_count[8];
 
+#define OPT_CATCH	6	/* its word changes: Catch bursts, Stop catching */
 static wos_action options[] = {
 	{ 1, "Tune to…", 0, tune_to, 0, 0, tune_value },
 	{ 1, "Go to a channel…", 0, open_channels, 0, 0, "Wi-Fi, BLE, Zigbee" },
 	{ 1, "Recordings…", 0, open_recordings, 0, 0, rec_count },
+	{ 1, "I/Q bursts…", 0, open_bursts, 0, 0, iq_count },
 	{ 1, "Save screenshot", 0, snapshot, 0, 0, "PNG + CSV" },
 	{ 1, "Save I/Q burst", 0, save_iq, 0, 0, ".cs8" },
+	{ 1, "Catch bursts", 0, catch_toggle, 0, 0, catch_value },
 	{ 1, "Clear the waterfall", 0, clear_wf, 0, WOS_SEP, 0 },
 	{ 0 }
 };
@@ -985,6 +1107,7 @@ static wos_action options[] = {
 /* the radio off: only what works without it (B5) */
 static wos_action options_off[] = {
 	{ 1, "Recordings…", 0, open_recordings, 0, 0, rec_count },
+	{ 1, "I/Q bursts…", 0, open_bursts, 0, 0, iq_count },
 	{ 0 }
 };
 
@@ -1047,9 +1170,12 @@ static const struct help_note spectrum_notes[] = {
 			 "the waterfall." },
 	{ "TRY THIS: 2", "Move the marker onto it with left and right: the top shows its frequency and "
 			 "channel. Enter centers it, up zooms in." },
+	{ "ZOOMING", "Up and down: the band, 40, 20, 10 and 5 MHz. At 10 and 5 MHz the radio samples "
+		     "slower, so narrow signals such as Bluetooth show sharper." },
 	{ "TRY THIS: 3", "The cross key records a few minutes, to look at again later under Options, "
 			 "Recordings." },
-	{ "SHORT SIGNALS", "The radio listens in short bursts, so brief signals show now and then." },
+	{ "SHORT SIGNALS", "The radio listens in short bursts, so brief signals show now and then. Options, Catch "
+			   "bursts keeps the moments a signal stands out, to look at closely under I/Q bursts." },
 	{ "THE WHOLE BAND", "It takes three tunings and moves slower than a zoomed view." },
 	{ "THE CENTER", "A signal exactly at the center is hidden; tune 1 MHz beside it." },
 	{ "WI-FI", "While this app listens, Wi-Fi, Bluetooth and LoRa are off. They come back when you "
@@ -1061,7 +1187,7 @@ static void update_spectrum(wos_screen *s)
 {
 	char dir[200];
 	static uint32_t list_at;
-	static int count;
+	static int count, count_iq;
 
 	static int asked;
 
@@ -1080,14 +1206,20 @@ static void update_spectrum(wos_screen *s)
 	view_mhz_text((live.span == SPAN_BAND ? live.marker_khz / 1000 : live.center_mhz) * 1000, tune_value,
 		      sizeof(tune_value), 0);
 	s_add(tune_value + strlen(tune_value), tune_value + sizeof(tune_value), " MHz");
-	/* how many recordings: counted now and then, not at every frame */
+	/* how many recordings and bursts: counted now and then, not at every frame */
 	if (!list_at || (uint32_t)wos_ms() - list_at > 5000) {
 		static struct rec_info all[REC_MAX_LIST];
+		static struct iq_info alliq[IQ_MAX_LIST];
 
 		list_at = wos_ms();
 		count = data_dir("recordings", dir, sizeof(dir)) ? rec_list(dir, all, REC_MAX_LIST) : 0;
+		count_iq = data_dir("iq", dir, sizeof(dir)) ? iq_list(dir, alliq, IQ_MAX_LIST) : 0;
 	}
 	s_int(rec_count, rec_count + sizeof(rec_count), count);
+	s_int(iq_count, iq_count + sizeof(iq_count), count_iq);
+	options[OPT_CATCH].word = catching ? "Stop catching" : "Catch bursts";
+	s_add(s_int(catch_value, catch_value + sizeof(catch_value), catch_db()), catch_value + sizeof(catch_value),
+	      " dB over");
 }
 
 /* the ■ menu's title: the SDK asks the screen's row for it */
@@ -1422,10 +1554,10 @@ static const wos_action rec_keys[] = {
 static const struct help_note rec_notes[] = {
 	{ "WHAT IT KEEPS", "The levels, not the radio signal itself. You cannot listen to a recording or decode "
 			   "what was sent." },
-	{ "RECORDING", "The cross key on the spectrum: minutes of waterfall, to look at here." },
+	{ "RECORDING", "The cross key on the spectrum: every spectrum, about 30 a second, to look at here." },
 	{ "SCREENSHOT", "Options, Save screenshot: one moment as a picture, plus its numbers." },
-	{ "I/Q BURST", "Options, Save I/Q burst: a thousandth of a second of the raw signal, for SDR programs "
-		       "on a computer." },
+	{ "I/Q BURST", "Options, Save I/Q burst: up to a thousandth of a second of the raw signal, shown under "
+		       "I/Q bursts and read by SDR programs on a computer." },
 	{ "WHERE", "On the SD card in appdata/spurious: recordings, snapshots and iq." },
 	{ "PLAYING", "The triangle key pauses or plays; Fn with left or right goes 5 s back or on." },
 	{ 0 }
@@ -1692,12 +1824,514 @@ static void open_playback(const struct rec_info *i)
 		wos_push(&play_screen);
 }
 
+/* ---- I/Q bursts ---------------------------------------------------------------- */
+
+static struct iq_info iqs[IQ_MAX_LIST];
+static int n_iqs;
+static char iq_label[IQ_MAX_LIST][32], iq_sub[IQ_MAX_LIST][80], iq_size[IQ_MAX_LIST][16];
+static char iqs_right[24];
+
+/* "1.02 ms" or "312.5 µs", from tenths of a microsecond */
+static char *dur_text(char *p, char *end, long us10)
+{
+	if (us10 >= 10000) {
+		long h = (us10 + 50) / 100;	/* hundredths of a ms */
+
+		p = s_int(p, end, h / 100);
+		p = s_add(p, end, (char[]){ '.', '0' + h / 10 % 10, '0' + h % 10, 0 });
+		return s_add(p, end, " ms");
+	}
+	p = s_tenths(p, end, (int)us10);
+	return s_add(p, end, " µs");
+}
+
+/* "9 Dec, 00:43:05" from a name such as 20261209-004305 (or -2 after it); 0 if it is not one */
+static int stamp_label(const char *name, char *buf, int size)
+{
+	char *p = buf, *end = buf + size;
+	int mon;
+
+	for (int i = 0; i < 15; i++)
+		if (i == 8 ? name[i] != '-' : name[i] < '0' || name[i] > '9')
+			return 0;
+	if (name[15] && name[15] != '-')
+		return 0;
+	mon = (name[4] - '0') * 10 + name[5] - '0';
+	if (mon < 1 || mon > 12)
+		return 0;
+	p = s_int(p, end, (name[6] - '0') * 10 + name[7] - '0');
+	p = s_add(p, end, " ");
+	p = s_add(p, end, (const char *const[]){ "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep",
+						 "Oct", "Nov", "Dec" }[mon - 1]);
+	p = s_add(p, end, ", ");
+	s_add(p, end, (char[]){ name[9], name[10], ':', name[11], name[12], ':', name[13], name[14], 0 });
+	return 1;
+}
+
+static void load_bursts(void)
+{
+	char dir[200];
+
+	n_iqs = data_dir("iq", dir, sizeof(dir)) ? iq_list(dir, iqs, IQ_MAX_LIST) : 0;
+	for (int i = 0; i < n_iqs; i++) {
+		char *p = iq_sub[i], *end = p + sizeof(iq_sub[i]), f[16];
+		const struct iq_info *b = &iqs[i];
+
+		if (!stamp_label(b->name, iq_label[i], sizeof(iq_label[i])))
+			s_add(iq_label[i], iq_label[i] + sizeof(iq_label[i]), b->name);
+		*p = 0;
+		if (b->mhz) {
+			p = s_add(p, end, view_mhz_text(b->mhz * 1000, f, sizeof(f), 0));
+			p = s_add(p, end, " MHz · ");
+		}
+		p = s_int(p, end, b->rate_hz / 1000000);
+		p = s_add(p, end, " MS/s · ");
+		p = dur_text(p, end, (long)((long long)b->samples * 10000000 / b->rate_hz));
+		if (b->mark_len) {
+			p = s_add(p, end, " · burst ");
+			dur_text(p, end, (long)((long long)b->mark_len * 10000000 / b->rate_hz));
+		}
+		p = s_int(iq_size[i], iq_size[i] + 16, (b->bytes + 1023) / 1024);
+		s_add(p, iq_size[i] + 16, " KB");
+	}
+	s_int(iqs_right, iqs_right + sizeof(iqs_right), n_iqs);
+	s_add(iqs_right + strlen(iqs_right), iqs_right + sizeof(iqs_right), n_iqs == 1 ? " burst" : " bursts");
+}
+
+static void iq_row_of(int i, wos_row *r)
+{
+	memset(r, 0, sizeof(*r));
+	r->label = iq_label[i];
+	r->sub = iq_sub[i];
+	r->value = iq_size[i];
+	r->icon = &r_file;
+	r->kind = WOS_ROW_PLAIN;
+}
+
+static void open_burst(const struct iq_info *i);
+
+static void iq_open_at(int i)
+{
+	if (i >= 0 && i < n_iqs)
+		open_burst(&iqs[i]);
+}
+
+static struct iq_info iq_deleting;
+
+static void iq_delete_done(int choice)
+{
+	if (choice != 1)
+		return;
+	if (iq_delete(&iq_deleting))
+		wos_message("The card did not delete it.");
+	else
+		wos_message("Burst deleted");
+	load_bursts();
+	if (iqlist_screen.focus >= n_iqs && n_iqs)
+		iqlist_screen.focus = n_iqs - 1;
+	if (wos_top() == &burst_screen)
+		wos_pop();
+}
+
+static void iq_delete_ask(const struct iq_info *b, const char *what)
+{
+	static char body[128];
+	char *p = s_add(body, body + sizeof(body), what);
+
+	iq_deleting = *b;
+	s_add(p, body + sizeof(body), ". It cannot be brought back.");
+	wos_ask("Delete this burst?", body, "Cancel|Delete", 0, 1, iq_delete_done);
+}
+
+static void iq_delete_at(int i)
+{
+	if (i >= 0 && i < n_iqs)
+		iq_delete_ask(&iqs[i], iq_sub[i]);
+}
+
+static const wos_action iq_menu[] = {
+	{ 1, "Open", 0, iq_open_at },
+	{ 1, "Delete", 0, iq_delete_at, 0, WOS_SEP | WOS_DANGER },
+	{ 0 }
+};
+
+static const wos_action iq_keys[] = {
+	{ WOS_KEY_ENTER, "open", "Look at the burst over time" },
+	{ 0 }
+};
+
+static const struct help_note iq_notes[] = {
+	{ "WHAT IT KEEPS", "The radio signal itself for a moment: 16,380 samples, 0.4 ms at 40 MS/s or 1 ms at "
+			   "16 MS/s. Between bursts the radio is deaf." },
+	{ "SAVING ONE", "On the spectrum, Options: Save I/Q burst keeps the next one, Catch bursts keeps only "
+			"those in which a signal stands out." },
+	{ "ON A COMPUTER", "In appdata/spurious/iq on the SD card: the .cs8 (signed bytes, I then Q) with its SigMF "
+			   "description, for inspectrum, URH or GNU Radio." },
+	{ 0 }
+};
+
+static void paint_no_bursts(int x, int y, int w, int h)
+{
+	(void)x;
+	(void)w;
+	(void)h;
+	if (n_iqs)
+		return;
+	wb_card(48, y + 40, 624, 160, 4, 0, 0);
+	icon(&r_file, 360 - r_file.w / 2, y + 74 - r_file.h / 2, WB_COLOR_TEXT_MID, 255);
+	text_centre(&f_ui22, 360, y + 96, "No I/Q bursts yet", WB_COLOR_TEXT_HI);
+	text_centre(&f_ui18, 360, y + 136, "On the spectrum, Options: Save I/Q burst or Catch bursts.",
+		    WB_COLOR_TEXT_MID);
+}
+
+static void update_iqlist(wos_screen *s)
+{
+	s->n = n_iqs;
+	s->actions = n_iqs ? iq_keys : 0;
+	s->title_right = n_iqs ? iqs_right : 0;
+	s->paint = n_iqs ? 0 : paint_no_bursts;
+	s->menu = n_iqs ? iq_menu : 0;
+}
+
+static wos_screen iqlist_screen = {
+	.kind = WOS_LIST,
+	.eyebrow = "SDRUNK ›",
+	.title = "I/Q bursts",
+	.about = "A burst keeps the radio signal itself for up to a thousandth of a second, so a short "
+		 "signal can be looked at closely: when it starts and stops, and on which frequency.",
+	.notes = iq_notes,
+	.actions = iq_keys,
+	.row = iq_row_of,
+	.choose = iq_open_at,
+	.update = update_iqlist,
+};
+
+static void open_bursts(int arg)
+{
+	(void)arg;
+	load_bursts();
+	iqlist_screen.focus = 0;
+	wos_push(&iqlist_screen);
+}
+
+/* ---- a burst over time -------------------------------------------------------------- */
+
+static struct iqview bv;
+static int8_t bbuf[2 * IQ_MAX_SAMPLES];
+static struct iq_info binfo;
+static int bdirty;
+static char a_fft[12], burst_right[32];
+
+/* the power's y: 0 dBFS at the top, -70 at the bottom */
+static int env_y(int code)
+{
+	int y = SPEC_T + (VIEW_FS_CODE - code) * (SPEC_B - SPEC_T) / 140;
+
+	return y < SPEC_T ? SPEC_T : y > SPEC_B ? SPEC_B : y;
+}
+
+static void paint_burst(int x, int y, int w, int h)
+{
+	static int ys[VIEW_COLS];
+	char l[32], *p;
+	int mcol, span = iq_span(&bv), step, c0, c1;
+	long t0_us10, span_us10;
+
+	(void)y;
+	(void)h;
+	if (bdirty) {
+		iq_compute(&bv);
+		bdirty = 0;
+	}
+	fill(0, WB_STATUS_BAR_H, W, CONTENT_B - WB_STATUS_BAR_H, WB_COLOR_VOID);
+	mcol = iq_col(&bv, bv.marker);
+
+	/* the header: the marker's time, the power there and the strongest frequency */
+	eyebrow(24, 56, eyebrow_text);
+	w = text_w(&f_ui28b, "1023.8 µs", 0);
+	p = s_tenths(l, l + sizeof(l), (int)iq_tenths_us(&bv, bv.marker));
+	s_add(p, l + sizeof(l), " µs");
+	text_right(&f_ui28b, 24 + w, 74, l, WB_COLOR_TEXT_HI);
+	x = 24 + w + 14;
+	if (mcol >= 0 && mcol < VIEW_COLS) {
+		int t = view_code_tenths(bv.env[mcol]), khz = iq_peak_khz(&bv, mcol);
+
+		p = s_int(l, l + sizeof(l), (t - (t < 0 ? 5 : -5)) / 10);
+		s_add(p, l + sizeof(l), " dBFS");
+		x = text(&f_mono18, x, 84, l, WB_COLOR_TEXT_MID, 0) + 14;
+		if (binfo.mhz) {
+			view_mhz_text(binfo.mhz * 1000 + khz, l, sizeof(l), 2);
+		} else {	/* no description: from the centre */
+			p = s_add(l, l + sizeof(l), khz < 0 ? "-" : "+");
+			view_mhz_text(khz < 0 ? -khz : khz, p, l + sizeof(l) - p, 2);
+		}
+		s_add(l + strlen(l), l + sizeof(l), " MHz");
+		text(&f_ui18, x, 83, l, WB_COLOR_TEXT_MID, 0);
+	}
+	w = text_w(&f_mono14, "I/Q", 18) + 12 + 20;
+	x = 696 - w;
+	box(x, 66, w, 30, 4, WB_COLOR_VOID, 0, WB_COLOR_CYAN, 1, 0);
+	box(x + 12, 77, 8, 8, 4, WB_COLOR_CYAN, 255, 0, 0, 0);
+	text(&f_mono14, x + 26, 73, "I/Q", WB_COLOR_CYAN, 18);
+	text_right(&f_mono18, x - 12, 70, burst_right, WB_COLOR_TEXT_MID);
+
+	/* the power over time, the burst behind it */
+	text(&f_mono13, 24, 176 - 14, "dBFS", WB_COLOR_PLACEHOLDER, 0);
+	for (int db = -10; db >= -60; db -= 10) {
+		int yy = env_y(VIEW_FS_CODE + 2 * db);
+
+		for (int xx = PX0; xx < 696; xx += 6)
+			fill(xx, yy, 2, 1, WB_COLOR_LINE);
+		s_int(l, l + sizeof(l), db);
+		text_right(&f_mono14, 56, yy + 5 - 15, l, WB_COLOR_PLACEHOLDER);
+	}
+	if (bv.burst_len) {
+		c0 = iq_col(&bv, bv.burst_start);
+		c1 = iq_col(&bv, bv.burst_start + bv.burst_len);
+		c0 = c0 < 0 ? 0 : c0;
+		c1 = c1 > VIEW_COLS ? VIEW_COLS : c1;
+		if (c1 > c0)
+			box(PX0 + c0, SPEC_T, c1 - c0, SPEC_B - SPEC_T, 0, WB_COLOR_PINK, 36, 0, 0, 0);
+	}
+	for (int c = 0; c < VIEW_COLS; c++)
+		ys[c] = env_y(bv.env[c]);
+	trace(ys, WB_COLOR_CYAN, 255, 1);
+
+	/* the time along the axis: about every 1/5 of what is shown, a round number of µs */
+	fill(PX0, AXIS_Y, VIEW_COLS, 1, 0x4F4F5F);
+	t0_us10 = iq_tenths_us(&bv, bv.t0);
+	span_us10 = iq_tenths_us(&bv, span);
+	{
+		static const int steps[] = { 10, 20, 50, 100, 200, 500, 1000, 2000, 5000 };
+		int k = 0;
+
+		while (k < 8 && span_us10 / steps[k] > 6)
+			k++;
+		step = steps[k];
+	}
+	for (long t = (t0_us10 + step - 1) / step * step; t <= t0_us10 + span_us10; t += step) {
+		int xx = PX0 + iq_col(&bv, (int)((long long)t * bv.rate_hz / 10000000));
+
+		if (xx < PX0 || xx >= PX0 + VIEW_COLS)
+			continue;
+		fill(xx, AXIS_Y, 1, 6, 0x7A7A88);
+		s_int(l, l + sizeof(l), t / 10);
+		if (xx + text_w(&f_mono14, l, 0) / 2 < 696 - text_w(&f_mono13, "µs", 0) - 8)
+			text_centre(&f_mono14, xx, 364 - 15, l, WB_COLOR_TEXT_MID);
+	}
+	text_right(&f_mono13, 696, 364 - 14, "µs", WB_COLOR_PLACEHOLDER);
+
+	/* the spectrogram: the frequency up, its MHz on the left */
+	{
+		int half = bv.rate_hz / 2000000, mid = binfo.mhz;
+		int at[3] = { WF_T + 14, WF_T + IQ_ROWS / 2 + 5, WF_B - 4 }, f[3] = { mid + half, mid, mid - half };
+
+		for (int i = 0; i < 3; i++) {
+			p = l;
+			if (!binfo.mhz && f[i] > 0)
+				p = s_add(p, l + sizeof(l), "+");
+			s_int(p, l + sizeof(l), f[i]);
+			text_right(&f_mono14, 56, at[i] - 15, l, WB_COLOR_PLACEHOLDER);
+		}
+	}
+	if (wb_rec) {	/* recorded as what decides it, not as its pixels */
+		int k[] = { 0x4951, (int)bv.gen, bv.floor, bv.fft, bv.zoom, bv.t0 };
+
+		wb_rec_rows(WF_T, WF_B, k, sizeof(k));
+	} else {
+		const uint16_t *L = lut + 256 - bv.floor;
+
+		for (int yy = WF_T > fb_y0 ? WF_T : fb_y0; yy < WF_B && yy < fb_y1; yy++) {
+			const uint8_t *row = bv.img[yy - WF_T];
+			uint16_t *d = &fb[yy * W + PX0];
+
+			for (int c = 0; c < VIEW_COLS; c++)
+				d[c] = L[row[c]];
+		}
+	}
+
+	/* the marker */
+	if (mcol >= 0 && mcol < VIEW_COLS) {
+		for (int yy = SPEC_T; yy < WF_B; yy++)
+			put(PX0 + mcol, yy, WB_COLOR_CYAN, 217);
+		for (int r = 0; r < 7; r++)
+			fill(PX0 + mcol - 6 + r, SPEC_T + r, 13 - 2 * r, 1, WB_COLOR_CYAN);
+	}
+
+	/* the whole burst below: what is shown in cyan, the burst found in pink */
+	box(PX0, TIMELINE_Y, VIEW_COLS, 4, 2, 0xFFFFFF, 36, 0, 0, 0);
+	if (bv.burst_len) {
+		c0 = (int)((long long)bv.burst_start * VIEW_COLS / bv.n);
+		c1 = (int)((long long)(bv.burst_start + bv.burst_len) * VIEW_COLS / bv.n);
+		box(PX0 + c0, TIMELINE_Y, c1 - c0 > 2 ? c1 - c0 : 2, 4, 2, WB_COLOR_PINK, 255, 0, 0, 0);
+	}
+	c0 = (int)((long long)bv.t0 * VIEW_COLS / bv.n);
+	c1 = (int)((long long)(bv.t0 + span) * VIEW_COLS / bv.n);
+	box(PX0 + c0, TIMELINE_Y - 2, c1 - c0 > 4 ? c1 - c0 : 4, 8, 3, WB_COLOR_CYAN, 90, WB_COLOR_CYAN, 1, 0);
+	c0 = (int)((long long)bv.marker * VIEW_COLS / bv.n);
+	box(PX0 + c0 - 5, TIMELINE_Y - 3, 10, 10, 5, WB_COLOR_TEXT_HI, 255, WB_COLOR_CYAN, 2, 0);
+}
+
+static int key_burst(int code, int ch)
+{
+	int t0 = bv.t0, z = bv.zoom;
+
+	(void)ch;
+	switch (code) {
+	case WOS_KEY_LEFT:
+	case WOS_KEY_RIGHT:
+		iq_move(&bv, (code == WOS_KEY_LEFT ? -1 : 1) * step_for(code));
+		break;
+	case WOS_KEY_UP:
+	case WOS_KEY_DOWN:
+		iq_zoom(&bv, code == WOS_KEY_UP ? 1 : -1);
+		break;
+	case WOS_KEY_ENTER:
+		iq_center(&bv);
+		break;
+	default:
+		return 0;
+	}
+	if (bv.t0 != t0 || bv.zoom != z)
+		bdirty = 1;
+	return 1;
+}
+
+static void fft_next(int arg)
+{
+	(void)arg;
+	bv.fft = bv.fft >= IQ_FFT_MAX ? IQ_FFT_MIN : bv.fft * 2;
+	bdirty = 1;
+}
+
+static void to_burst(int arg)
+{
+	(void)arg;
+	if (!bv.burst_len) {
+		wos_message("Nothing stands out from the noise in this burst.");
+		return;
+	}
+	iq_show_burst(&bv);
+	bdirty = 1;
+}
+
+static void burst_delete(int arg)
+{
+	(void)arg;
+	iq_delete_ask(&binfo, binfo.name);
+}
+
+static const wos_action burst_menu[] = {
+	{ 1, "Delete", 0, burst_delete, 0, WOS_DANGER },
+	{ 0 }
+};
+
+static void open_burst_menu(int arg)
+{
+	(void)arg;
+	burst_screen.menu = burst_menu;
+	wos_open_menu(&burst_screen);
+}
+
+static wos_action burst_keys[] = {
+	{ WOS_KEY_ENTER, "center", "Center the view on the marker" },
+	{ WOS_KEY_OPTIONS, "options", "Options: delete", open_burst_menu },
+	{ WOS_KEY_MAIN, a_fft, "The FFT's size: smaller is sharper in time, larger in frequency", fft_next },
+	{ WOS_KEY_SECOND, "burst", "Show the burst that stands out", to_burst },
+	{ WOS_KEY_LEFTRIGHT, 0, "Move the marker in time" },
+	{ WOS_KEY_UPDOWN, 0, "Zoom in or out in time" },
+	{ 0 }
+};
+
+static const struct help_note burst_notes[] = {
+	{ "THE LINE", "The power over time, left to right. The pink band is where a signal stands out from the "
+		      "noise." },
+	{ "BELOW IT", "Time left to right, frequency up: brighter is stronger. A Bluetooth packet is a short "
+		      "stripe about 1 MHz high; Wi-Fi a block about 20 MHz high." },
+	{ "THE TOP", "The marker's time from the start, the power there and the strongest frequency at that "
+		     "moment." },
+	{ "ZOOMING", "Up and down zoom in time around the marker, down to 256 samples. The bar at the bottom "
+		     "shows which part of the burst is on screen." },
+	{ "FFT", "The triangle key: a small FFT shows quick changes, a large one tells frequencies close "
+		 "together apart." },
+	{ 0 }
+};
+
+static void update_burst(wos_screen *s)
+{
+	char when[32], *p;
+
+	if (wos.pop != WOS_POP_MENU)
+		s->menu = 0;
+	s_int(s_add(a_fft, a_fft + sizeof(a_fft), "fft "), a_fft + sizeof(a_fft), bv.fft);
+	p = s_int(burst_right, burst_right + sizeof(burst_right), bv.rate_hz / 1000000);
+	s_add(p, burst_right + sizeof(burst_right), " MS/s");
+	p = s_add(eyebrow_text, eyebrow_text + sizeof(eyebrow_text), "I/Q BURST › ");
+	if (!stamp_label(binfo.name, when, sizeof(when)))
+		s_add(when, when + sizeof(when), binfo.name);
+	for (char *c = when; *c; c++)
+		if (*c >= 'a' && *c <= 'z')
+			*c -= 32;
+	s_add(p, eyebrow_text + sizeof(eyebrow_text), when);
+	s->eyebrow = eyebrow_text;
+}
+
+static void burst_row(int i, wos_row *r)
+{
+	(void)i;
+	memset(r, 0, sizeof(*r));
+	r->label = "Burst";
+}
+
+static wos_screen burst_screen = {
+	.kind = WOS_CANVAS,
+	.title = "Burst",
+	.about = "An I/Q burst over time: its power along the top, its frequencies below, zoomable to the "
+		 "microsecond.",
+	.notes = burst_notes,
+	.actions = burst_keys,
+	.esc = "back",
+	.update = update_burst,
+	.row = burst_row,
+	.paint = paint_burst,
+	.key = key_burst,
+};
+
+/* 0 when it can be shown */
+static int load_burst(const struct iq_info *i)
+{
+	int n = iq_read(i, bbuf, IQ_MAX_SAMPLES);
+
+	if (n < IQ_SPAN_MIN) {
+		wos_message("This burst is empty or damaged.");
+		return -1;
+	}
+	binfo = *i;
+	if (!bv.fft)
+		bv.fft = 128;
+	iq_open(&bv, bbuf, n, i->rate_hz, catch_db());
+	if (i->mark_len > 0 && i->mark_start + i->mark_len <= n) {	/* what was found when it was caught */
+		bv.burst_start = i->mark_start;
+		bv.burst_len = i->mark_len;
+		iq_show_burst(&bv);
+	}
+	bdirty = 1;
+	return 0;
+}
+
+static void open_burst(const struct iq_info *i)
+{
+	if (!load_burst(i))
+		wos_push(&burst_screen);
+}
+
 /* ---- the app's life ----------------------------------------------------------- */
 
 static void suspend(void)
 {
 	/* paused: the radio goes back, a recording is kept (D4) */
 	rec_stop(1);
+	catching = 0;
 	if (eng.state != ENG_OFF)
 		eng_stop(&eng);
 	holding = 0;
@@ -1753,6 +2387,15 @@ int main(int argc, char **argv)
 		if (!rec_info_of(argv[1], &i) && !load_playback(&i)) {
 			play_screen.esc = "close";
 			return wos_run(&app, &play_screen);
+		}
+	}
+	/* and a burst, shown over time */
+	if (argc > 1 && strlen(argv[1]) > 4 && !strcmp(argv[1] + strlen(argv[1]) - 4, ".cs8")) {
+		struct iq_info i;
+
+		if (!iq_info_of(argv[1], &i) && !load_burst(&i)) {
+			burst_screen.esc = "close";
+			return wos_run(&app, &burst_screen);
 		}
 	}
 	return wos_run(&app, &spectrum_screen);

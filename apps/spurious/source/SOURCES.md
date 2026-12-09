@@ -2,14 +2,15 @@
 
 SDRunk is our own program, written for the badge on the WhyOS SDK. Its
 directory, program and data keep the name `spurious`. The files are copied
-from WhyOS at commit `5de569d`:
+from WhyOS at commit `550aa2d`:
 
 | File | What |
 |---|---|
 | `spurious.c` | the app: the spectrum and waterfall screen, the channels, the recordings, the settings, described for the SDK |
 | `engine.c`, `engine.h` | sdrd's socket and the SDR firmware's protocol: the runs of spectra, CRC-checked frames, an I/Q burst asked again when it was lost |
 | `view.c`, `view.h` | the spectra folded into the plot's columns, the line, the peak, the waterfall, the marker and the channels; integers only |
-| `store.c`, `store.h` | the files: a recording (`.spur`), its CSV, the PNG, the I/Q burst with its SigMF description |
+| `iqview.c`, `iqview.h` | a burst over time: the power, the spectrogram (a fixed-point FFT), the zoom, and finding where a burst stands out; integers only |
+| `store.c`, `store.h` | the files: a recording (`.spur`), its CSV, the PNG, the I/Q bursts with their SigMF descriptions |
 | `README.md` | the app's screens, keys, settings and files |
 | `tests/` | its tests: `unit/test_logic.c` the view, the parser and the files without the screen, `test_spurious.py` the app |
 | `app.conf` | the menu entry of the hand-installed app (the store writes its own) |

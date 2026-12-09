@@ -1,0 +1,29 @@
+{
+  "name": "SDRunk",
+  "description": "The 2.4 GHz band as a spectrum and a waterfall from the badges own radio",
+  "repository_url": "https://github.com/johndekroon/WhyOS-Apps",
+  "categories": [
+    "hardware"
+  ],
+  "version": "1.0.0",
+  "icon": {
+    "16x16": "icon16.png",
+    "32x32": "icon32.png",
+    "64x64": "icon64.png"
+  },
+  "author": "WhyOS-Apps contributors",
+  "license_type": "MIT AND OFL-1.1 AND LGPL-2.1-or-later",
+  "license_file": "spurious.txt",
+  "application": [
+    {
+      "targets": [
+        "why2025-whyos"
+      ],
+      "type": "whyos",
+      "revision": 1,
+      "executable": "spurious",
+      "external_only": true,
+      "assets": []
+    }
+  ]
+}
